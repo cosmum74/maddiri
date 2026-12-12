@@ -1,0 +1,37 @@
+# Impostazioni generali del sito. Dopo una modifica: python3 strumenti/genera_sito.py
+
+nome = "Maddiri"
+# cosa vuol dire il nome (compare nella pagina «Come funziona»)
+significato = "mi devi dire"
+motto = "Comu si parra 'n Sicilia, paisi pi paisi"
+descrizione = "Giochi e mappe sul siciliano: Comu parri?, il quiz che indovina il tuo paese da come parli, Unni si?, il gioco del giorno con Street View, e Quannu fu?, le foto della Sicilia di una volta."
+
+# Il quiz sul siciliano parlato (pagina comuparri/)
+quiz_nome = "Comu parri?"
+quiz_motto = "Dimmi comu parri e ti dicu di unni si"
+
+# Indirizzo pubblico del sito, senza barra finale. Serve per la sitemap e le anteprime dei link.
+url = "https://maddiri.pages.dev"
+
+# Il gioco del giorno con Street View (pagina unnisi/). Nel codice e qui sotto si chiama ancora
+# «paisi», il suo vecchio nome: conta solo quello scritto in paisi_nome.
+paisi_nome = "Unni si?"
+paisi_motto = "Talìa attornu e dimmi unni semu"
+# Giorno della partita n. 1 (fuso orario di Roma).
+lancio_paisi = "2026-12-01"
+# Posti per partita e secondi per guardarsi intorno in ogni posto
+paisi_turni = 5
+paisi_secondi = 30
+# Chiave di Google Maps per il browser (si vede nelle pagine: va limitata all'indirizzo del sito,
+# vedi il README). Finché è vuota, la pagina del gioco mostra un avviso.
+google_chiave = ""
+
+# Sotto questa soglia di partite la stima del quiz usa soprattutto gli studi di dialettologia
+# e indica solo la provincia.
+soglia_dati = 300
+
+# Il gioco delle foto storiche (le foto sono in contenuti/foto.toml)
+quannu_nome = "Quannu fu?"
+quannu_motto = "Talìa a foto e dimmi quannu fu"
+# Giorno in cui esce Quannu fu? n. 1 (prima di allora le partite sono «di prova»)
+lancio_quannu = "2026-12-01"

@@ -1,0 +1,575 @@
+# Domande del quiz «Unni si?»
+#
+# Regole:
+# - gli "id" usano solo lettere minuscole e numeri, e NON vanno mai cambiati dopo il lancio
+#   (le risposte già raccolte sono legate agli id). Per correggere un testo basta cambiare "testo".
+# - "gruppo": "base" (le 20 domande del quiz) oppure "extra" (le 10 facoltative).
+# - "zone" (facoltativo) dice dove gli studi di dialettologia collocano una variante. Serve solo
+#   come stima di partenza, finché le risposte dei giocatori non sono abbastanza.
+#   Zone possibili: trapanese, palermitano, madonie, agrigentino-ovest, agrigentino-est,
+#   nisseno-ennese, catanese, sudorientale, messinese, nordorientale.
+# - "predefinita = true" (facoltativo, al massimo un'opzione per domanda, senza zone) indica la forma
+#   comune al resto dell'isola: nella stima iniziale vale dove nessuna variante con zone è documentata.
+# - Le risposte «Nessuna di queste» e «Non lo so» vengono aggiunte da sole.
+#
+# Dopo una modifica: python3 strumenti/genera_sito.py
+
+[[domanda]]
+id = "arancina"
+gruppo = "base"
+titolo = "Arancina o arancino?"
+testo = "La palla di riso fritta e ripiena la chiami…"
+spiegazione = "La disputa più famosa dell'isola: a Palermo si dice arancina, a Catania arancino. Ma dove passa il confine? Lo decidono le vostre risposte."
+  [[domanda.opzione]]
+  id = "arancina"
+  testo = "arancina"
+  zone = ["palermitano", "trapanese", "agrigentino-ovest", "agrigentino-est"]
+  [[domanda.opzione]]
+  id = "arancino"
+  testo = "arancino"
+  zone = ["catanese", "messinese", "nordorientale", "sudorientale"]
+
+[[domanda]]
+id = "poco"
+gruppo = "base"
+titolo = "Come si dice «un po'» in siciliano?"
+testo = "«Dammene un po'». Come dici «un po'»?"
+spiegazione = "Anticchia, tanticchia, nanticchia: il «po'» siciliano cambia forma da una zona all'altra, e nel sud-est il chi diventa ci."
+  [[domanda.opzione]]
+  id = "anticchia"
+  testo = "anticchia"
+  [[domanda.opzione]]
+  id = "tanticchia"
+  testo = "tanticchia"
+  [[domanda.opzione]]
+  id = "tanticcia"
+  testo = "tanticcia"
+  zone = ["sudorientale"]
+  [[domanda.opzione]]
+  id = "nanticchia"
+  testo = "nanticchia"
+
+[[domanda]]
+id = "carne"
+gruppo = "base"
+titolo = "Carni, cainni o canni?"
+testo = "Come pronunci «carne»?"
+spiegazione = "La r davanti a consonante si comporta in modi diversi: nel Palermitano e nel Trapanese diventa quasi una i (cainni), nel Catanese e nel Siracusano sparisce e fa raddoppiare la consonante che segue (canni)."
+  [[domanda.opzione]]
+  id = "carni"
+  testo = "carni"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "cainni"
+  testo = "cainni"
+  zone = ["palermitano", "trapanese"]
+  [[domanda.opzione]]
+  id = "canni"
+  testo = "canni"
+  zone = ["catanese", "sudorientale"]
+
+[[domanda]]
+id = "trottola"
+gruppo = "base"
+titolo = "Come si chiama la trottola in siciliano?"
+testo = "La trottola di legno da lanciare con lo spago la chiamavi…"
+spiegazione = "Strummula, tuppettu, rummulu, còcula: la trottola cambia nome quasi da paese a paese. I cataloghi dei beni etnografici riportano trottula ad Agrigento, còcula a Erice, rummulu a Riesi e Pietraperzia, tuppettu tra Siracusa, Catania e Messina."
+  [[domanda.opzione]]
+  id = "strummula"
+  testo = "strummula"
+  zone = ["palermitano"]
+  [[domanda.opzione]]
+  id = "tuppettu"
+  testo = "tuppettu"
+  zone = ["catanese", "messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "tuppetturu"
+  testo = "tuppetturu"
+  [[domanda.opzione]]
+  id = "rummulu"
+  testo = "rummulu"
+  zone = ["nisseno-ennese"]
+  [[domanda.opzione]]
+  id = "trottula"
+  testo = "trottula"
+  zone = ["agrigentino-ovest", "agrigentino-est"]
+  [[domanda.opzione]]
+  id = "cocula"
+  testo = "còcula"
+  zone = ["trapanese"]
+
+[[domanda]]
+id = "fiore"
+gruppo = "base"
+titolo = "Ciuri, sciuri o hiuri?"
+testo = "Come pronunci «fiore»?"
+spiegazione = "Nell'Agrigentino e in parte del centro dell'isola la c di ciuri diventa un'aspirata forte: hiuri, hiumi, hiatu. C'è chi la scrive sc: sciuri."
+  [[domanda.opzione]]
+  id = "ciuri"
+  testo = "ciuri"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "sciuri"
+  testo = "sciuri"
+  zone = ["agrigentino-ovest", "agrigentino-est", "nisseno-ennese"]
+  [[domanda.opzione]]
+  id = "hiuri"
+  testo = "hiuri"
+  nota = "con la h aspirata"
+  zone = ["agrigentino-ovest", "agrigentino-est", "nisseno-ennese"]
+
+[[domanda]]
+id = "ragazzo"
+gruppo = "base"
+titolo = "Carusu o picciottu?"
+testo = "Un ragazzo di quindici anni lo chiami…"
+spiegazione = "Carusu nel Catanese e nel Nisseno, picciottu nel Palermitano, figghiolu nel Messinese, come sull'altra sponda dello Stretto. E voi come lo chiamate?"
+  [[domanda.opzione]]
+  id = "carusu"
+  testo = "carusu"
+  zone = ["catanese", "sudorientale", "nisseno-ennese"]
+  [[domanda.opzione]]
+  id = "picciottu"
+  testo = "picciottu"
+  zone = ["palermitano", "trapanese"]
+  [[domanda.opzione]]
+  id = "figghiolu"
+  testo = "figghiolu"
+  zone = ["messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "ragazzu"
+  testo = "ragazzu"
+
+[[domanda]]
+id = "gatto"
+gruppo = "base"
+titolo = "Gattu, attu o jattu?"
+testo = "Come pronunci «gatto»?"
+spiegazione = "La g iniziale tende a sparire: nella Sicilia occidentale resta attu, in quella orientale al suo posto compare una specie di i (jattu)."
+  [[domanda.opzione]]
+  id = "gattu"
+  testo = "gattu"
+  [[domanda.opzione]]
+  id = "jattu"
+  testo = "jattu"
+  zone = ["catanese", "messinese", "nordorientale", "sudorientale"]
+  [[domanda.opzione]]
+  id = "attu"
+  testo = "attu"
+  zone = ["trapanese", "palermitano", "agrigentino-ovest"]
+
+[[domanda]]
+id = "pastaforno"
+gruppo = "base"
+titolo = "Pasta 'ncasciata o anelletti al forno?"
+testo = "La pasta al forno della domenica la chiami…"
+spiegazione = "Ogni zona ha la sua pasta al forno, e il suo nome."
+  [[domanda.opzione]]
+  id = "ncasciata"
+  testo = "pasta 'ncasciata"
+  zone = ["messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "anelletti"
+  testo = "anelletti al forno"
+  zone = ["palermitano"]
+  [[domanda.opzione]]
+  id = "furnu"
+  testo = "pasta â furnu"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "timballo"
+  testo = "timballo"
+
+[[domanda]]
+id = "piedi"
+gruppo = "base"
+titolo = "Pedi, peri o pieri?"
+testo = "Come pronunci «i piedi»?"
+spiegazione = "Qui si incrociano due fenomeni: la d che diventa r (peri) e, nelle parlate del centro e del sud-est, la e che si apre in ie (piedi, pieri)."
+  [[domanda.opzione]]
+  id = "pedi"
+  testo = "pedi"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "peri"
+  testo = "peri"
+  zone = ["catanese", "palermitano"]
+  [[domanda.opzione]]
+  id = "pieri"
+  testo = "pieri"
+  zone = ["sudorientale"]
+  [[domanda.opzione]]
+  id = "piedi"
+  testo = "piedi"
+  zone = ["madonie", "nisseno-ennese", "agrigentino-est"]
+
+[[domanda]]
+id = "soldi"
+gruppo = "base"
+titolo = "Picciuli, soddi o dinari?"
+testo = "I soldi li chiami…"
+spiegazione = "Picciuli è la parola di Palermo; soddi è sordi detto alla catanese, con la r che sparisce e raddoppia la d; dinari è la parola più antica."
+  [[domanda.opzione]]
+  id = "picciuli"
+  testo = "picciuli"
+  zone = ["palermitano"]
+  [[domanda.opzione]]
+  id = "soddi"
+  testo = "soddi"
+  zone = ["catanese", "sudorientale"]
+  [[domanda.opzione]]
+  id = "sordi"
+  testo = "sordi"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "dinari"
+  testo = "dinari"
+
+[[domanda]]
+id = "quando"
+gruppo = "base"
+titolo = "Quannu o quandu?"
+testo = "Come pronunci «quando»?"
+spiegazione = "Quasi ovunque il gruppo nd diventa nn (quannu, munnu), ma nel Messinese resiste: quandu, palumba."
+  [[domanda.opzione]]
+  id = "quannu"
+  testo = "quannu"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "quandu"
+  testo = "quandu"
+  zone = ["messinese", "nordorientale"]
+
+[[domanda]]
+id = "guarda"
+gruppo = "base"
+titolo = "Talìa, talè o vadda?"
+testo = "Per dire «guarda!» dici…"
+spiegazione = "Talìa e talè vengono da taliari: talè è l'esclamazione di Palermo e quella del commissario Montalbano. Vadda viene da vardari, con la r che nella Sicilia orientale si fonde con la d."
+  [[domanda.opzione]]
+  id = "talia"
+  testo = "talìa!"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "tale"
+  testo = "talè!"
+  zone = ["palermitano", "agrigentino-ovest"]
+  [[domanda.opzione]]
+  id = "vadda"
+  testo = "vadda!"
+  zone = ["catanese", "sudorientale"]
+  [[domanda.opzione]]
+  id = "vidi"
+  testo = "vidi!"
+
+[[domanda]]
+id = "figlio"
+gruppo = "base"
+titolo = "Figghiu o figliu?"
+testo = "Come pronunci «figlio»?"
+spiegazione = "Nel centro dell'isola il suono gghi diventa gli: figliu, ogliu, pigliari."
+  [[domanda.opzione]]
+  id = "figghiu"
+  testo = "figghiu"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "figliu"
+  testo = "figliu"
+  zone = ["nisseno-ennese", "agrigentino-est"]
+
+[[domanda]]
+id = "caldo"
+gruppo = "base"
+titolo = "Caudu, cavudu o cauru?"
+testo = "«Che caldo!» Come pronunci «caldo»?"
+spiegazione = "C'è chi dice caudu, chi ci infila una v (cavudu) e chi trasforma la d in r."
+  [[domanda.opzione]]
+  id = "caudu"
+  testo = "caudu"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "cavudu"
+  testo = "cavudu"
+  zone = ["palermitano"]
+  [[domanda.opzione]]
+  id = "cavuru"
+  testo = "cavuru"
+  [[domanda.opzione]]
+  id = "cauru"
+  testo = "cauru"
+  zone = ["catanese"]
+
+[[domanda]]
+id = "forchetta"
+gruppo = "base"
+titolo = "Come si dice «forchetta» in siciliano?"
+testo = "La forchetta la chiami…"
+spiegazione = "Brocca, furchetta o fucchetta? Nel Catanese e nel Siracusano la r davanti a consonante sparisce e raddoppia quella che segue, come in canni e soddi."
+  [[domanda.opzione]]
+  id = "brocca"
+  testo = "brocca"
+  [[domanda.opzione]]
+  id = "furchetta"
+  testo = "furchetta"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "fucchetta"
+  testo = "fucchetta"
+  zone = ["catanese", "sudorientale"]
+
+[[domanda]]
+id = "chiave"
+gruppo = "base"
+titolo = "Chiavi o ciavi?"
+testo = "Come pronunci «chiave»?"
+spiegazione = "Nel Catanese, nel Siracusano e nel Ragusano il chi diventa ci: ciavi, e il piombo diventa ciummu."
+  [[domanda.opzione]]
+  id = "chiavi"
+  testo = "chiavi"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "ciavi"
+  testo = "ciavi"
+  zone = ["catanese", "sudorientale"]
+
+[[domanda]]
+id = "bello"
+gruppo = "base"
+titolo = "Beddu o bieddu?"
+testo = "Come pronunci «bello»?"
+spiegazione = "A Palermo la e si apre in ie sempre (bieddu, ma anche biedda); nel centro dell'isola e nel Ragusano solo al maschile. Tra Caltanissetta ed Enna il dittongo si è chiuso in i: biddu. Bellu, con la l, resiste in pochi paesi come Bronte."
+  [[domanda.opzione]]
+  id = "beddu"
+  testo = "beddu"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "bieddu"
+  testo = "bieddu"
+  zone = ["palermitano", "madonie", "agrigentino-est", "sudorientale"]
+  [[domanda.opzione]]
+  id = "biddu"
+  testo = "biddu"
+  zone = ["nisseno-ennese"]
+  [[domanda.opzione]]
+  id = "bellu"
+  testo = "bellu"
+
+[[domanda]]
+id = "avaia"
+gruppo = "base"
+titolo = "Chi dice «avaia»?"
+testo = "Ti capita di dire «avaia!» (cioè «ma dai!», «ma va'!»)?"
+spiegazione = "Un'esclamazione che, a quanto si dice, si sente quasi solo nel Catanese. È vero?"
+  [[domanda.opzione]]
+  id = "si"
+  testo = "sì, spesso"
+  zone = ["catanese"]
+  [[domanda.opzione]]
+  id = "conosco"
+  testo = "la conosco ma non la dico"
+  [[domanda.opzione]]
+  id = "mai"
+  testo = "mai sentita"
+
+[[domanda]]
+id = "buono"
+gruppo = "base"
+titolo = "Bonu o buonu?"
+testo = "Come pronunci «buono»?"
+spiegazione = "Nel centro dell'isola e nel Ragusano la o di bonu si apre in uo: buonu, ma al femminile resta bona."
+  [[domanda.opzione]]
+  id = "bonu"
+  testo = "bonu"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "buonu"
+  testo = "buonu"
+  zone = ["madonie", "nisseno-ennese", "agrigentino-est", "sudorientale"]
+
+[[domanda]]
+id = "pacchiona"
+gruppo = "base"
+titolo = "Cosa vuol dire «pacchiona»?"
+testo = "Per te «pacchiona» vuol dire…"
+spiegazione = "Stessa parola, significati opposti: a Catania è un complimento, a Palermo vuol dire grassa."
+  [[domanda.opzione]]
+  id = "bella"
+  testo = "bella e formosa"
+  zone = ["catanese"]
+  [[domanda.opzione]]
+  id = "grassa"
+  testo = "grassa"
+  zone = ["palermitano"]
+  [[domanda.opzione]]
+  id = "nonconosco"
+  testo = "non la conosco"
+
+# ------------------------------------------------------------ domande extra
+
+[[domanda]]
+id = "pomodoro"
+gruppo = "extra"
+titolo = "Come si dice «pomodoro» in siciliano?"
+testo = "Come dici «pomodoro»?"
+spiegazione = "Pumadoru, pumaroru, pummaroru: la d e la r si danno il cambio."
+  [[domanda.opzione]]
+  id = "pumadoru"
+  testo = "pumadoru"
+  [[domanda.opzione]]
+  id = "pumaroru"
+  testo = "pumaroru"
+  [[domanda.opzione]]
+  id = "pummaroru"
+  testo = "pummaroru"
+
+[[domanda]]
+id = "ficodindia"
+gruppo = "extra"
+titolo = "Ficudinnia, ficurinia o ficadindula?"
+testo = "Come dici «fico d'India»?"
+spiegazione = "Il frutto più siciliano che ci sia ha più di un nome, e in qualche zona la d diventa r."
+  [[domanda.opzione]]
+  id = "ficudinnia"
+  testo = "ficudinnia"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "ficurinia"
+  testo = "ficurinia"
+  zone = ["catanese"]
+  [[domanda.opzione]]
+  id = "ficadindula"
+  testo = "ficadindula"
+
+[[domanda]]
+id = "pantaloni"
+gruppo = "extra"
+titolo = "Causi o cavusi?"
+testo = "I pantaloni li chiami…"
+spiegazione = "Nel Palermitano tra due vocali spunta spesso una v: cavusi."
+  [[domanda.opzione]]
+  id = "causi"
+  testo = "causi"
+  predefinita = true
+  [[domanda.opzione]]
+  id = "cavusi"
+  testo = "cavusi"
+  zone = ["palermitano"]
+
+[[domanda]]
+id = "lumaca"
+gruppo = "extra"
+titolo = "Come si chiama la lumaca in siciliano?"
+testo = "La lumaca col guscio la chiami…"
+spiegazione = "Babbaluciu, vavaluciu, crastuni, attuppatu: i nomi cambiano con la zona e anche con il tipo di lumaca."
+  [[domanda.opzione]]
+  id = "babbaluciu"
+  testo = "babbaluciu"
+  [[domanda.opzione]]
+  id = "vavaluciu"
+  testo = "vavaluciu"
+  [[domanda.opzione]]
+  id = "crastuni"
+  testo = "crastuni"
+  [[domanda.opzione]]
+  id = "attuppatu"
+  testo = "attuppatu"
+
+[[domanda]]
+id = "campana"
+gruppo = "extra"
+titolo = "Come si chiama il gioco della campana in siciliano?"
+testo = "Il gioco in cui si salta sui riquadri disegnati per terra lo chiamavi…"
+spiegazione = "Il gioco della campana in Sicilia ha moltissimi nomi diversi."
+  [[domanda.opzione]]
+  id = "sciancateddu"
+  testo = "sciancateddu"
+  [[domanda.opzione]]
+  id = "campana"
+  testo = "campana"
+  [[domanda.opzione]]
+  id = "quadrato"
+  testo = "quadrato"
+
+[[domanda]]
+id = "ombrello"
+gruppo = "extra"
+titolo = "Come si dice «ombrello» in siciliano?"
+testo = "L'ombrello lo chiami…"
+spiegazione = "Paracqua, 'mbrella o ummrella?"
+  [[domanda.opzione]]
+  id = "paracqua"
+  testo = "paracqua"
+  [[domanda.opzione]]
+  id = "mbrella"
+  testo = "'mbrella"
+  [[domanda.opzione]]
+  id = "ummrella"
+  testo = "ummrella"
+
+[[domanda]]
+id = "stupore"
+gruppo = "extra"
+titolo = "Come si esprime lo stupore in siciliano?"
+testo = "Quando resti a bocca aperta dici…"
+spiegazione = "Mizzica, minchia, bih o matri mia?"
+  [[domanda.opzione]]
+  id = "mizzica"
+  testo = "mizzica!"
+  [[domanda.opzione]]
+  id = "minchia"
+  testo = "minchia!"
+  [[domanda.opzione]]
+  id = "bih"
+  testo = "bih!"
+  [[domanda.opzione]]
+  id = "matrimia"
+  testo = "matri mia!"
+
+[[domanda]]
+id = "granita"
+gruppo = "extra"
+titolo = "Granita con la brioscia a colazione?"
+testo = "D'estate, la granita con la brioscia a colazione…"
+spiegazione = "Sulla costa orientale, da Messina a Ragusa, d'estate è la colazione; altrove è soprattutto un dolce."
+  [[domanda.opzione]]
+  id = "si"
+  testo = "è la colazione"
+  zone = ["catanese", "messinese", "nordorientale", "sudorientale"]
+  [[domanda.opzione]]
+  id = "ognitanto"
+  testo = "ogni tanto"
+  [[domanda.opzione]]
+  id = "no"
+  testo = "no, a colazione no"
+
+[[domanda]]
+id = "pidone"
+gruppo = "extra"
+titolo = "Pidone, pitone o calzone?"
+testo = "Il calzone fritto ripieno (scarola, tuma, acciughe) lo chiami…"
+spiegazione = "Un fritto che a Messina ha un nome tutto suo."
+  [[domanda.opzione]]
+  id = "pidone"
+  testo = "pidone"
+  zone = ["messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "pitone"
+  testo = "pitone"
+  zone = ["messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "calzone"
+  testo = "calzone"
+  predefinita = true
+
+[[domanda]]
+id = "sedia"
+gruppo = "extra"
+titolo = "Seggia o siggia?"
+testo = "La sedia la chiami…"
+spiegazione = "Seggia o sìggia?"
+  [[domanda.opzione]]
+  id = "seggia"
+  testo = "seggia"
+  [[domanda.opzione]]
+  id = "siggia"
+  testo = "sìggia"

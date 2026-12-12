@@ -1,0 +1,236 @@
+# Foto di «Quannu fu?»
+#
+# Ogni foto viene da Wikimedia Commons ed è in pubblico dominio o con licenza libera.
+# Campi:
+# - id: lettere minuscole e numeri, non va cambiato (serve per i punteggi salvati)
+# - file: nome del file su Wikimedia Commons, comprensivo di "File:"
+# - anno: l'anno dello scatto. Se è incerto, aggiungere da e a (gli anni estremi): chi indovina
+#   un anno dentro l'intervallo prende il punteggio pieno
+# - luogo: come viene mostrato prima di rispondere; comune: codice ISTAT del comune (facoltativo)
+# - alt: descrizione per chi non vede l'immagine, SENZA indizi sulla data
+# - titolo e descrizione: compaiono dopo la risposta
+# - autore, licenza: per i crediti; ritaglio (facoltativo): quanto tagliare ai bordi, in percentuale
+#   [sinistra, alto, destra, basso], per esempio per togliere i bordi delle diapositive
+#
+# Dopo una modifica: python3 strumenti/prepara_foto.py (scarica le foto nuove), poi
+# python3 strumenti/genera_sito.py
+
+[[foto]]
+id = "vulcano1888"
+file = "File:Vulcano - 20 aout 1888 à 8h30 - A Silvestri.jpg"
+anno = 1888
+luogo = "Vulcano, isole Eolie"
+comune = "083041"
+alt = "Una colonna di fumo scuro si alza da un'isola, vista dal mare."
+titolo = "L'eruzione di Vulcano"
+descrizione = "Il 20 agosto 1888, alle otto e mezza del mattino: la Fossa di Vulcano è in piena eruzione. Fu l'ultima dell'isola, e durò fino al 1890."
+autore = "A. Silvestri; riproduzione di FLLL"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "zolfara1899"
+file = "File:Interguglielmi, Eugenio (1850-1911) - Sicilia - Carusi all’imbocco di un pozzo della zolfara, 1899.jpg"
+anno = 1899
+luogo = "Una zolfara siciliana"
+alt = "Un gruppo di ragazzi in posa davanti all'ingresso di una galleria."
+titolo = "Carusi all'imbocco della zolfara"
+descrizione = "Nelle miniere di zolfo i carusi, spesso poco più che bambini, portavano a spalla il minerale dalle gallerie fino all'aperto. Li fotografò il palermitano Eugenio Interguglielmi."
+autore = "Eugenio Interguglielmi"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "messina1908"
+file = "File:Comerio, Luca (1878-1940) - Il Lungomare dopo il terremoto di Messina (dicembre 1908).jpg"
+anno = 1908
+luogo = "Messina"
+comune = "083048"
+alt = "Una banchina sul mare con detriti e una fila di palazzi danneggiati."
+titolo = "Il lungomare di Messina dopo il terremoto"
+descrizione = "Il 28 dicembre 1908 il terremoto e il maremoto che seguì distrussero Messina e Reggio Calabria. La palazzata sul porto rimase sventrata. La foto è di Luca Comerio, uno dei primi cineoperatori italiani."
+autore = "Luca Comerio"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "catania1923"
+file = "File:De Etna op het eiland Sicilië (Italië), SFA006011318.jpg"
+anno = 1923
+luogo = "Catania"
+comune = "087015"
+alt = "Una città vista dall'alto, con cupole e campanili; sullo sfondo un vulcano fuma."
+titolo = "Catania e l'Etna in eruzione"
+descrizione = "Giugno 1923: l'Etna erutta dal versante nord-orientale, verso Linguaglossa. Da Catania si vede il pennacchio sopra il vulcano."
+autore = "fotografo sconosciuto, archivio Spaarnestad"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "giarre1928"
+file = "File:ETH-BIB-Friedlaender-Strassensperre in Giarre-HS 1309-0009-048.tif"
+anno = 1928
+luogo = "Giarre"
+comune = "087017"
+alt = "Una folla di uomini con il cappello in una strada di paese."
+titolo = "Giarre nei giorni dell'eruzione di Mascali"
+descrizione = "10 novembre 1928: a Giarre la strada è sbarrata e la gente aspetta notizie. Pochi chilometri più in là la lava dell'Etna stava seppellendo Mascali, che fu poi ricostruita più a valle. La foto è del vulcanologo Immanuel Friedlaender."
+autore = "Immanuel Friedlaender, ETH-Bibliothek Zürich"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "milazzo1928"
+file = "File:Veduta milazzo 1928.jpg"
+anno = 1928
+luogo = "Milazzo"
+comune = "083049"
+alt = "Un porto con un veliero e barche, case sulla riva e un castello su una collina."
+titolo = "Il porto di Milazzo"
+descrizione = "Velieri e barche nel porto, il borgo e, sul promontorio, il castello: Milazzo vista dal mare."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "trezza1930"
+file = "File:ETH-BIB-Friedlaender-Trezza-Hs 1309-0009-179.tif"
+anno = 1930
+luogo = "Aci Trezza"
+comune = "087002"
+alt = "Case affacciate sul mare sopra una scogliera scura."
+titolo = "Aci Trezza"
+descrizione = "Le case del borgo di pescatori sul basalto, davanti ai faraglioni dei Ciclopi: il paese dei Malavoglia di Verga, fotografato nel giugno 1930 dal vulcanologo Immanuel Friedlaender."
+autore = "Immanuel Friedlaender, ETH-Bibliothek Zürich"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "siracusa1939"
+file = "File:Photo Teatro Greco di Siracusa. A scene from the performance of the tragedy Ajax by Sophocles 1939 - Touring Club Italiano 04 2273.jpg"
+anno = 1939
+luogo = "Siracusa"
+comune = "089017"
+alt = "Attori con scudi e lance su una grande scalinata, davanti a una scenografia monumentale."
+titolo = "L'Aiace di Sofocle al Teatro greco"
+descrizione = "Dal 1914 il Teatro greco di Siracusa ospita le rappresentazioni classiche. In questa stagione andò in scena l'Aiace di Sofocle."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "mietitura1940"
+file = "File:Photo Wheat harvesting in Sicily 1940 - Touring Club Italiano 1.2810.jpg"
+anno = 1940
+luogo = "Campagna siciliana"
+alt = "Uomini che mietono il grano con la falce, in un campo in pendenza."
+titolo = "La mietitura del grano"
+descrizione = "Mietitori con la falce in un campo di grano, covone dopo covone: nell'isola che fu il granaio di Roma si mieteva ancora a mano."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "belpasso1943"
+file = "File:Local children crowd aboard a Sherman Mk III tank of the County of London Yeomanry in the village of Belpasso near Catania in Sicily, August 1943. TR1244.jpg"
+anno = 1943
+luogo = "Belpasso"
+comune = "087007"
+alt = "Bambini seduti sopra un mezzo militare in una piazza, davanti a una chiesa."
+titolo = "Bambini su un carro armato a Belpasso"
+descrizione = "Agosto 1943, nei giorni dello sbarco alleato in Sicilia: i bambini di Belpasso salgono su un carro armato Sherman dei soldati britannici, davanti alla chiesa di Sant'Antonio di Padova."
+autore = "tenente L. Chetwyn, fotografo del War Office (Imperial War Museum, TR 1244)"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "torregrotta1955"
+file = "File:Ampliamento via XXI ottobre Torregrotta 1955.jpg"
+anno = 1955
+luogo = "Torregrotta"
+comune = "083098"
+alt = "Una strada di paese con case basse, una persona seduta sul bordo della strada."
+titolo = "Via XXI Ottobre a Torregrotta"
+descrizione = "La via principale del paese durante i lavori di allargamento: case basse, strada appena sistemata e quasi nessuna automobile."
+autore = "fotografo sconosciuto, collezione privata"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "carboj1957"
+file = "File:Photo Carboj Dam 1957 - Touring Club Italiano 2 6293.jpg"
+anno = 1957
+luogo = "Sambuca di Sicilia"
+comune = "084034"
+alt = "Il cantiere di una diga di cemento lungo un pendio."
+titolo = "La diga del Carboj"
+descrizione = "Il cantiere della diga sul fiume Carboj, vicino a Sambuca di Sicilia: lo sbarramento ha creato il lago Arancio."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "mulino1958"
+file = "File:Photo Windmill 1958 - Touring Club Italiano 1.3245.jpg"
+anno = 1958
+luogo = "Trapani"
+comune = "081021"
+alt = "Un mulino a vento di pietra con le pale di legno, visto dal basso."
+titolo = "Un mulino a vento delle saline"
+descrizione = "Nelle saline tra Trapani e Marsala i mulini a vento pompavano l'acqua di mare da una vasca all'altra e macinavano il sale."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "priolo1960"
+file = "File:Photo Partial view of the petrochemical facilities of the Società Industriale Catanese (SINCAT) 1960 - Touring Club Italiano 06.4919-01.jpg"
+anno = 1960
+luogo = "Priolo Gargallo"
+comune = "089021"
+alt = "Grandi tubi metallici e ciminiere di un impianto industriale."
+titolo = "Il petrolchimico di Priolo"
+descrizione = "Gli impianti della SINCAT, la Società Industriale Catanese: il primo nucleo del polo petrolchimico tra Augusta, Melilli e Priolo."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "messina1960"
+file = "File:1960 Port of Messina.jpg"
+anno = 1960
+luogo = "Messina"
+comune = "083048"
+alt = "Un rimorchiatore nel mare di un porto, con la città sullo sfondo."
+titolo = "Un rimorchiatore nel porto di Messina"
+descrizione = "Un rimorchiatore al lavoro nel porto, visto dal ponte di una nave. Sullo sfondo la città."
+autore = "Anidaat"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "spada1965"
+file = "File:Photo Swordfish fishing in the Strait of Messina 1965 - Touring Club Italiano 06-4070.01.jpg"
+anno = 1965
+luogo = "Stretto di Messina"
+comune = "083048"
+alt = "Una barca con un albero altissimo e una lunga passerella, sul mare calmo."
+titolo = "La pesca del pesce spada nello Stretto"
+descrizione = "Nello Stretto il pesce spada si pescava con la feluca: dalla cima dell'albero la vedetta avvistava il pesce e guidava il lanciatore, pronto con l'arpione in fondo alla lunga passerella."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "cefalu1978"
+file = "File:Paolo Monti - Servizio fotografico (Cefalù, 1978) - BEIC 6355686.jpg"
+anno = 1978
+da = 1970
+a = 1978
+luogo = "Cefalù"
+comune = "082027"
+alt = "Una piazza con palme, ombrelloni, vasi di fiori e automobili parcheggiate."
+titolo = "Piazza del Duomo a Cefalù"
+descrizione = "Palme, piante in vendita e automobili in piazza del Duomo, negli anni Settanta: la scheda d'archivio indica il 1978. La foto è di Paolo Monti, il fotografo dei centri storici italiani."
+autore = "Paolo Monti, Fondo Paolo Monti (BEIC)"
+licenza = "CC BY-SA 4.0"
+ritaglio = [3, 3, 5.5, 5]
+
+[[foto]]
+id = "palermo1978"
+file = "File:Paolo Monti - Servizio fotografico (Palermo, 1978) - BEIC 6355682.jpg"
+anno = 1978
+da = 1970
+a = 1978
+luogo = "Palermo"
+comune = "082053"
+alt = "Una balaustra di marmo con statue e scalinate curve, vista dall'alto."
+titolo = "La Fontana Pretoria"
+descrizione = "Le scalinate e la balaustra della Fontana Pretoria, viste dall'alto, negli anni Settanta: la scheda d'archivio indica il 1978. La fontana fu scolpita a Firenze nel Cinquecento e arrivò a Palermo smontata in centinaia di pezzi."
+autore = "Paolo Monti, Fondo Paolo Monti (BEIC)"
+licenza = "CC BY-SA 4.0"
+ritaglio = [3, 3, 5, 5]
