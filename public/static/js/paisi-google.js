@@ -1,0 +1,247 @@
+// Paisi con Google: Street View per guardarsi intorno e una mappa di Google per il segno.
+// Le regole di Google chiedono una mappa di Google accanto a Street View (non la nostra), e il
+// marchio e i crediti di Google restano sempre visibili.
+
+let caricamento = null;
+let problema = null; // funzione da chiamare se Google rifiuta la chiave
+
+function caricaGoogle(chiave) {
+  if (window.google?.maps?.importLibrary) return Promise.resolve();
+  if (!caricamento) {
+    caricamento = new Promise((ok, ko) => {
+      const nome = "__paisiGooglePronto";
+      const scadenza = setTimeout(() => ko(new Error("Google Maps non risponde")), 20000);
+      window[nome] = () => {
+        clearTimeout(scadenza);
+        ok();
+      };
+      // Google chiama questa funzione quando la chiave non vale per questo sito
+      window.gm_authFailure = () => problema?.("chiave");
+      const script = document.createElement("script");
+      const parametri = new URLSearchParams({ key: chiave, v: "weekly", language: "it", region: "IT", loading: "async", callback: nome });
+      script.src = `https://maps.googleapis.com/maps/api/js?${parametri}`;
+      script.async = true;
+      script.onerror = () => {
+        clearTimeout(scadenza);
+        ko(new Error("Google Maps non si carica"));
+      };
+      document.head.append(script);
+    }).catch((errore) => {
+      caricamento = null;
+      throw errore;
+    });
+  }
+  return caricamento;
+}
+
+const SICILIA = { north: 38.82, south: 36.62, west: 12.38, east: 15.68 };
+const LIMITI = { north: 39.7, south: 34.9, west: 11.0, east: 16.9 };
+const STILE = [
+  { featureType: "poi", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+];
+
+/**
+ * Prepara Street View e la mappa. alSegno({lat, lng}) viene chiamata a ogni segno sulla mappa;
+ * alProblema(tipo) se Google smette di funzionare (per esempio chiave non valida).
+ */
+export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) {
+  problema = alProblema;
+  await caricaGoogle(config.chiave);
+  const [{ Map, OverlayView, Polyline }, { StreetViewPanorama }, { LatLngBounds, ControlPosition }] = await Promise.all([
+    google.maps.importLibrary("maps"),
+    google.maps.importLibrary("streetView"),
+    google.maps.importLibrary("core"),
+  ]);
+
+  /** Segnaposto disegnato da noi (cerchio colorato), sopra la mappa di Google. */
+  class Segnaposto extends OverlayView {
+    constructor(classe) {
+      super();
+      this.div = document.createElement("div");
+      this.div.className = `segnaposto ${classe}`;
+      this.posizione = null;
+    }
+    onAdd() {
+      this.getPanes().floatPane.append(this.div);
+    }
+    draw() {
+      const punto = this.posizione && this.getProjection()?.fromLatLngToDivPixel(this.posizione);
+      if (!punto) return;
+      this.div.style.left = `${punto.x}px`;
+      this.div.style.top = `${punto.y}px`;
+    }
+    onRemove() {
+      this.div.remove();
+    }
+    metti(posizione) {
+      this.posizione = posizione;
+      if (this.getMap() !== carta) this.setMap(carta);
+      else this.draw();
+    }
+  }
+
+  const carta = new Map(mappa, {
+    center: { lat: 37.55, lng: 14.1 },
+    zoom: 7,
+    minZoom: 6,
+    maxZoom: 19,
+    disableDefaultUI: true,
+    zoomControl: true,
+    clickableIcons: false,
+    gestureHandling: "greedy",
+    draggableCursor: "crosshair",
+    restriction: { latLngBounds: LIMITI, strictBounds: false },
+    styles: STILE,
+  });
+  carta.fitBounds(SICILIA, 0);
+
+  let bloccata = false;
+  const mio = new Segnaposto("segno");
+  let disegnati = []; // segnaposti e linee della risposta o del riepilogo
+
+  carta.addListener("click", (evento) => {
+    if (bloccata || !evento.latLng) return;
+    mio.metti(evento.latLng);
+    alSegno({ lat: evento.latLng.lat(), lng: evento.latLng.lng() });
+  });
+
+  function linea(da, a) {
+    return new Polyline({
+      map: carta,
+      path: [da, a],
+      clickable: false,
+      strokeOpacity: 0,
+      icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 0.9, strokeColor: "#13286a", strokeWeight: 3, scale: 3 }, offset: "0", repeat: "12px" }],
+    });
+  }
+
+  function pulisci() {
+    for (const d of disegnati) d.setMap(null);
+    disegnati = [];
+    mio.setMap(null);
+  }
+
+  /** Inquadra i punti dopo che la scatola della mappa ha finito di cambiare misura. */
+  function inquadra(punti, zoomSeUno = 10) {
+    setTimeout(() => {
+      if (punti.length === 1) {
+        carta.setCenter(punti[0]);
+        carta.setZoom(zoomSeUno);
+        return;
+      }
+      const limiti = new LatLngBounds();
+      for (const p of punti) limiti.extend(p);
+      carta.fitBounds(limiti, 56);
+      if (carta.getZoom() > 15) carta.setZoom(15);
+    }, 320);
+  }
+
+  let panorama = null;
+  let partenza = null;
+
+  return {
+    nome: "google",
+
+    /** Mostra il posto in Street View; si risolve quando l'immagine c'è (o dopo 15 secondi comunque). */
+    mostraLuogo({ pano, direzione }) {
+      partenza = { pano, direzione };
+      const pov = { heading: direzione || 0, pitch: 0 };
+      if (!panorama) {
+        // un solo panorama per tutta la partita: Google conta un caricamento per ogni panorama creato
+        panorama = new StreetViewPanorama(vista, {
+          pano,
+          pov,
+          zoom: 0,
+          addressControl: false,
+          showRoadLabels: false,
+          fullscreenControl: false,
+          motionTracking: false,
+          motionTrackingControl: false,
+          enableCloseButton: false,
+          imageDateControl: false,
+          linksControl: true,
+          panControl: true,
+          zoomControl: true,
+          clickToGo: true,
+          // a destra in basso c'è la nostra mappa: i comandi di Street View vanno a sinistra, sopra il logo
+          panControlOptions: { position: ControlPosition.LEFT_BOTTOM },
+          zoomControlOptions: { position: ControlPosition.LEFT_BOTTOM },
+        });
+      } else {
+        panorama.setPano(pano);
+        panorama.setPov(pov);
+        panorama.setZoom(0);
+      }
+      return new Promise((ok, ko) => {
+        const inizio = Date.now();
+        const controlla = () => {
+          const stato = panorama.getStatus?.();
+          if (panorama.getPano() === pano && stato === "OK") return ok();
+          if (panorama.getPano() === pano && stato && stato !== "OK") return ko(new Error(`Street View: ${stato}`));
+          if (Date.now() - inizio > 15000) return ok();
+          setTimeout(controlla, 120);
+        };
+        controlla();
+      });
+    },
+
+    /** Riporta Street View al punto di partenza del turno. */
+    tornaAllaPartenza() {
+      if (!panorama || !partenza) return;
+      panorama.setPano(partenza.pano);
+      panorama.setPov({ heading: partenza.direzione || 0, pitch: 0 });
+      panorama.setZoom(0);
+    },
+
+    preparaMappa() {
+      pulisci();
+      bloccata = false;
+      carta.setOptions({ draggableCursor: "crosshair" });
+      carta.fitBounds(SICILIA, 0);
+    },
+
+    blocca() {
+      bloccata = true;
+      carta.setOptions({ draggableCursor: null });
+    },
+
+    mostraRisposta({ segno, vero }) {
+      pulisci();
+      bloccata = true;
+      const giusto = new Segnaposto("vero");
+      giusto.metti(vero);
+      disegnati.push(giusto);
+      if (segno) {
+        const tuo = new Segnaposto("segno");
+        tuo.metti(segno);
+        disegnati.push(tuo, linea(segno, vero));
+        inquadra([segno, vero]);
+      } else {
+        inquadra([vero], 10);
+      }
+    },
+
+    mostraRiepilogo(tentativi) {
+      pulisci();
+      bloccata = true;
+      const punti = [];
+      for (const t of tentativi) {
+        if (!t.vero) continue;
+        const giusto = new Segnaposto("vero piccolo");
+        giusto.metti(t.vero);
+        disegnati.push(giusto);
+        punti.push(t.vero);
+        if (t.lat !== null && t.lat !== undefined) {
+          const segno = { lat: t.lat, lng: t.lng };
+          const tuo = new Segnaposto("segno piccolo");
+          tuo.metti(segno);
+          disegnati.push(tuo, linea(segno, t.vero));
+          punti.push(segno);
+        }
+      }
+      if (punti.length) inquadra(punti, 9);
+      else carta.fitBounds(SICILIA, 0);
+    },
+  };
+}

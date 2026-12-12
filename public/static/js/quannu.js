@@ -1,0 +1,379 @@
+// Quannu fu?: cinque foto storiche della Sicilia, per ognuna si indovina l'anno.
+// Una partita al giorno uguale per tutti, più partite libere con foto a caso (?libera nell'indirizzo).
+import {
+  archivio, carica, casuale, condividi, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
+  mescola, msAMezzanotteRoma, numero, oggiRoma,
+} from "./base.js";
+import { creaMappa } from "./mappa.js";
+
+const radice = document.querySelector("[data-quannu]");
+const PER_PARTITA = 5;
+const ANNO_MIN = 1860;
+const ANNO_MAX = 2000;
+const ANNO_INIZIALE = 1930;
+const SEME = 19081228;
+const PREFISSO = "unnisi.quannu.";
+const CHIAVE_LIBERA = "unnisi.quannu.libera";
+const CHIAVE_STATISTICHE = "unnisi.quannu.statistiche";
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+
+let foto; // tutte le foto disponibili
+let perId;
+let lancio;
+let giorno;
+let oggi; // { numero, prova, foto }
+let modo = "giorno";
+let partita; // { foto: [id], risposte: [anno], viste: quante rivelazioni sono state chiuse }
+let chiave;
+let timerContatore = null;
+
+// ------------------------------------------------------------------ punteggi
+
+const intervallo = (f) => [f.da ?? f.anno, f.a ?? f.anno];
+const annoScritto = (f) => (f.da !== undefined && f.da !== f.a ? `tra il ${f.da} e il ${f.a}` : `nel ${f.anno}`);
+
+/** Anni di distanza dalla risposta giusta (zero dentro l'intervallo, per le foto di data incerta). */
+function scarto(f, anno) {
+  const [da, a] = intervallo(f);
+  return anno < da ? da - anno : anno > a ? anno - a : 0;
+}
+
+const punti = (s) => Math.round(1000 * Math.exp(-s / 15));
+const quadratino = (s) => (s <= 2 ? "🟩" : s <= 6 ? "🟨" : s <= 12 ? "🟧" : "🟥");
+const giudizio = (s) => (s === 0 ? "Perfetto!" : s <= 2 ? "Quasi perfetto!" : s <= 6 ? "Molto vicino." : s <= 12 ? "Non male." : s <= 25 ? "Un po' lontano." : "Fuori strada.");
+
+// ------------------------------------------------------------------ scelta delle foto
+
+/** Le foto di un giorno: cinque di fila in un ordine mescolato, che cambia a ogni giro completo. */
+function fotoDelGiorno(data) {
+  const numeroGiorno = giorniTra(lancio, data) + 1;
+  const ids = foto.map((f) => f.id).sort();
+  const scelte = [];
+  for (let pos = (numeroGiorno - 1) * PER_PARTITA; scelte.length < Math.min(PER_PARTITA, ids.length); pos++) {
+    const giro = Math.floor(pos / ids.length);
+    const ordine = mescola(ids, casuale(SEME + giro * 7919));
+    const id = ordine[((pos % ids.length) + ids.length) % ids.length];
+    if (!scelte.includes(id)) scelte.push(id);
+  }
+  return { numero: numeroGiorno, prova: numeroGiorno < 1, foto: scelte };
+}
+
+/** Cinque foto a caso, lasciando fuori quelle del giorno se la partita del giorno non è finita. */
+function fotoLibere() {
+  const delGiorno = archivio.leggi(`${PREFISSO}${giorno}`, null);
+  const finita = delGiorno && delGiorno.risposte?.length >= delGiorno.foto?.length;
+  const escluse = new Set(finita ? [] : oggi.foto);
+  let candidati = foto.filter((f) => !escluse.has(f.id));
+  if (candidati.length < PER_PARTITA) candidati = foto;
+  return mescola(candidati.map((f) => f.id)).slice(0, PER_PARTITA);
+}
+
+// ------------------------------------------------------------------ avvio
+
+async function avvia() {
+  const dati = await carica("dati/foto.json");
+  foto = dati.foto;
+  lancio = dati.lancio;
+  perId = new Map(foto.map((f) => [f.id, f]));
+  giorno = oggiRoma();
+  oggi = fotoDelGiorno(giorno);
+  if (foto.length < PER_PARTITA) {
+    radice.insertAdjacentHTML("beforeend", `<p class="avviso">Le foto non sono ancora pronte.</p>`);
+    return;
+  }
+  if (new URLSearchParams(location.search).has("libera")) partitaLibera(false);
+  else partitaDelGiorno();
+}
+
+function partitaDelGiorno() {
+  modo = "giorno";
+  chiave = `${PREFISSO}${giorno}`;
+  const salvata = archivio.leggi(chiave, null);
+  const valida = salvata && Array.isArray(salvata.foto) && salvata.foto.every((id) => perId.has(id));
+  partita = valida ? { risposte: [], viste: 0, ...salvata } : { foto: oggi.foto, risposte: [], viste: 0 };
+  disegna();
+}
+
+function partitaLibera(nuova) {
+  modo = "libera";
+  chiave = CHIAVE_LIBERA;
+  const salvata = archivio.leggi(CHIAVE_LIBERA, null);
+  const valida = salvata && Array.isArray(salvata.foto) && salvata.foto.every((id) => perId.has(id));
+  partita = !nuova && valida ? { risposte: [], viste: 0, ...salvata } : { foto: fotoLibere(), risposte: [], viste: 0 };
+  salva();
+  try {
+    history.replaceState(null, "", `${location.pathname}?libera`);
+  } catch {
+    /* in qualche anteprima l'indirizzo non si può cambiare */
+  }
+  disegna();
+  if (nuova) radice.scrollIntoView({ block: "start" });
+}
+
+function salva() {
+  archivio.scrivi(chiave, partita);
+}
+
+// ------------------------------------------------------------------ schermate
+
+function disegna() {
+  clearInterval(timerContatore);
+  const n = partita.foto.length;
+  if (partita.viste < partita.risposte.length) return schermoRisposta(partita.viste);
+  if (partita.risposte.length < n) return schermoFoto(partita.risposte.length);
+  return schermoFine();
+}
+
+function testata(indice) {
+  const [a, m, g] = giorno.split("-").map(Number);
+  const libera = modo === "libera";
+  const passi = partita.foto.map((_, i) => {
+    const s = i < partita.risposte.length ? scarto(perId.get(partita.foto[i]), partita.risposte[i]) : null;
+    const classe = s === null ? (i === indice ? "attuale" : "") : s <= 2 ? "verde" : s <= 6 ? "giallo" : s <= 12 ? "arancio" : "rosso";
+    return `<li class="${classe}"><span class="visivamente-nascosto">Foto ${i + 1}${s === null ? "" : `: ${punti(s)} punti`}</span></li>`;
+  }).join("");
+  const data = `${g === 1 ? "1°" : g} ${MESI[m - 1]} ${a}`;
+  const sottotitolo = libera ? "Partita libera, con foto a caso." : oggi.prova ? `Partita di prova del ${data}.` : `Partita n. ${oggi.numero} del ${data}.`;
+  return `
+    <div class="quannu-testa">
+      <h1>Quannu fu?</h1>
+      <p class="nota">${sottotitolo} ${libera ? `<a href="${escape(location.pathname)}">Torna alla partita del giorno</a>` : `<a href="?libera">Gioca una partita libera</a>`}</p>
+    </div>
+    <ol class="quannu-passi" aria-label="Le cinque foto della partita">${passi}</ol>`;
+}
+
+function figura(f, indice) {
+  return `
+    <figure class="quannu-foto">
+      <button type="button" class="quannu-ingrandisci" data-ingrandisci aria-label="Ingrandisci la foto">
+        <img src="${indirizzo(`foto/${f.id}.jpg`)}" alt="${escape(f.alt)}" width="${f.w}" height="${f.h}" decoding="async" ${indice === 0 ? 'fetchpriority="high"' : ""}>
+      </button>
+      <figcaption class="quannu-luogo">${escape(f.luogo)}</figcaption>
+    </figure>`;
+}
+
+function collegaIngrandimento(f) {
+  radice.querySelector("[data-ingrandisci]")?.addEventListener("click", () => {
+    const finestra = document.createElement("dialog");
+    finestra.className = "quannu-grande";
+    finestra.innerHTML = `<img src="${indirizzo(`foto/${f.id}.jpg`)}" alt="${escape(f.alt)}"><form method="dialog"><button class="bottone secondario">Chiudi</button></form>`;
+    finestra.addEventListener("close", () => finestra.remove());
+    finestra.addEventListener("click", (e) => {
+      if (e.target === finestra || e.target.tagName === "IMG") finestra.close();
+    });
+    document.body.append(finestra);
+    if (finestra.showModal) finestra.showModal();
+    else finestra.setAttribute("open", "");
+  });
+}
+
+function preparaSuccessiva(indice) {
+  const prossima = perId.get(partita.foto[indice + 1]);
+  if (prossima) new Image().src = indirizzo(`foto/${prossima.id}.jpg`);
+}
+
+/** La foto da datare, con il cursore degli anni. */
+function schermoFoto(indice) {
+  const f = perId.get(partita.foto[indice]);
+  const iniziale = partita.bozza?.[f.id] ?? ANNO_INIZIALE;
+  radice.innerHTML = `
+    ${testata(indice)}
+    ${figura(f, indice)}
+    <form class="quannu-scelta" data-scelta novalidate>
+      <label class="quannu-domanda" for="anno">In che anno è stata scattata?</label>
+      <output class="quannu-anno" for="anno" data-anno aria-hidden="true">${iniziale}</output>
+      <div class="quannu-cursore">
+        <button type="button" class="quannu-passo" data-passo="-1" aria-label="Un anno prima">−</button>
+        <input id="anno" type="range" min="${ANNO_MIN}" max="${ANNO_MAX}" step="1" value="${iniziale}">
+        <button type="button" class="quannu-passo" data-passo="1" aria-label="Un anno dopo">+</button>
+      </div>
+      <div class="quannu-scala" aria-hidden="true">${[ANNO_MIN, 1900, 1950, ANNO_MAX].map((anno) => `<span style="left:${posizione(anno)}%">${anno}</span>`).join("")}</div>
+      <button class="bottone" type="submit">${indice + 1 < partita.foto.length ? "Conferma" : "Conferma l'ultima"}</button>
+    </form>`;
+  collegaIngrandimento(f);
+  preparaSuccessiva(indice);
+
+  const modulo = radice.querySelector("[data-scelta]");
+  const cursore = modulo.querySelector("#anno");
+  const uscita = modulo.querySelector("[data-anno]");
+  const aggiorna = () => {
+    uscita.textContent = cursore.value;
+    partita.bozza = { ...(partita.bozza || {}), [f.id]: Number(cursore.value) };
+  };
+  cursore.addEventListener("input", aggiorna);
+  cursore.addEventListener("change", salva);
+  cursore.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      modulo.requestSubmit();
+    }
+  });
+  modulo.querySelectorAll("[data-passo]").forEach((b) => b.addEventListener("click", () => {
+    cursore.value = String(Math.min(ANNO_MAX, Math.max(ANNO_MIN, Number(cursore.value) + Number(b.dataset.passo))));
+    aggiorna();
+    salva();
+  }));
+  modulo.addEventListener("submit", (e) => {
+    e.preventDefault();
+    partita.risposte.push(Number(cursore.value));
+    if (partita.bozza) delete partita.bozza[f.id];
+    salva();
+    if (partita.risposte.length === partita.foto.length) aggiornaStatistiche();
+    disegna();
+    radice.querySelector("[data-avanti]")?.focus({ preventScroll: true });
+  });
+}
+
+/** Dopo la risposta: l'anno giusto, i punti, la linea del tempo e la storia della foto. */
+function schermoRisposta(indice) {
+  const f = perId.get(partita.foto[indice]);
+  const risposta = partita.risposte[indice];
+  const s = scarto(f, risposta);
+  const ultima = indice + 1 === partita.foto.length;
+  radice.innerHTML = `
+    ${testata(indice)}
+    ${figura(f, indice)}
+    <section class="quannu-esito" aria-live="polite">
+      <p class="quannu-giusto"><span class="quannu-anno-giusto">${f.da !== undefined ? `${f.da}–${f.a}` : f.anno}</span> <span class="quannu-giudizio">${giudizio(s)}</span></p>
+      <p>Hai detto <strong>${risposta}</strong>: ${s === 0 ? "proprio così" : `${s} ${s === 1 ? "anno" : "anni"} di differenza`}. <strong>${numero(punti(s))} punti.</strong></p>
+      ${lineaDelTempo(f, risposta)}
+      <h2>${escape(f.titolo)}</h2>
+      <p>${escape(f.descrizione)}</p>
+      <p class="quannu-crediti">Foto: ${escape(f.autore)}, ${escape(f.licenza)}. <a href="${escape(f.fonte)}" target="_blank" rel="noopener">Scheda su Wikimedia Commons</a>.</p>
+      <p><button type="button" class="bottone" data-avanti>${ultima ? "Vedi il risultato" : "Prossima foto"}</button></p>
+    </section>`;
+  collegaIngrandimento(f);
+  preparaSuccessiva(indice);
+  radice.querySelector("[data-avanti]").addEventListener("click", () => {
+    partita.viste = indice + 1;
+    salva();
+    disegna();
+    radice.scrollIntoView({ block: "start" });
+  });
+}
+
+const posizione = (anno) => (100 * (anno - ANNO_MIN)) / (ANNO_MAX - ANNO_MIN);
+
+/** Linea dal 1860 al 2000 con la risposta data (cerchio) e l'anno giusto (ocra). */
+function lineaDelTempo(f, risposta) {
+  const [da, a] = intervallo(f);
+  const tacche = [];
+  for (let anno = ANNO_MIN; anno <= ANNO_MAX; anno += 20) tacche.push(`<span class="tacca" style="left:${posizione(anno)}%">${anno}</span>`);
+  const vicino = risposta < da ? da : risposta > a ? a : risposta;
+  const [p1, p2] = [posizione(Math.min(risposta, vicino)), posizione(Math.max(risposta, vicino))];
+  return `
+    <div class="quannu-linea" role="img" aria-label="Linea del tempo: hai risposto ${risposta}, la foto è ${annoScritto(f).replace("nel ", "del ")}">
+      <span class="asse"></span>
+      ${p2 > p1 ? `<span class="distanza" style="left:${p1}%;width:${p2 - p1}%"></span>` : ""}
+      <span class="giusto" style="left:calc(${posizione(da)}% - 9px);width:calc(${posizione(a) - posizione(da)}% + 18px)"></span>
+      <span class="tua" style="left:${posizione(risposta)}%"><span>${risposta}</span></span>
+      ${tacche.join("")}
+    </div>`;
+}
+
+/** Fine partita: punteggio, condivisione, statistiche, mappa dei luoghi. */
+async function schermoFine() {
+  const righe = partita.foto.map((id, i) => {
+    const f = perId.get(id);
+    const s = scarto(f, partita.risposte[i]);
+    return { f, s, p: punti(s), risposta: partita.risposte[i] };
+  });
+  const totale = righe.reduce((t, r) => t + r.p, 0);
+  const libera = modo === "libera";
+  const testo = condivisione(righe, totale);
+  const url = indirizzoPubblico("quannu/");
+  const ancora = `<button type="button" class="bottone${libera ? "" : " secondario"}" data-altra>Gioca un'altra partita</button>`;
+  radice.innerHTML = `
+    ${testata(-1)}
+    <section class="quannu-fine">
+      <p class="quannu-totale"><span class="quannu-totale-numero">${numero(totale)}</span> punti su ${numero(PER_PARTITA * 1000)}</p>
+      <ol class="quannu-riepilogo">
+        ${righe.map((r) => `
+          <li>
+            <img src="${indirizzo(`foto/${r.f.id}.jpg`)}" alt="" width="${r.f.w}" height="${r.f.h}" loading="lazy">
+            <span class="quannu-riepilogo-testo"><strong>${escape(r.f.titolo)}</strong><br><span class="nota">${escape(r.f.luogo)}, ${r.f.da !== undefined ? `${r.f.da}–${r.f.a}` : r.f.anno}. Hai detto ${r.risposta}.</span></span>
+            <span class="quannu-riepilogo-punti">${numero(r.p)}</span>
+          </li>`).join("")}
+      </ol>
+      ${libera
+        ? `<div class="bottoni">${ancora}<a class="bottone secondario" href="${escape(location.pathname)}">Partita del giorno</a></div>`
+        : `<div class="bottoni">
+            <a class="bottone" href="${escape(linkWhatsApp(testo, url))}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
+            <button type="button" class="bottone secondario" data-copia>Copia il risultato</button>
+          </div>
+          <p class="messaggio ok" data-copiato role="status"></p>
+          <div class="paisi-ancora">
+            <p>Vuoi giocare ancora? Le partite libere usano altre foto e non contano nelle statistiche.</p>
+            ${ancora}
+          </div>
+          <h2>Le tue partite</h2>
+          ${statisticheHtml()}
+          <p>Le prossime foto tra <span class="contatore" data-contatore></span>.</p>`}
+      <h2>Dove sono state scattate</h2>
+      <div data-mappa-luoghi></div>
+      <p><a href="${indirizzo("unnisi/")}">Prova anche «Unni si?»: indovina dove sei in Sicilia con Street View</a></p>
+    </section>`;
+  radice.querySelector("[data-altra]").addEventListener("click", () => partitaLibera(true));
+  radice.querySelector("[data-copia]")?.addEventListener("click", async () => {
+    const esito = await condividi(testo, url);
+    radice.querySelector("[data-copiato]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
+  });
+  const contatore = radice.querySelector("[data-contatore]");
+  if (contatore) {
+    const scorri = () => {
+      const ms = msAMezzanotteRoma();
+      if (ms < 1000 || oggiRoma() !== giorno) return location.reload();
+      const sec = Math.floor(ms / 1000);
+      contatore.textContent = [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60].map((v) => String(v).padStart(2, "0")).join(":");
+    };
+    scorri();
+    timerContatore = setInterval(scorri, 1000);
+  }
+  const conLuogo = righe.map((r, i) => ({ ...r, i })).filter((r) => r.f.comune);
+  if (conLuogo.length) {
+    const contenitore = radice.querySelector("[data-mappa-luoghi]");
+    const mappa = await creaMappa(contenitore, {
+      etichetta: "Mappa della Sicilia con i luoghi delle foto della partita",
+      descrivi: (c) => {
+        const qui = conLuogo.filter((r) => r.f.comune === c.id);
+        return `<strong>${escape(c.nome)}</strong>${qui.length ? qui.map((r) => `${escape(r.f.titolo)} (${r.f.anno})`).join("<br>") : ""}`;
+      },
+    });
+    if (!contenitore.isConnected) return;
+    const perComune = new Map();
+    for (const r of conLuogo) perComune.set(r.f.comune, [...(perComune.get(r.f.comune) || []), r.i + 1]);
+    mappa.segna([...perComune].map(([id, numeri]) => ({ id, testo: numeri.join(", "), grande: true })));
+  }
+}
+
+function condivisione(righe, totale) {
+  const titolo = modo === "libera" ? "Quannu fu? libero" : oggi.prova ? "Quannu fu? di prova" : `Quannu fu? n. ${oggi.numero}`;
+  return `${titolo}: ${numero(totale)}/${numero(PER_PARTITA * 1000)}\n${righe.map((r) => quadratino(r.s)).join("")}`;
+}
+
+function aggiornaStatistiche() {
+  if (modo !== "giorno") return;
+  const s = archivio.leggi(CHIAVE_STATISTICHE, { giocate: 0, somma: 0, record: 0, ultimo: null });
+  if (s.ultimo === giorno) return;
+  const totale = partita.foto.reduce((t, id, i) => t + punti(scarto(perId.get(id), partita.risposte[i])), 0);
+  s.giocate += 1;
+  s.somma += totale;
+  s.record = Math.max(s.record, totale);
+  s.ultimo = giorno;
+  archivio.scrivi(CHIAVE_STATISTICHE, s);
+}
+
+function statisticheHtml() {
+  const s = archivio.leggi(CHIAVE_STATISTICHE, { giocate: 0, somma: 0, record: 0 });
+  return `
+    <div class="statistiche">
+      <div><b>${s.giocate}</b><span>giocate</span></div>
+      <div><b>${s.giocate ? numero(Math.round(s.somma / s.giocate)) : "–"}</b><span>media</span></div>
+      <div><b>${numero(s.record)}</b><span>record</span></div>
+    </div>`;
+}
+
+avvia().catch((errore) => {
+  console.error(errore);
+  radice.insertAdjacentHTML("beforeend", `<p class="avviso">Non riesco a caricare il gioco. Ricarica la pagina tra poco.</p>`);
+});

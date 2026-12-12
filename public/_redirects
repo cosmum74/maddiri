@@ -1,0 +1,5 @@
+# Vecchi indirizzi dei giochi, prima del cambio di nome (dicembre 2026)
+/paisi /unnisi/ 301
+/paisi/* /unnisi/:splat 301
+/quiz /comuparri/ 301
+/quiz/* /comuparri/:splat 301
