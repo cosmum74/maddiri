@@ -24,7 +24,7 @@ paisi_turni = 5
 paisi_secondi = 30
 # Chiave di Google Maps per il browser (si vede nelle pagine: va limitata all'indirizzo del sito,
 # vedi il README). Finché è vuota, la pagina del gioco mostra un avviso.
-google_chiave = ""
+google_chiave = "AIzaSyB9SzuKOyKXswn962mGBGqtSfNkMG8yp6M"
 
 # Sotto questa soglia di partite la stima del quiz usa soprattutto gli studi di dialettologia
 # e indica solo la provincia.
