@@ -35,6 +35,11 @@ function caricaGoogle(chiave) {
 }
 
 const SICILIA = { north: 38.82, south: 36.62, west: 12.38, east: 15.68 };
+// L'isola principale, da Capo Lilibeo a Capo Peloro e da Capo Passero a Capo Rasocolmo: nella mappa
+// del segno la riempie tutta; per le isole minori si sposta la mappa.
+const ISOLA = { north: 38.3, south: 36.64, west: 12.42, east: 15.66 };
+// in basso un po' di più: c'è la striscia con i crediti di Google
+const MARGINI_ISOLA = { top: 6, right: 6, bottom: 16, left: 6 };
 const MARGINE = 48; // pixel liberi attorno ai segni quando la mappa li inquadra
 const STILE = [
   { featureType: "poi", stylers: [{ visibility: "off" }] },
@@ -95,8 +100,10 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
     // poco ingrandita Google blocca il centro a metà dei limiti, e poi fitBounds cambia solo lo zoom.
     // La risposta finiva così sempre tra Canicattì e Caltanissetta, invece che sul posto vero.
     styles: STILE,
+    // zoom anche a metà tra due livelli: così la Sicilia riempie la scatola, qualunque misura abbia
+    isFractionalZoomEnabled: true,
   });
-  carta.fitBounds(SICILIA, 0);
+  carta.fitBounds(ISOLA, MARGINI_ISOLA);
 
   let bloccata = false;
   const mio = new Segnaposto("segno");
@@ -167,10 +174,46 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
     clearTimeout(rinvio);
   }
 
+  // Durante il turno l'isola riempie la mappa, piccola o ingrandita che sia. Se però il giocatore
+  // l'ha già spostata o ingrandita, la sua vista resta com'è.
+  let turnoInCorso = false;
+  let vistaNostra = null; // zoom e centro subito dopo l'ultima volta che abbiamo inquadrato l'isola
+
+  function inquadraIsola() {
+    vistaNostra = null;
+    carta.fitBounds(ISOLA, MARGINI_ISOLA);
+    event.addListenerOnce(carta, "idle", () => {
+      const c = carta.getCenter();
+      vistaNostra = { zoom: carta.getZoom(), lat: c.lat(), lng: c.lng() };
+    });
+  }
+
+  function vistaIntatta() {
+    if (!vistaNostra) return true;
+    const c = carta.getCenter();
+    return (
+      Math.abs(carta.getZoom() - vistaNostra.zoom) < 0.01 &&
+      Math.abs(c.lat() - vistaNostra.lat) < 1e-4 &&
+      Math.abs(c.lng() - vistaNostra.lng) < 1e-4
+    );
+  }
+
+  function adattaIsola() {
+    if (turnoInCorso && vistaIntatta()) inquadraIsola();
+  }
+
+  // Quando la scatola cambia misura (si ingrandisce sotto il mouse, si gira il telefono) si inquadra
+  // di nuovo: subito dopo, e ancora una volta poco più tardi, se Google ha notato la misura in ritardo.
   new ResizeObserver(() => {
-    if (!inquadratura) return;
     clearTimeout(rinvio);
-    rinvio = setTimeout(applicaInquadratura, 150);
+    if (inquadratura) {
+      rinvio = setTimeout(applicaInquadratura, 150);
+    } else if (turnoInCorso && vistaIntatta()) {
+      rinvio = setTimeout(() => {
+        adattaIsola();
+        rinvio = setTimeout(adattaIsola, 350);
+      }, 100);
+    }
   }).observe(mappa);
 
   let panorama = null;
@@ -234,8 +277,9 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
       pulisci();
       smettiDiInquadrare();
       bloccata = false;
+      turnoInCorso = true;
       carta.setOptions({ draggableCursor: "crosshair" });
-      carta.fitBounds(SICILIA, 0);
+      inquadraIsola();
     },
 
     blocca() {
@@ -246,6 +290,7 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
     mostraRisposta({ segno, vero }) {
       pulisci();
       bloccata = true;
+      turnoInCorso = false;
       const giusto = new Segnaposto("vero");
       giusto.metti(vero);
       disegnati.push(giusto);
@@ -262,6 +307,7 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
     mostraRiepilogo(tentativi) {
       pulisci();
       bloccata = true;
+      turnoInCorso = false;
       const punti = [];
       for (const t of tentativi) {
         if (!t.vero) continue;

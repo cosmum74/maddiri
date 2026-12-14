@@ -196,7 +196,7 @@ function annuncia(testo) {
 
 function aggiornaBottone() {
   el.indovina.disabled = !segno;
-  el.indovina.textContent = segno ? "Indovina: è qui!" : "Tocca la mappa dove pensi di essere";
+  el.indovina.textContent = segno ? "Sugnu ccà" : "Tocca la mappa dove pensi di essere";
   el.scena.classList.toggle("con-segno", Boolean(segno));
 }
 

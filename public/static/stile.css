@@ -1796,12 +1796,14 @@ html.in-scena body {
 
 .scena.gioco .scena-mappa:hover,
 .scena.gioco .scena-mappa:focus-within {
-  width: min(36rem, 46vw);
+  width: min(52rem, 62vw);
 }
 
+/* più alta possibile ma sempre sotto la barra in alto: i 12rem sono barra, pulsante e crediti di Google */
 .scena.gioco .scena-mappa:hover .scena-mappa-tela,
 .scena.gioco .scena-mappa:focus-within .scena-mappa-tela {
-  height: min(26rem, 56vh);
+  height: max(11.5rem, min(34rem, calc(100vh - 12rem)));
+  height: max(11.5rem, min(34rem, calc(100dvh - 12rem)));
 }
 
 .scena-mappa-comandi {
