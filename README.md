@@ -1,0 +1,194 @@
+# Maddiri
+
+In siciliano «mi devi dire».
+
+Giochi e mappe sul siciliano: **Comu parri?**, il quiz che indovina il tuo paese da come parli, **Unni si?**, il gioco del giorno con Street View, e **Quannu fu?**, le foto della Sicilia di una volta.
+
+- **Comu parri?** (pagina `comuparri/`): 20 domande su parole e pronunce che cambiano da zona a zona. Alla fine la mappa della Sicilia si colora dove si parla come te. Chi vuole indica dove è cresciuto e le sue risposte entrano nelle mappe.
+- **Unni si?** (pagina `unnisi/`): ogni giorno cinque posti a caso della Sicilia, dentro Google Street View. In ogni posto si hanno 30 secondi per guardarsi intorno (e camminare), poi si mette un segno sulla mappa: più è vicino, più punti (fino a 1000 a posto). Classifica del giorno e della settimana con un nome scelto dal giocatore, senza registrazione. Dopo la partita del giorno ci sono le partite libere, con posti sempre nuovi.
+- **Quannu fu?**: cinque foto storiche al giorno; per ognuna si indovina l'anno. Anche qui, partite libere a volontà.
+- **Le mappe**: una per domanda, comune per comune, costruita con le risposte dei giocatori.
+
+Costo: 0 €, finché Unni si? resta nelle quote gratuite di Google (circa 5.000 partite al mese, vedi sotto). Manutenzione: praticamente nessuna.
+
+Nel codice il gioco con Street View si chiama ancora `paisi` (il suo primo nome): file, funzioni e tabelle del database. Per chi gioca conta solo il nome scritto in `contenuti/sito.toml`.
+
+---
+
+## Pubblicare il sito (una volta sola, circa 20 minuti)
+
+Servono due account gratuiti: GitHub (dove stanno i file) e Cloudflare (che pubblica il sito e conserva le risposte).
+
+### 1. Mettere i file su GitHub
+
+Prima di tutto estrai `maddiri.zip` (su Windows: tasto destro → **Estrai tutto**; su Mac: doppio clic): ottieni la cartella `maddiri`. Non caricare i file direttamente dallo zip.
+
+**Con GitHub Desktop (consigliato).** È un programma gratuito che carica tutto in una volta, senza limiti sul numero di file, e rende facili anche gli aggiornamenti.
+
+1. Scarica GitHub Desktop da [desktop.github.com](https://desktop.github.com) e accedi con il tuo account GitHub.
+2. **File → Add local repository**, scegli la cartella `maddiri`. Il programma dice che non è ancora un repository: clicca **create a repository**, poi **Create repository**.
+3. In alto clicca **Publish repository**, lascia il nome `maddiri` e conferma. «Keep this code private» va bene sia attivo sia no.
+
+Per aggiornare: copia i file nuovi dentro la cartella `maddiri` (sostituendo quelli vecchi), apri GitHub Desktop, scrivi due parole nel riquadro **Summary**, clicca **Commit to main** e poi **Push origin**.
+
+**Dal browser.** GitHub accetta al massimo 100 file per volta e il progetto ne ha circa 110, quindi si carica in due volte. Usa Chrome o Edge e trascina sempre **cartelle intere** dalla pagina principale del repository: un file trascinato da solo finisce nella cartella che stai guardando, non in quella giusta.
+
+1. Su [github.com](https://github.com) crea un nuovo repository chiamato `maddiri` (pubblico o privato, va bene uguale), senza README né altri file.
+2. Clicca **uploading an existing file**, trascina la cartella `public` (circa 90 file) e clicca **Commit changes**.
+3. Torna alla pagina principale del repository, **Add file → Upload files**, trascina insieme le cartelle `functions`, `lib`, `contenuti`, `strumenti` e il file `README.md`, poi **Commit changes**.
+
+Se compare «Yowza, that's a lot of files», ricarica la pagina prima di riprovare. Se qualche file è finito nel posto sbagliato, la cosa più semplice è cancellare il repository (**Settings**, in fondo alla pagina **Delete this repository**) e ricominciare.
+
+### 2. Pubblicare con Cloudflare Pages
+
+1. Crea un account gratuito su [dash.cloudflare.com](https://dash.cloudflare.com).
+2. Vai su **Workers & Pages**, poi **Create**, scheda **Pages**, poi **Connect to Git** (o «Import an existing Git repository»).
+3. Collega il tuo account GitHub e scegli il repository `maddiri`.
+4. Nelle impostazioni di build:
+   - **Project name**: `maddiri` (diventerà l'indirizzo `maddiri.pages.dev`)
+   - **Framework preset**: None
+   - **Build command**: `python3 strumenti/genera_sito.py` (così Cloudflare rigenera le pagine a ogni modifica: vedi «Aggiornare il sito»)
+   - **Build output directory**: `public`
+5. Clicca **Save and Deploy**. Dopo un minuto il sito è online.
+
+### 3. Collegare il database delle risposte
+
+1. Sempre su Cloudflare, vai su **Storage & Databases** → **D1 SQL Database** → **Create** e chiamalo `maddiri`.
+2. Apri il progetto Pages `maddiri` → **Settings** → **Bindings** → **Add** → **D1 database**.
+3. **Variable name**: `DB` (proprio così, in maiuscolo). **D1 database**: `maddiri`. Salva.
+4. Vai su **Deployments** e, sull'ultimo deploy, clicca **Retry deployment**: serve perché il collegamento abbia effetto.
+
+Le tabelle del database si creano da sole alla prima risposta.
+
+### 4. Controllare che funzioni
+
+- Apri `https://maddiri.pages.dev/comuparri/`, fai il quiz e invia le risposte.
+- Apri `https://maddiri.pages.dev/api/conteggi`: entro qualche minuto vedrai il tuo comune con `"n":1`.
+
+Se Cloudflare ti ha dato un indirizzo diverso (per esempio `maddiri-abc.pages.dev`), scrivilo in `contenuti/sito.toml` alla voce `url` (vedi «Aggiornare il sito»): serve per le anteprime dei link su WhatsApp.
+
+### 5. Attivare Unni si? (Google Street View, circa 15 minuti)
+
+Unni si? usa Street View e le mappe di Google, che chiedono un account Google Cloud con una carta di pagamento anche per l'uso gratuito. Ogni mese Google regala 5.000 caricamenti di Street View e 10.000 di mappe: ogni partita ne usa uno di ciascuno, quindi fino a circa 5.000 partite al mese non si paga niente. La ricerca dei posti (i «metadati» di Street View) è sempre gratuita. Al punto 5 c'è il limite giornaliero che evita di pagare anche se il gioco diventasse popolare.
+
+1. Entra su [console.cloud.google.com](https://console.cloud.google.com) con un account Google e crea un progetto chiamato `maddiri`.
+2. **Fatturazione**: collega un account di fatturazione al progetto (serve la carta). Consiglio: in **Fatturazione → Budget e avvisi** crea un budget di 1 € con avviso via email, così sai subito se succede qualcosa di strano.
+3. **API e servizi → Libreria**: attiva **Maps JavaScript API** e **Street View Static API**.
+4. **API e servizi → Credenziali → Crea credenziali → Chiave API**, due volte:
+   - **Chiave del browser**. In «Restrizioni dell'applicazione» scegli **Siti web** e aggiungi `https://maddiri.pages.dev/*` (e l'eventuale dominio tuo). In «Restrizioni API» scegli solo **Maps JavaScript API**. Copia la chiave in `contenuti/sito.toml` alla voce `google_chiave` (su GitHub basta modificare il file, vedi «Aggiornare il sito»). Questa chiave si vede nelle pagine: è normale, la protegge la restrizione sul sito.
+   - **Chiave del server**. «Restrizioni dell'applicazione»: nessuna. «Restrizioni API»: solo **Street View Static API**. Questa invece è segreta: non va nei file. Su Cloudflare apri il progetto Pages `maddiri` → **Settings → Variables and Secrets → Add**, tipo **Secret**, nome `GOOGLE_CHIAVE_SERVER`, valore la chiave.
+5. **Limite giornaliero** (consigliato): in Google Cloud vai su **Google Maps Platform → Quote**, scegli **Maps JavaScript API** e abbassa il limite di caricamenti al giorno a 160. Così si resta sotto le 5.000 partite al mese; se un giorno il limite viene raggiunto, il gioco riprende il giorno dopo.
+6. Sempre in **Variables and Secrets** aggiungi un altro Secret, `SEGRETO_PAISI`, con una frase qualunque lunga e inventata: serve a rendere imprevedibili i posti dei giorni futuri. Poi **Deployments → Retry deployment**.
+
+Prova: apri `https://maddiri.pages.dev/unnisi/` e premi «Gioca». La prima partita del giorno impiega qualche secondo in più, perché il server cerca i cinque posti del giorno.
+
+Le regole di Google che il sito rispetta: accanto a Street View c'è solo la mappa di Google (non la nostra), il logo e i crediti di Google restano visibili, la pagina `info/` rimanda ai termini e alla privacy di Google, e i posti e le partite si cancellano dal database dopo 30 giorni.
+
+### 6. Un indirizzo tutto tuo (facoltativo)
+
+L'indirizzo gratuito `maddiri.pages.dev` funziona per sempre. Un dominio (`maddiri.it`, `maddiri.com`…) costa una decina di euro l'anno e si può aggiungere in qualunque momento, ma conviene deciderlo **prima di far girare il link**: nomi in classifica, statistiche e quiz a metà restano nel browser legati all'indirizzo, e chi cambia indirizzo li perde. Anche i link già condivisi porterebbero al vecchio indirizzo.
+
+- **Un .com (il più semplice)**: su Cloudflare vai su **Domain Registration → Register Domains**, cerca il nome e compralo (Cloudflare lo vende a prezzo di costo, uguale anche ai rinnovi). Poi apri il progetto Pages `maddiri` → **Custom domains → Set up a custom domain** e scrivi il dominio: Cloudflare fa tutto da solo. Aggiungi anche la versione con `www`.
+- **Un .it**: Cloudflare non lo vende, quindi lo compri da un registrar italiano (per registrarlo serve cittadinanza o residenza nell'Unione europea). Poi su Cloudflare clicca **Add a domain** (piano Free): Cloudflare ti dà due «nameserver», che devi scrivere nel pannello del registrar al posto dei suoi. Quando Cloudflare conferma che il dominio è attivo (da pochi minuti a qualche ora), fai **Custom domains** come sopra. Senza questo passaggio dei nameserver Cloudflare non può usare l'indirizzo senza `www`.
+
+Quando il dominio funziona: scrivilo in `contenuti/sito.toml` alla voce `url` (per esempio `https://maddiri.it`) e aggiungi `https://maddiri.it/*` e `https://www.maddiri.it/*` ai siti ammessi della chiave del browser di Google (punto 5). L'indirizzo `maddiri.pages.dev` continua a funzionare.
+
+---
+
+## Aggiornare il sito
+
+Ogni volta che su GitHub cambia qualcosa, Cloudflare ripubblica il sito da solo in un paio di minuti, sia su `maddiri.pages.dev` sia sull'eventuale dominio. Le risposte del quiz e le classifiche restano nel database: gli aggiornamenti non le toccano.
+
+- **Piccole modifiche ai testi**: su GitHub apri il file (per esempio `contenuti/domande.toml` o `contenuti/sito.toml`), clicca la matita, modifica e premi **Commit changes**. Cloudflare rigenera le pagine con `python3 strumenti/genera_sito.py`. Se nel file c'è un errore, il deploy si ferma con il messaggio dell'errore (lo vedi in **Deployments**) e online resta la versione di prima.
+- **File nuovi o cambiati** (per esempio quelli che ti preparo io): su GitHub, **Add file → Upload files**, trascina i file nelle cartelle giuste e premi **Commit changes**. I file con lo stesso nome vengono sostituiti.
+- **Qualcosa è andato storto**: su Cloudflare apri **Deployments**, scegli una versione precedente e, dal menu con i tre puntini, **Rollback to this deployment**. Il sito torna com'era in pochi secondi.
+
+---
+
+## Cambiare qualcosa
+
+Tutti i testi modificabili stanno in `contenuti/`:
+
+- `contenuti/domande.toml`: domande e risposte del quiz. Si può correggere un testo quando si vuole, ma **gli `id` non vanno mai cambiati dopo il lancio** (le risposte raccolte sono legate agli id).
+- `contenuti/sito.toml`: nome del sito e dei giochi, indirizzo, date di partenza dei giochi del giorno, numero di posti e secondi di Unni si?, chiave di Google per il browser. Gli indirizzi delle pagine (`comuparri/`, `unnisi/`, `quannu/`) invece non cambiano con i nomi: dopo la pubblicazione è meglio lasciarli così.
+- `contenuti/foto.toml`: le foto di Quannu fu?. Per aggiungerne una basta il nome del file su Wikimedia Commons, l'anno e i testi; poi `python3 strumenti/prepara_foto.py` la scarica e la ridimensiona (serve Pillow: `pip install pillow`). Vanno bene solo foto in pubblico dominio o con licenza libera, e senza persone famose.
+
+Su GitHub basta salvare il file: Cloudflare rigenera le pagine (vedi «Aggiornare il sito»). Sul computer invece, dopo una modifica, si rigenerano con Python 3.11 o più recente:
+
+```
+python3 strumenti/genera_sito.py
+```
+
+---
+
+## Come funziona la stima
+
+Per ogni comune e ogni domanda il sito stima quanto è frequente ogni risposta, usando le risposte di chi è cresciuto lì e, con peso minore, nei comuni vicini. Le venti risposte di chi gioca vengono confrontate con tutti i comuni: vince quello dove sono, tutte insieme, più probabili.
+
+Finché le partite sono poche (meno di 300, regolabile in `sito.toml`), la stima parte dalla classificazione dei dialetti siciliani negli studi di dialettologia, e il risultato indica solo la **provincia** e i paesi più simili. Quando i dati bastano, il sito indica il **comune**.
+
+## Come funziona Unni si?
+
+- Il server sceglie i posti: un comune a caso, un punto dove ci sono case e il panorama di Google più vicino (solo foto di Google, niente foto di privati), almeno 20 km tra un posto e l'altro. I punti con le case vengono dalle sezioni di censimento dell'Istat (`lib/paisi-abitati.js`, preparato da `strumenti/prepara_abitati.py`): circa 9 posti su 10 cadono in un paese o in una città, 1 su 10 in una frazione o in una borgata, mai in piena campagna. La quota delle frazioni si cambia in `lib/paisi.js` (`QUOTA_FRAZIONI`; con `0` solo paesi e città).
+- I posti del giorno sono uguali per tutti e si preparano alla prima partita; quelli di domani si preparano in anticipo. Se cambia il modo di scegliere i posti (`VERSIONE_POSTI` in `lib/paisi.js`), i giorni già preparati ma non ancora giocati da nessuno si rifanno da soli.
+- Il server tiene anche il tempo (30 secondi più 10 di margine per il caricamento) e calcola i punti: 1000 entro 100 metri, poi `1000 × e^(−km/35)`, cioè circa 870 a 5 km, 750 a 10 km, 420 a 30 km, 240 a 50 km.
+- Classifica: chi vuole sceglie un nome (da 3 a 18 caratteri, i nomi offensivi sono rifiutati). Il server dà al browser un codice segreto e conserva solo la sua impronta: nessun altro può usare quel nome. Con lo stesso nome si gioca una sola partita del giorno. Il link «Copia il link del tuo nome» porta nome e codice su un altro dispositivo.
+- Per togliere un nome dalla classifica: Cloudflare → D1 → `maddiri` → **Console**, e
+  `DELETE FROM paisi_classifica WHERE chiave_nome = 'nomeinminuscolo';` (la `chiave_nome` è il nome in minuscolo, senza spazi né accenti). Per liberare anche il nome: `DELETE FROM paisi_giocatori WHERE chiave_nome = 'nomeinminuscolo';`.
+- Imbrogliare è possibile (come su ogni gioco di questo tipo, chi sa usare gli strumenti del browser può scoprire il posto): è una classifica tra amici.
+
+## Dati raccolti
+
+Nessun dato personale: niente email, cookie o indirizzo IP salvato. Per ogni partita del quiz inviata si salvano le risposte, il comune in cui la persona è cresciuta, la fascia d'età e quanto parla siciliano (questi due facoltativi) e il giorno. Gli invii ripetuti dallo stesso browser, o fatti in pochi secondi, vengono conservati ma non contano nelle mappe. Per Unni si? si salvano, senza sapere chi gioca, i segni sulla mappa, i punti e i tempi di ogni partita (cancellati dopo 30 giorni) e, per chi entra in classifica, il nome scelto e i punteggi. I dettagli sono nella pagina `info/` del sito.
+
+Per scaricare tutte le risposte: Cloudflare → D1 → `maddiri` → **Console**, oppure il pulsante di esportazione.
+
+## Limiti del piano gratuito
+
+- Pagine, mappe e Quannu fu?: illimitati.
+- Funzioni (i due giochi con il server): 100.000 richieste al giorno. Una partita del quiz ne usa 1, una di Unni si? circa 11.
+- Database: 100.000 righe scritte al giorno. Una partita del quiz ne scrive circa 3, una di Unni si? circa 16.
+- Google: 5.000 partite di Unni si? al mese gratis (vedi «Attivare Unni si?»). Oltre, Google fa pagare circa 14 dollari ogni 1.000 partite in più, a meno che non abbassi il limite giornaliero come spiegato sopra.
+
+Se il sito diventasse così popolare da superarli, il piano Workers Paid costa 5 dollari al mese. Fino ad allora, se un limite viene superato, le risposte restano salvate sul telefono di chi gioca e vengono inviate alla sua visita successiva.
+
+---
+
+## Per chi programma
+
+```
+public/          il sito statico (pagine generate, CSS, JavaScript, dati)
+functions/api/   le funzioni Cloudflare: POST /api/risposta, GET /api/conteggi e /api/paisi/*
+lib/             validazione, database e server di Unni si? (lib/regole.js e lib/paisi-dati.js sono generati)
+contenuti/       domande e impostazioni
+strumenti/       generatore delle pagine, preparazione dei dati geografici e delle foto
+```
+
+Prova in locale con il database (serve Node.js):
+
+```
+cd strumenti && npm install && cd ..
+strumenti/node_modules/.bin/wrangler pages dev public --d1 DB=maddiri-locale
+```
+
+Per provare Unni si? in locale senza Google, crea un file `.dev.vars` (non va su GitHub) con `GOOGLE_CHIAVE_SERVER`, `SEGRETO_PAISI` e `GOOGLE_METADATI_URL` che punta a un finto servizio dei metadati. Le pagine generate con `--anteprima` invece funzionano senza server: Unni si? usa le foto di Quannu fu? al posto di Street View e la mappa del sito al posto di quella di Google.
+
+Rigenerare mappe e dati dei comuni (scarica circa 160 MB di dati ISTAT):
+
+```
+sh strumenti/scarica_dati.sh
+python3 strumenti/prepara_dati.py
+python3 strumenti/prepara_abitati.py   # dove ci sono case, per Unni si?
+python3 strumenti/genera_sito.py
+python3 strumenti/immagine_condivisione.py   # anteprima dei link e icone (serve Chrome)
+```
+
+## Fonti e licenze
+
+- Confini dei comuni (mappe e scelta dei posti di Unni si?): ISTAT, confini amministrativi al 1° gennaio 2025, CC BY 4.0.
+- Centri abitati, frazioni e numero di edifici (posti di Unni si? dove ci sono case): ISTAT, basi territoriali 2021 (sezioni di censimento della Sicilia), CC BY 4.0.
+- Immagini e mappe di Unni si?: Google Street View e Google Maps, tramite le API ufficiali e secondo i loro termini.
+- Dati dei comuni (popolazione, altitudine, abitanti, patroni, nomi in siciliano): Wikidata, CC0.
+- Zone dialettali della stima iniziale: classificazione di Giorgio Piccitto e studi successivi; varianti da lavori di dialettologia e dai cataloghi dei beni etnografici della Regione Siciliana.
+- Foto di Quannu fu?: Wikimedia Commons, in pubblico dominio o CC BY-SA 4.0 (Archivio Storico del Touring Club Italiano, Fondo Paolo Monti della BEIC e altri); l'elenco completo con autori e licenze è nella pagina `info/` del sito.
+- Caratteri: Young Serif e Hanken Grotesk, SIL Open Font License (testi in `public/static/font/`).

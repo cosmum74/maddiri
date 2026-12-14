@@ -580,7 +580,7 @@ class Pagine:
   <p>All'inizio le risposte sono poche, così la stima parte da quello che dicono gli studi di dialettologia sulle grandi aree dell'isola (per esempio, che nel Messinese si dice <i>quandu</i> e non <i>quannu</i>). Man mano che arrivano le risposte, contano solo i dati raccolti.</p>
 
   <h2 id="unnisi">Come funziona {e(self.sito['paisi_nome'])}</h2>
-  <p>Ogni giorno il sito sceglie {IN_LETTERE[self.dati_paisi['turni']]} posti a caso in Sicilia, isole comprese, tra quelli fotografati da Google Street View: prima un comune a caso, poi un punto a caso dentro il comune e la foto di Street View più vicina. In ogni posto hai {self.dati_paisi['secondi']} secondi; se allo scadere hai già messo il segno sulla mappa vale quello, altrimenti il posto vale zero.</p>
+  <p>Ogni giorno il sito sceglie {IN_LETTERE[self.dati_paisi['turni']]} posti a caso in Sicilia, isole comprese, tra quelli fotografati da Google Street View: prima un comune a caso, poi un punto dove ci sono case (quasi sempre in paese o in città, ogni tanto in una frazione) e la foto di Street View più vicina. In ogni posto hai {self.dati_paisi['secondi']} secondi; se allo scadere hai già messo il segno sulla mappa vale quello, altrimenti il posto vale zero.</p>
   <p>I punti dipendono dalla distanza tra il tuo segno e il posto vero: mille entro cento metri, circa 870 a 5 km, 750 a 10 km, 420 a 30 km, 240 a 50 km e quasi niente oltre i 150 km. Il conto lo fa il server, così vale per tutti allo stesso modo.</p>
   <p>Per entrare in classifica basta scegliere un nome, senza registrazione e senza password. Il nome resta legato al tuo browser con un codice segreto, così nessun altro può usarlo; per giocare con lo stesso nome su un altro telefono c'è un link apposta. Nella classifica di ogni giorno conta solo la prima partita. È una classifica tra amici, basata sulla fiducia: chi vuole imbrogliare ci riesce, ma non vince niente. I nomi offensivi vengono tolti.</p>
 
@@ -594,6 +594,7 @@ class Pagine:
   <h2 id="dati">Dati e fonti</h2>
   <ul>
     <li>Confini dei comuni: ISTAT, confini amministrativi al 1° gennaio 2025, licenza CC BY 4.0, semplificati per il web.</li>
+    <li>Centri abitati, frazioni e numero di edifici (per scegliere i posti di Unni si? dove ci sono case): ISTAT, basi territoriali 2021, licenza CC BY 4.0.</li>
     <li>Immagini e mappe di {e(self.sito['paisi_nome'])}: Google Maps e Google Street View, mostrate con gli strumenti ufficiali di Google.</li>
     <li>Popolazione, altitudine, abitanti, patroni e nomi in siciliano dei comuni: Wikidata, licenza CC0.</li>
     <li>Le zone usate per la stima iniziale seguono la classificazione dei dialetti siciliani di Giorgio Piccitto, ripresa negli studi successivi; le singole varianti vengono da lavori di dialettologia e da cataloghi dei beni etnografici della Regione.</li>

@@ -35,7 +35,7 @@ function caricaGoogle(chiave) {
 }
 
 const SICILIA = { north: 38.82, south: 36.62, west: 12.38, east: 15.68 };
-const LIMITI = { north: 39.7, south: 34.9, west: 11.0, east: 16.9 };
+const MARGINE = 48; // pixel liberi attorno ai segni quando la mappa li inquadra
 const STILE = [
   { featureType: "poi", stylers: [{ visibility: "off" }] },
   { featureType: "transit", stylers: [{ visibility: "off" }] },
@@ -48,7 +48,7 @@ const STILE = [
 export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) {
   problema = alProblema;
   await caricaGoogle(config.chiave);
-  const [{ Map, OverlayView, Polyline }, { StreetViewPanorama }, { LatLngBounds, ControlPosition }] = await Promise.all([
+  const [{ Map, OverlayView, Polyline }, { StreetViewPanorama }, { LatLngBounds, ControlPosition, event }] = await Promise.all([
     google.maps.importLibrary("maps"),
     google.maps.importLibrary("streetView"),
     google.maps.importLibrary("core"),
@@ -91,7 +91,9 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
     clickableIcons: false,
     gestureHandling: "greedy",
     draggableCursor: "crosshair",
-    restriction: { latLngBounds: LIMITI, strictBounds: false },
+    // Niente «restriction» (i limiti in cui si può spostare la mappa): quando la mappa è piccola e
+    // poco ingrandita Google blocca il centro a metà dei limiti, e poi fitBounds cambia solo lo zoom.
+    // La risposta finiva così sempre tra Canicattì e Caltanissetta, invece che sul posto vero.
     styles: STILE,
   });
   carta.fitBounds(SICILIA, 0);
@@ -122,20 +124,54 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
     mio.setMap(null);
   }
 
-  /** Inquadra i punti dopo che la scatola della mappa ha finito di cambiare misura. */
-  function inquadra(punti, zoomSeUno = 10) {
-    setTimeout(() => {
-      if (punti.length === 1) {
-        carta.setCenter(punti[0]);
-        carta.setZoom(zoomSeUno);
-        return;
-      }
-      const limiti = new LatLngBounds();
-      for (const p of punti) limiti.extend(p);
-      carta.fitBounds(limiti, 56);
-      if (carta.getZoom() > 15) carta.setZoom(15);
-    }, 320);
+  // I punti da tenere in vista nella risposta e nel riepilogo. Quando la scatola della mappa cambia
+  // misura (da piccola a grande, o se si gira il telefono) si inquadrano di nuovo.
+  let inquadratura = null;
+  let rinvio = 0;
+
+  /** Margini per fitBounds: in alto si lascia libera la barra del turno, che sta sopra la mappa. */
+  function margini() {
+    const barra = mappa.closest(".scena")?.querySelector(".scena-barra");
+    const r = barra?.getBoundingClientRect();
+    const coperto = r?.height ? Math.max(0, r.bottom - mappa.getBoundingClientRect().top) : 0;
+    return { top: coperto + MARGINE, right: MARGINE, bottom: MARGINE, left: MARGINE };
   }
+
+  function applicaInquadratura() {
+    if (!inquadratura) return;
+    const { punti, zoomSeUno } = inquadratura;
+    if (punti.length === 1) {
+      carta.setCenter(punti[0]);
+      carta.setZoom(zoomSeUno);
+      return;
+    }
+    const limiti = new LatLngBounds();
+    for (const p of punti) limiti.extend(p);
+    carta.fitBounds(limiti, margini());
+    // se il segno è quasi sul posto vero, non ingrandire fino ai singoli palazzi
+    event.addListenerOnce(carta, "idle", () => {
+      if (carta.getZoom() > 15) carta.setZoom(15);
+    });
+  }
+
+  function inquadra(punti, zoomSeUno = 10) {
+    inquadratura = { punti, zoomSeUno };
+    applicaInquadratura();
+    // Google a volte nota in ritardo la nuova misura della scatola: si inquadra ancora una volta
+    clearTimeout(rinvio);
+    rinvio = setTimeout(applicaInquadratura, 450);
+  }
+
+  function smettiDiInquadrare() {
+    inquadratura = null;
+    clearTimeout(rinvio);
+  }
+
+  new ResizeObserver(() => {
+    if (!inquadratura) return;
+    clearTimeout(rinvio);
+    rinvio = setTimeout(applicaInquadratura, 150);
+  }).observe(mappa);
 
   let panorama = null;
   let partenza = null;
@@ -196,6 +232,7 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
 
     preparaMappa() {
       pulisci();
+      smettiDiInquadrare();
       bloccata = false;
       carta.setOptions({ draggableCursor: "crosshair" });
       carta.fitBounds(SICILIA, 0);
@@ -240,8 +277,12 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
           punti.push(segno);
         }
       }
-      if (punti.length) inquadra(punti, 9);
-      else carta.fitBounds(SICILIA, 0);
+      if (punti.length) {
+        inquadra(punti, 9);
+      } else {
+        smettiDiInquadrare();
+        carta.fitBounds(SICILIA, 0);
+      }
     },
   };
 }
