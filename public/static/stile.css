@@ -503,73 +503,274 @@ main > * {
   }
 }
 
-/* ------------------------------------------------------------ pagina iniziale */
+/* ------------------------------------------------------------ pagina iniziale
+   L'isola è la protagonista: in alto la Sicilia con i nomi della trottola, ognuno nella sua zona.
+   Sotto i tre giochi e le mappe, che sono riggiole. */
 
-.eroe {
+.pagina-home main > *,
+.pagina-home .piede {
+  max-width: var(--larghezza-larga);
+}
+
+.home-eroe {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
   padding-top: 1.5rem;
 }
 
 .eroe-titolo {
-  font-size: clamp(2.4rem, calc(15.5vw - 0.5rem), 6rem);
+  font-size: clamp(2.4rem, calc(15.5vw - 0.5rem), 6.5rem);
   overflow-wrap: anywhere;
   line-height: 0.92;
   margin: 0 0 0.3rem;
   color: var(--cobalto);
 }
 
-.eroe-motto {
-  font-family: var(--display);
-  font-size: clamp(1.15rem, 4.2vw, 1.45rem);
-  line-height: 1.3;
-  margin-bottom: 1.25rem;
+.home-eroe-frase {
+  max-width: 30rem;
+  margin: 0.9rem 0 1.4rem;
+  font-size: clamp(1.1rem, 3.6vw, 1.3rem);
+  line-height: 1.5;
 }
 
-.eroe-testo {
-  max-width: 34rem;
+.home-parole {
+  margin: 0;
+}
+
+.home-parole svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.home-parole .terra {
+  fill: var(--smalto-2);
+}
+
+.home-parole .segni circle {
+  fill: var(--ocra);
+  stroke: var(--carta);
+  stroke-width: 14;
+}
+
+.home-parole .parole text {
+  font-family: var(--display);
+  font-size: 132px;
+  fill: var(--cobalto);
+}
+
+.home-parole figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
   color: var(--inchiostro-2);
 }
 
-.eroe-domanda {
-  margin-top: 2rem;
-  padding: 1.25rem 1.25rem 0.5rem;
-  border-radius: var(--raggio);
-  background: var(--carta);
-  box-shadow: inset 0 0 0 1px var(--linea);
+.home-motto {
+  margin: 0.15rem 0 1rem;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--inchiostro-2);
 }
 
-.eroe-domanda-titolo {
+/* Comu parri?: la prima domanda si gioca subito, dentro una fascia di smalto */
+.home-quiz {
+  display: grid;
+  gap: 0.75rem 3rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-block: 1.75rem 1.25rem;
+  border-top: 4px solid var(--cobalto);
+  background: var(--smalto);
+}
+
+.home-quiz h2 {
   margin: 0;
-  font-size: clamp(1.8rem, 6.5vw, 2.3rem);
+  font-size: clamp(2rem, 6vw, 2.8rem);
   color: var(--cobalto);
 }
 
-.eroe-domanda-motto {
-  font-family: var(--display);
-  font-size: 1.05rem;
-  margin: 0.2rem 0 1rem;
-  color: var(--inchiostro-2);
+.home-quiz-testo p:last-child {
+  margin-bottom: 0;
 }
 
-.eroe-domanda-testo {
-  font-size: 1.15rem;
-  font-weight: 600;
+.home-quiz-prima {
   margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
 }
 
 .opzioni-due .opzione {
   min-height: 6rem;
 }
 
-.sezione-paisi {
+/* Unni si? e Quannu fu?, affiancati */
+.home-giochi {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1.25rem;
-  align-items: start;
+  gap: 2.75rem;
   margin-top: 3rem;
 }
 
-.sezione-paisi h2 {
-  margin-top: 0;
+.home-gioco {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-gioco h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.5vw, 2.1rem);
+}
+
+.home-gioco-sotto {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--testo);
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--inchiostro-2);
+}
+
+.home-gioco p:last-child {
+  margin: auto 0 0;
+  padding-top: 0.25rem;
+}
+
+.home-gioco-figura {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  border-radius: var(--raggio);
+  background: var(--smalto);
+}
+
+.home-gioco-figura .paisi-anteprima {
+  width: 78%;
+  margin: 0;
+}
+
+/* tre stampe sul tavolo */
+.home-pila {
+  position: relative;
+  width: 84%;
+  height: 86%;
+}
+
+.home-pila img {
+  position: absolute;
+  width: 50%;
+  height: auto;
+  padding: 0.3rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgb(10 20 50 / 0.28);
+}
+
+.home-pila img:nth-child(1) {
+  left: 0;
+  top: 16%;
+  transform: rotate(-7deg);
+}
+
+.home-pila img:nth-child(2) {
+  left: 30%;
+  top: 0;
+  width: 36%;
+  transform: rotate(3deg);
+}
+
+.home-pila img:nth-child(3) {
+  right: 0;
+  top: 24%;
+  transform: rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-pila img {
+    transition: transform 0.25s ease;
+  }
+
+  .home-gioco-figura:hover .home-pila img:nth-child(1) {
+    transform: rotate(-10deg) translateX(-4%);
+  }
+
+  .home-gioco-figura:hover .home-pila img:nth-child(3) {
+    transform: rotate(1deg) translateX(4%);
+  }
+}
+
+/* le mappe: una riggiola per domanda */
+.home-mappe {
+  margin-top: 3.5rem;
+}
+
+.home-mappe h2 {
+  margin-bottom: 0.4rem;
+}
+
+.home-tessere {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-tessera {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  height: 100%;
+  padding: 0.65rem 0.9rem 0.65rem 0.65rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  color: var(--inchiostro);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.home-tessera:hover {
+  border-color: var(--cobalto);
+  background: var(--smalto);
+}
+
+.home-tessera .riggiola {
+  width: 2.75rem;
+}
+
+@media (min-width: 46rem) {
+  .home-giochi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .home-eroe {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  /* il titolo sta nella sua colonna, senza andare a capo */
+  .home-eroe .eroe-titolo {
+    font-size: clamp(3.6rem, 6.4vw, 5.4rem);
+    overflow-wrap: normal;
+  }
+
+  .home-quiz {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    padding: 2rem 2.25rem 1.5rem;
+    border-top: 0;
+    border-left: 5px solid var(--cobalto);
+    border-radius: 0 var(--raggio) var(--raggio) 0;
+  }
 }
 
 .elenco-mappe {
@@ -1177,28 +1378,6 @@ details.vista-tabella summary {
   border: 0;
 }
 
-.sezione-quannu {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: 1.25rem;
-  align-items: start;
-  margin-top: 3rem;
-}
-
-.sezione-quannu h2 {
-  margin-top: 0;
-}
-
-/* le foto sono stampe: cornice bianca e filo sottile */
-.quannu-anteprima {
-  width: 100%;
-  height: auto;
-  padding: 0.35rem;
-  border-radius: 3px;
-  background: var(--carta);
-  box-shadow: 0 0 0 1px var(--linea);
-}
-
 .quannu-testa h1 {
   margin: 0;
 }
@@ -1246,9 +1425,18 @@ details.vista-tabella summary {
   margin: 0 0 1rem;
 }
 
+/* La foto si vede subito grande: alta fino a --alt-max, larga di conseguenza (--r è il rapporto tra
+   larghezza e altezza della foto, lo mette quannu.js). Anche le foto piccole vengono ingrandite.
+   La cornice bianca della stampa segue la foto, senza bande ai lati. Toccandola si apre a tutto schermo. */
+.quannu {
+  --alt-max: min(62vh, 44rem);
+}
+
 .quannu-ingrandisci {
+  position: relative;
   display: block;
-  width: 100%;
+  width: min(100%, calc(var(--alt-max) * var(--r, 1.4) + 1rem));
+  margin-inline: auto;
   padding: 0.5rem;
   border: 0;
   border-radius: 3px;
@@ -1261,9 +1449,110 @@ details.vista-tabella summary {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(44vh, 34rem); /* sul telefono cursore e pulsante restano a vista */
-  object-fit: contain;
-  background: var(--smalto);
+}
+
+.quannu-lente {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  color: #13286a;
+}
+
+.quannu-lente svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quannu-ingrandisci:hover .quannu-lente,
+.quannu-ingrandisci:focus-visible .quannu-lente {
+  background: #ffffff;
+}
+
+/* sul telefono la foto va da un bordo all'altro dello schermo */
+@media (max-width: 45.99rem) {
+  .quannu-foto {
+    margin-inline: -1.25rem;
+  }
+
+  .quannu {
+    --alt-max: 60vh;
+  }
+
+  .quannu-ingrandisci {
+    width: min(100%, calc(var(--alt-max) * var(--r, 1.4)));
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .quannu-luogo {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* Sul computer la foto prende tutta l'altezza dello schermo, a sinistra; titolo, avanzamento e
+   risposta stanno in una colonna a destra. La pagina è più larga delle altre, e la testata la segue. */
+@media (min-width: 64rem) {
+  .pagina-quannu .testata,
+  main > .quannu {
+    max-width: 84rem;
+  }
+
+  main > .quannu[data-schermo="fine"] {
+    max-width: var(--larghezza);
+  }
+
+  .quannu[data-schermo="foto"],
+  .quannu[data-schermo="risposta"] {
+    display: grid;
+    /* la colonna della foto è larga quanto la foto: foto e colonna restano vicine, al centro */
+    --alt-max: max(22rem, calc(100vh - 9.5rem));
+    grid-template-columns: minmax(0, calc(var(--alt-max) * var(--r, 1.4) + 1rem)) 19rem;
+    grid-template-rows: auto auto 1fr;
+    justify-content: center;
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .quannu[data-schermo] > .quannu-foto {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin: 0.25rem 0 0;
+  }
+
+  .quannu[data-schermo] > .quannu-foto .quannu-ingrandisci {
+    width: 100%;
+  }
+
+  .quannu[data-schermo] > .quannu-testa,
+  .quannu[data-schermo] > .quannu-passi,
+  .quannu[data-schermo] > .quannu-scelta,
+  .quannu[data-schermo] > .quannu-esito {
+    grid-column: 2;
+  }
+
+  .quannu[data-schermo] > .quannu-passi {
+    margin-bottom: 1.5rem;
+  }
+
+  .quannu[data-schermo] > .quannu-scelta,
+  .quannu[data-schermo] > .quannu-esito {
+    margin-top: 0;
+  }
+
 }
 
 .quannu-luogo {
@@ -2423,14 +2712,9 @@ html.in-scena body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sezione-paisi,
-  .sezione-quannu {
-    grid-template-columns: 9rem 1fr;
-    gap: 2rem;
-  }
 
-  .quannu-ingrandisci img {
-    max-height: min(60vh, 34rem);
+  .quannu {
+    --alt-max: min(64vh, 44rem);
   }
 
   .esito-griglia {

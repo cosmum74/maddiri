@@ -1,5 +1,5 @@
 // Unni si? (nel codice «paisi», il vecchio nome): il gioco del giorno con Street View. Cinque posti a
-// caso in Sicilia, trenta secondi per guardarsi intorno, un segno sulla mappa. Il server sceglie i posti e calcola i punti (lib/paisi.js);
+// caso in Sicilia, un minuto per guardarsi intorno, un segno sulla mappa. Il server sceglie i posti e calcola i punti (lib/paisi.js);
 // nell'anteprima, senza server e senza Google, si gioca con le foto di Quannu fu? (paisi-prova.js).
 import {
   ANTEPRIMA, archivio, carica, condividi, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,

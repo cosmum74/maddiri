@@ -1,10 +1,11 @@
 """Genera con Chrome headless le immagini del sito:
 - public/static/condivisione.png  anteprima dei link su WhatsApp e social
 - public/static/icone/*.png        icone per chi aggiunge il sito alla schermata Home
-Uso: python3 strumenti/immagine_condivisione.py
+Uso: python3 strumenti/immagine_condivisione.py   (con --senza-icone rifà solo l'anteprima dei link)
 """
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def main():
     sito = (RADICE / "contenuti" / "sito.toml").read_text(encoding="utf-8")
     valori = {r.split("=", 1)[0].strip(): r.split("=", 1)[1].strip().strip('"')
               for r in sito.splitlines() if "=" in r and not r.lstrip().startswith("#")}
-    nome, motto, quiz = valori["nome"], valori["motto"], valori["quiz_nome"]
+    nome, quiz = valori["nome"], valori["quiz_nome"]
     streetview = valori["paisi_nome"]
     quannu = valori["quannu_nome"]
     tessere = "".join(
@@ -43,7 +44,7 @@ p {{ margin: 0; color: #13286a; }}
 .pavimento {{ display: grid; grid-template-columns: repeat(5, 88px); gap: 6px; }}
 .pavimento svg {{ display: block; border-radius: 3px; }}
 </style></head><body><div class="tela"><div>
-<h1>{nome}</h1><p class="motto">{motto}.</p>
+<h1>{nome}</h1><p class="motto">Giochi e mappe sul siciliano di tutti i giorni.</p>
 <p class="sotto">{quiz}, il quiz che indovina il tuo paese da come parli; {streetview}, cinque posti al giorno con Street View; {quannu}, le foto di una volta.</p>
 </div><div class="pavimento">{tessere}</div></div></body></html>"""
     with tempfile.TemporaryDirectory() as cartella:
@@ -54,7 +55,8 @@ p {{ margin: 0; color: #13286a; }}
                         f"--screenshot={STATICO / 'condivisione.png'}", html.as_uri()],
                        check=True, capture_output=True)
     print("Scritto", STATICO / "condivisione.png")
-    icone()
+    if "--senza-icone" not in sys.argv:
+        icone()
 
 
 def fotografa(pagina: str, larghezza: int, altezza: int, destinazione: Path) -> None:

@@ -73,6 +73,7 @@ titolo = "Giarre nei giorni dell'eruzione di Mascali"
 descrizione = "10 novembre 1928: a Giarre la strada è sbarrata e la gente aspetta notizie. Pochi chilometri più in là la lava dell'Etna stava seppellendo Mascali, che fu poi ricostruita più a valle. La foto è del vulcanologo Immanuel Friedlaender."
 autore = "Immanuel Friedlaender, ETH-Bibliothek Zürich"
 licenza = "pubblico dominio"
+ritaglio = [0.7, 1.6, 0.5, 0.3]
 
 [[foto]]
 id = "milazzo1928"
@@ -109,6 +110,7 @@ titolo = "L'Aiace di Sofocle al Teatro greco"
 descrizione = "Dal 1914 il Teatro greco di Siracusa ospita le rappresentazioni classiche. In questa stagione andò in scena l'Aiace di Sofocle."
 autore = "Archivio Storico del Touring Club Italiano"
 licenza = "CC BY-SA 4.0"
+ritaglio = [0.2, 0.1, 0.8, 0.7]
 
 [[foto]]
 id = "mietitura1940"
@@ -120,6 +122,7 @@ titolo = "La mietitura del grano"
 descrizione = "Mietitori con la falce in un campo di grano, covone dopo covone: nell'isola che fu il granaio di Roma si mieteva ancora a mano."
 autore = "Archivio Storico del Touring Club Italiano"
 licenza = "CC BY-SA 4.0"
+ritaglio = [0.2, 0, 1.3, 0]
 
 [[foto]]
 id = "belpasso1943"
@@ -156,6 +159,7 @@ titolo = "La diga del Carboj"
 descrizione = "Il cantiere della diga sul fiume Carboj, vicino a Sambuca di Sicilia: lo sbarramento ha creato il lago Arancio."
 autore = "Archivio Storico del Touring Club Italiano"
 licenza = "CC BY-SA 4.0"
+ritaglio = [1.9, 0.9, 1.3, 1.8]
 
 [[foto]]
 id = "mulino1958"
@@ -180,6 +184,7 @@ titolo = "Il petrolchimico di Priolo"
 descrizione = "Gli impianti della SINCAT, la Società Industriale Catanese: il primo nucleo del polo petrolchimico tra Augusta, Melilli e Priolo."
 autore = "Archivio Storico del Touring Club Italiano"
 licenza = "CC BY-SA 4.0"
+ritaglio = [0.7, 0.5, 0.8, 0.6]
 
 [[foto]]
 id = "messina1960"
@@ -192,6 +197,7 @@ titolo = "Un rimorchiatore nel porto di Messina"
 descrizione = "Un rimorchiatore al lavoro nel porto, visto dal ponte di una nave. Sullo sfondo la città."
 autore = "Anidaat"
 licenza = "CC BY-SA 4.0"
+ritaglio = [1.5, 0, 2.9, 3.3]
 
 [[foto]]
 id = "spada1965"
@@ -204,6 +210,7 @@ titolo = "La pesca del pesce spada nello Stretto"
 descrizione = "Nello Stretto il pesce spada si pescava con la feluca: dalla cima dell'albero la vedetta avvistava il pesce e guidava il lanciatore, pronto con l'arpione in fondo alla lunga passerella."
 autore = "Archivio Storico del Touring Club Italiano"
 licenza = "CC BY-SA 4.0"
+ritaglio = [0.1, 0.3, 1.2, 0.5]
 
 [[foto]]
 id = "cefalu1978"
@@ -233,4 +240,363 @@ titolo = "La Fontana Pretoria"
 descrizione = "Le scalinate e la balaustra della Fontana Pretoria, viste dall'alto, negli anni Settanta: la scheda d'archivio indica il 1978. La fontana fu scolpita a Firenze nel Cinquecento e arrivò a Palermo smontata in centinaia di pezzi."
 autore = "Paolo Monti, Fondo Paolo Monti (BEIC)"
 licenza = "CC BY-SA 4.0"
-ritaglio = [3, 3, 5, 5]
+ritaglio = [3.7, 3.7, 5, 5]
+
+[[foto]]
+id = "altarelli1886"
+file = "File:Crupi, Giovanni (1861-1925) - n. 0091 - Lava all'Altarelli - Etna.jpg"
+anno = 1886
+luogo = "Nicolosi, sull'Etna"
+comune = "087031"
+alt = "Un campo di lava nera e rocciosa, con un uomo col cappello seduto sulle pietre; in fondo un piccolo edificio bianco con tre archi e il profilo di un vulcano."
+titolo = "La lava agli Altarelli"
+descrizione = "Nella primavera del 1886 una colata dell'Etna scese verso Nicolosi e si fermò a poche centinaia di metri dalle case, nella zona degli Altarelli. Per fermarla, da Catania fu portato in processione il velo di Sant'Agata. La foto è di Giovanni Crupi, fotografo di Taormina."
+autore = "Giovanni Crupi"
+licenza = "pubblico dominio"
+ritaglio = [1.2, 0, 1.3, 7]
+
+[[foto]]
+id = "teatrogreco1890"
+file = "File:Crupi, Giovanni (1861-1925) - n. 0185 - Teatro Greco - Taormina.jpg"
+anno = 1895
+da = 1890
+a = 1899
+luogo = "Taormina"
+comune = "083097"
+alt = "Le rovine di un teatro antico, con colonne e muri di mattoni, affacciato su una costa che scende verso il mare."
+titolo = "Il Teatro antico di Taormina"
+descrizione = "Il teatro di Taormina, costruito dai Greci e rifatto dai Romani, con la costa sullo sfondo. Giovanni Crupi ne vendeva le stampe ai viaggiatori stranieri, che a fine Ottocento avevano fatto di Taormina una meta alla moda. L'archivio indica solo il decennio: gli anni Novanta dell'Ottocento."
+autore = "Giovanni Crupi"
+licenza = "pubblico dominio"
+ritaglio = [2.8, 3.7, 2.3, 8]
+
+[[foto]]
+id = "cattedrale1897"
+file = "File:Interguglielmi, Eugenio (1850-1911) - n. 0316 - Palermo - Cattedrale.jpg"
+anno = 1897
+luogo = "Palermo"
+comune = "082053"
+alt = "Una grande cattedrale con torri, guglie e una cupola, davanti a un giardino chiuso da una balaustra con statue."
+titolo = "La Cattedrale di Palermo"
+descrizione = "La Cattedrale vista dal piano antistante, con la balaustra delle statue dei santi. Fu fondata nel 1185 e rimaneggiata per secoli: la cupola fu aggiunta alla fine del Settecento. La foto è del palermitano Eugenio Interguglielmi."
+autore = "Eugenio Interguglielmi"
+licenza = "pubblico dominio"
+ritaglio = [12, 8.5, 13.5, 16]
+
+[[foto]]
+id = "tram1907"
+file = "File:Tram di Catania.jpg"
+anno = 1907
+luogo = "Catania"
+comune = "087015"
+alt = "Un tram elettrico carico di uomini con il cappello, con il cartello della linea Duomo-Ognina e un grande pantografo sul tetto."
+titolo = "Il tram Duomo-Ognina"
+descrizione = "Il tram numero 7 della linea Duomo-Ognina al deposito di via Domenico Tempio, in un giorno d'inverno. I palazzi sullo sfondo sono in via Stella Polare."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "taormina1922"
+file = "File:Taormina Sicilië (Italie) Het volksleven in Italië, SFA006011259.jpg"
+anno = 1922
+luogo = "Taormina"
+comune = "083097"
+alt = "Tre donne a piedi scalzi intorno a una fontana di pietra: una riempie una brocca, una la porta sulla testa, la terza aspetta seduta."
+titolo = "Alla fontana"
+descrizione = "Prima che l'acqua arrivasse nelle case si andava a prenderla alla fontana, con le brocche di terracotta, e il compito toccava soprattutto alle donne. La foto viene da una serie olandese sulla vita popolare in Italia."
+autore = "fotografo sconosciuto, archivio Spaarnestad"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "carretto1927"
+file = "File:ETH-BIB-Taormina, Eselkarren-Dia 247-04488.tif"
+anno = 1927
+luogo = "Taormina"
+comune = "083097"
+alt = "Un carretto dipinto a colori vivaci, con ruote rosse e blu, tirato da un asino bardato con pennacchi; sul carretto due bambini."
+titolo = "Il carretto siciliano"
+descrizione = "Un carretto dipinto con l'asino bardato a festa, per le strade di Taormina. È una diapositiva del geologo svizzero Leo Wehrli; i colori furono aggiunti a mano più tardi, nel 1942, da Margrit Wehrli-Frey."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.5, 4.2, 5, 9]
+
+[[foto]]
+id = "ducrot1927"
+file = "File:Il reparto intaglio del legno della Fabbrica di mobili Ducrot, Palermo 1927 - san dl SAN IMG-00002976.jpg"
+anno = 1927
+luogo = "Palermo"
+comune = "082053"
+alt = "Un grande laboratorio con il tetto a capriate: uomini in camice intagliano decorazioni di legno su lunghi banchi."
+titolo = "Gli intagliatori della Ducrot"
+descrizione = "Il reparto intaglio del mobilificio Ducrot, in un servizio dell'Illustrazione italiana sulla Sicilia industriale. La fabbrica di Vittorio Ducrot lavorò a lungo con Ernesto Basile, l'architetto del Liberty palermitano, e i suoi mobili arredarono ville e alberghi in tutta Italia."
+autore = "fotografo sconosciuto, L'Illustrazione italiana"
+licenza = "pubblico dominio"
+ritaglio = [1.5, 1.5, 1.5, 1.5]
+
+[[foto]]
+id = "mazara1928"
+file = "File:Stazione di Mazara del Vallo 08.jpg"
+anno = 1928
+luogo = "Mazara del Vallo"
+comune = "081012"
+alt = "Una folla di uomini con cappelli e berretti davanti all'ingresso di una stazione; tra loro una banda musicale."
+titolo = "La nuova stazione di Mazara"
+descrizione = "Il 28 ottobre si inaugura la stazione di Mazara del Vallo: il vescovo benedice l'edificio davanti alle autorità civili e militari, con la banda del paese."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "mazzaro1932"
+file = "File:ETH-BIB-Taormina, Strandbad Mazzara-Dia 247-05647.tif"
+anno = 1932
+luogo = "Mazzarò, Taormina"
+comune = "083097"
+alt = "Una spiaggia di ciottoli con sdraio a righe e bagnanti in costume; dietro, un grande scoglio e il mare azzurro."
+titolo = "La spiaggia di Mazzarò"
+descrizione = "Bagnanti e sdraio sulla spiaggia di Mazzarò, sotto Taormina. Anche questa è una diapositiva di Leo Wehrli, colorata a mano da Margrit Wehrli-Frey."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [6, 6.5, 6.5, 13.5]
+
+[[foto]]
+id = "abatellis1932"
+file = "File:Palazzo Abatellis in Palermo, Sicily, Italy (7070686937).jpg"
+anno = 1932
+luogo = "Palermo"
+comune = "082053"
+alt = "Una strada stretta tra palazzi di pietra, con balconi e panni stesi; a destra una torre e una catasta di casse."
+titolo = "Via Alloro e Palazzo Abatellis"
+descrizione = "Via Alloro, alla Kalsa, con la torre di Palazzo Abatellis, costruito alla fine del Quattrocento. Oggi il palazzo ospita la Galleria regionale della Sicilia. La foto è della svedese Berit Wallenberg, che la scattò il 4 maggio."
+autore = "Berit Wallenberg, Riksantikvarieämbetet"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "stromboli1935"
+file = "File:Motorschip Dempo nadert het vulkaaneiland Stromboli, Bestanddeelnr 252-1812.jpg"
+anno = 1935
+luogo = "Stromboli, isole Eolie"
+comune = "083041"
+alt = "Dal ponte di una nave, tra fumaioli e funi, si vede un'isola a forma di cono che sorge dal mare calmo."
+titolo = "Stromboli dal ponte della Dempo"
+descrizione = "La motonave olandese Dempo, sulla rotta per le Indie orientali, passa davanti a Stromboli. Il fotografo Willem van de Poll era a bordo per un reportage."
+autore = "Willem van de Poll, Nationaal Archief"
+licenza = "CC0"
+
+[[foto]]
+id = "mis1946"
+file = "File:Propaganda-MIS-1946.jpg"
+anno = 1946
+luogo = "Sicilia"
+alt = "Un grande manifesto elettorale su un muro, con un elenco di nomi e due disegni satirici; sotto, la folla e altri cartelli più piccoli."
+titolo = "Il manifesto degli indipendentisti"
+descrizione = "La lista dei candidati del Movimento per l'Indipendenza della Sicilia alle elezioni per l'Assemblea Costituente. Il MIS voleva una Sicilia separata dall'Italia; quell'anno l'isola ottenne invece lo Statuto di autonomia speciale."
+autore = "Salvatore Nicolosi"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "taormina1956"
+file = "File:AIMG 5302 Taormina 1956 Straßenszene.jpg"
+anno = 1956
+luogo = "Taormina"
+comune = "083097"
+alt = "Una strada in discesa con case basse, vasi di ortensie e scooter parcheggiati; in fondo le colline."
+titolo = "Una strada di Taormina"
+descrizione = "Scooter, una motocarrozzetta e vasi di ortensie in una strada di Taormina, in una foto di famiglia che un utente di Wikipedia ha messo a disposizione di tutti."
+autore = "un antenato dell'utente Xocolatl, Wikimedia Commons"
+licenza = "CC0"
+
+[[foto]]
+id = "filobus1959"
+file = "File:Collez. Ferraboschi, Filobus di Palermo 01.jpg"
+anno = 1959
+luogo = "Monreale"
+comune = "082049"
+alt = "Un filobus arriva in cima a una strada panoramica con balaustre e scalinate; in fondo una città e il mare."
+titolo = "Il filobus per Monreale"
+descrizione = "Un filobus della linea 9 arriva a Monreale, con Palermo e la Conca d'Oro sullo sfondo. La linea faceva parte della rete di filobus di Palermo, che poi fu smantellata."
+autore = "collezione Federico Ferraboschi"
+licenza = "pubblico dominio"
+ritaglio = [0, 0, 0, 12]
+
+[[foto]]
+id = "palazzoadriano1959"
+file = "File:FS R.370 Palazzo Adriano.jpg"
+anno = 1959
+luogo = "Palazzo Adriano"
+comune = "082052"
+alt = "Una piccola locomotiva a vapore con un vagone passeggeri in una stazione di campagna; sullo sfondo un paese con un campanile."
+titolo = "Il treno di Palazzo Adriano"
+descrizione = "Una locomotiva a vapore della ferrovia a scartamento ridotto alla stazione di Palazzo Adriano. Nell'ottobre di quell'anno la linea fu chiusa, come tante ferrovie secondarie della Sicilia."
+autore = "collezione Muscolino"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "infn1962"
+file = "File:Photo National Institute of Nuclear Physics in Palermo - several technicians monitor the radioactivity of dust particles from the Sahara following a French atomic explosion 1962 - Touring Club Italiano 07 0369.jpg"
+anno = 1962
+luogo = "Palermo"
+comune = "082053"
+alt = "Due tecnici in camice bianco in un laboratorio: uno regola uno strumento su uno scaffale metallico, l'altra scrive su un registro."
+titolo = "La polvere del Sahara sotto controllo"
+descrizione = "All'Istituto Nazionale di Fisica Nucleare di Palermo si misura la radioattività delle polveri arrivate dal Sahara, dove la Francia faceva i suoi esperimenti atomici."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1, 1, 2, 1]
+
+[[foto]]
+id = "targa1964"
+file = "File:1964-04-26 Targa Florio Ferrari 250 GTO 3413GT Ferlaino Taramazzo.jpg"
+anno = 1964
+luogo = "Le Madonie"
+alt = "Un'auto da corsa rossa con il numero 114 affronta una curva tra case di pietra, con le montagne sullo sfondo."
+titolo = "Una Ferrari alla Targa Florio"
+descrizione = "Una Ferrari 250 GTO alla Targa Florio del 26 aprile, tra le case di un paese delle Madonie: arrivò quinta. La corsa passava in mezzo ai paesi, e la gente la guardava dai muretti e dai tetti."
+autore = "Geoffrey Goddard"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "collesano1970"
+file = "File:1970-05-03 Targa Florio Collesano Alfa Romeo T33-3 Courage+de Adamich.jpg"
+anno = 1970
+luogo = "Collesano"
+comune = "082032"
+alt = "Un'auto da corsa rossa e bianca, bassa e scoperta, passa in curva davanti a una vecchia casa con i balconi e le scritte sui muri."
+titolo = "La Targa Florio a Collesano"
+descrizione = "Un'Alfa Romeo 33 attraversa Collesano durante la Targa Florio, il 3 maggio. Lungo il circuito delle Madonie la gente guardava la corsa dai balconi di casa."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "notarbartolo1972"
+file = "File:Stazione Palermo Notarbartolo - 1972.jpg"
+anno = 1972
+luogo = "Palermo"
+comune = "082053"
+alt = "Un edificio moderno con una grande pensilina sporgente e lunghe vetrate; davanti, un piazzale con due automobili parcheggiate."
+titolo = "La stazione Notarbartolo"
+descrizione = "La nuova stazione di Palermo Notarbartolo, quasi finita. Oggi è una delle fermate principali del passante ferroviario della città."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "ribera1974"
+file = "File:Automotrice FS RALn 60.21 Ribera.jpg"
+anno = 1974
+luogo = "Ribera"
+comune = "084033"
+alt = "Un piccolo treno color sabbia con il muso rosso fermo alla stazione di un paese; sul marciapiede alcuni viaggiatori con lo zaino."
+titolo = "L'automotrice a Ribera"
+descrizione = "Un'automotrice appena arrivata da Castelvetrano alla stazione di Ribera, a febbraio, sulla ferrovia a scartamento ridotto che portava fino a Porto Empedocle. Oggi la linea è chiusa."
+autore = "Werner Hardmeier"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "etna1975"
+file = "File:F-4N Phantom of VF-84 over Mt Etna in 1975.jpg"
+anno = 1975
+luogo = "Etna"
+alt = "Un aereo militare a reazione, con un teschio disegnato sulla coda, vola sopra la cima innevata di un vulcano che fuma."
+titolo = "Un caccia sopra l'Etna"
+descrizione = "Un caccia F-4 Phantom della Marina degli Stati Uniti, imbarcato sulla portaerei Franklin D. Roosevelt in missione nel Mediterraneo, sorvola la cima innevata dell'Etna."
+autore = "U.S. Navy"
+licenza = "pubblico dominio"
+ritaglio = [0, 0.6, 0, 0]
+
+[[foto]]
+id = "sanvito1980"
+file = "File:De- San Vito lo Capo, Santuario.jpg"
+anno = 1980
+luogo = "San Vito Lo Capo"
+comune = "081020"
+alt = "Una chiesa massiccia di pietra che sembra una fortezza, con un orologio in cima; davanti un lampione e un'automobile parcheggiata."
+titolo = "Il santuario di San Vito"
+descrizione = "Il santuario di San Vito Lo Capo d'estate. La chiesa fu fortificata per difendersi dalle incursioni dei pirati, e il paese è cresciuto attorno a lei."
+autore = "Christof Halbe"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "favara1981"
+file = "File:Favara mercato 1981 great.jpg"
+anno = 1981
+luogo = "Favara"
+comune = "084017"
+alt = "Un paese visto dall'alto: case di pietra e palazzi, una distesa di tende bianche di un mercato e una collina sullo sfondo."
+titolo = "Il mercato del venerdì"
+descrizione = "Le tende del mercato settimanale in piazza Giarritella, a Favara: ogni venerdì le bancarelle riempivano la piazza. La foto è di Toni Pecoraro."
+autore = "Toni Pecoraro"
+licenza = "pubblico dominio"
+
+[[foto]]
+id = "etna1986"
+file = "File:Aetna-108-Bus-Volk-1986-gje.jpg"
+anno = 1986
+luogo = "Etna"
+alt = "Un gruppo di turisti su un terreno di cenere scura, accanto a un pulmino bianco e rosso; in fondo nuvole basse."
+titolo = "Turisti sull'Etna"
+descrizione = "Turisti in alta quota sull'Etna, accanto al pulmino che li porta fin sotto i crateri, il 13 giugno. La foto è del fotografo tedesco Gerd Eichmann."
+autore = "Gerd Eichmann"
+licenza = "CC BY-SA 4.0"
+
+[[foto]]
+id = "aspra1989"
+file = "File:Barques de pêche sur la plage d' Aspra (1).jpg"
+anno = 1989
+luogo = "Aspra, Bagheria"
+comune = "082006"
+alt = "Decine di barche da pesca dipinte di bianco, azzurro e rosso, tirate in secco su una spiaggia; dietro, le case del borgo e un monte."
+titolo = "Le barche di Aspra"
+descrizione = "Le barche colorate dei pescatori sulla spiaggia di Aspra, il borgo marinaro di Bagheria, il 23 agosto. La foto è del francese Jean-Pierre Bazard."
+autore = "Jean-Pierre Bazard"
+licenza = "CC BY-SA 3.0"
+
+[[foto]]
+id = "catania1989"
+file = "File:Découpage d' un thon rouge (3).jpg"
+anno = 1989
+luogo = "Catania"
+comune = "087015"
+alt = "In un mercato all'aperto un pescivendolo con il grembiule verde taglia un grosso pesce su un banco di legno; intorno gente che guarda."
+titolo = "Il tonno alla Pescheria"
+descrizione = "Un pescivendolo separa la testa di un tonno rosso alla Pescheria, il mercato del pesce di Catania, il 14 agosto. Anche questa foto è di Jean-Pierre Bazard."
+autore = "Jean-Pierre Bazard"
+licenza = "CC BY-SA 3.0"
+
+[[foto]]
+id = "canicatti1995"
+file = "File:14.11.95 Canicattì D343.1035 (12789127494).jpg"
+anno = 1995
+luogo = "Canicattì"
+comune = "084011"
+alt = "Una locomotiva diesel grigia e rossa con un treno merci in una stazione, sotto i fili della linea elettrica; in fondo le case del paese."
+titolo = "Un treno di servizio a Canicattì"
+descrizione = "Una locomotiva diesel D.343 con un treno di servizio alla stazione di Canicattì, il 14 novembre."
+autore = "Phil Richards"
+licenza = "CC BY-SA 2.0"
+
+[[foto]]
+id = "turisti1905"
+file = "File:Passagiers van het schip 'Cincinnati' in Taormina, RP-F-F01141-CZ.jpg"
+anno = 1905
+da = 1900
+a = 1910
+luogo = "Taormina"
+comune = "083097"
+alt = "Un folto gruppo di persone vestite di scuro, quasi tutte con il cappello, in piedi tra rocce e piante di agave; a sinistra un'apertura ad arco nella roccia."
+titolo = "In gita dal piroscafo"
+descrizione = "Passeggeri del piroscafo Cincinnati in gita a Taormina, in una foto di un album di viaggio nel Sud Europa e nel Medio Oriente. Il Rijksmuseum di Amsterdam, che la conserva, la data tra il 1900 e l'aprile del 1910."
+autore = "fotografo sconosciuto, Rijksmuseum"
+licenza = "CC0"
+ritaglio = [1, 6, 3, 13]
+
+[[foto]]
+id = "fontana1912"
+file = "File:Taormina, jeune fille à une fontaine - btv1b9021437k.jpg"
+anno = 1912
+luogo = "Taormina"
+comune = "083097"
+alt = "Una ragazza beve a una fontanella di pietra in una piazza; dietro di lei una grande fontana con le vasche e una scalinata circolare."
+titolo = "La ragazza alla fontanella"
+descrizione = "Una ragazza si disseta alla fontanella, davanti alla grande fontana della piazza. La foto è dell'agenzia parigina Meurisse, che in dicembre la distribuì ai giornali."
+autore = "Agence Meurisse (Bibliothèque nationale de France)"
+licenza = "pubblico dominio"
+ritaglio = [4, 1, 4, 10]

@@ -405,6 +405,7 @@ class Pagine:
 
     def home(self) -> None:
         e = html.escape
+        s = self.sito
         prima = self.domande[0]
         tessere = "".join(
             f'<a class="opzione" href="{self.link("", PERCORSO_QUIZ)}?prima={e(prima["id"])}:{e(o["id"])}">'
@@ -412,50 +413,112 @@ class Pagine:
             for o in prima["opzione"])
         piu_viste = ["arancina", "carne", "trottola", "quando", "pacchiona", "soldi"]
         mappe = "".join(
-            f'<li><a href="{self.link("", "mappe/" + d["id"] + "/")}">{e(d["titolo"])}</a></li>'
-            for i in piu_viste for d in self.domande if d["id"] == i)
+            f'<li><a class="home-tessera" href="{self.link("", "mappe/" + d["id"] + "/")}">'
+            f'<svg class="riggiola" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+            f'{DISEGNI[i % 4](f"var(--rg-{[1, 2, 3, 4, 1, 3][i]})", "var(--carta)")}</svg>'
+            f'<span>{e(d["titolo"])}</span></a></li>'
+            for i, d in enumerate(d for nome in piu_viste for d in self.domande if d["id"] == nome))
+        p = self.dati_paisi
         corpo = f"""
-<section class="eroe">
-  <h1 class="eroe-titolo">{e(self.sito['nome'])}</h1>
-  <p class="eroe-motto" lang="scn">{e(self.sito['motto'])}.</p>
-  <div class="fascia" aria-hidden="true">{fascia_riggiole()}</div>
-  <p class="eroe-testo">Giochi e mappe sul siciliano di tutti i giorni. Si comincia da {e(self.sito['quiz_nome'])}, il quiz che indovina il tuo paese da come parli.</p>
-  <div class="eroe-domanda">
-    <h2 class="eroe-domanda-titolo">{e(self.sito['quiz_nome'])}</h2>
-    <p class="eroe-domanda-motto" lang="scn">{e(self.sito['quiz_motto'])}.</p>
-    <p class="eroe-domanda-testo">Venti domande, e la prima è subito qui. {e(prima['testo'])}</p>
+<section class="home-eroe">
+  <div class="home-eroe-testo">
+    <h1 class="eroe-titolo">{e(s['nome'])}</h1>
+    <p class="home-eroe-frase">Giochi e mappe sul siciliano di tutti i giorni. Si comincia da {e(s['quiz_nome'])}, il quiz che indovina il tuo paese da come parli.</p>
+    <div class="fascia" aria-hidden="true">{fascia_riggiole()}</div>
+  </div>
+  {self.mappa_parole()}
+</section>
+
+<section class="home-quiz" aria-labelledby="titolo-quiz">
+  <div class="home-quiz-testo">
+    <h2 id="titolo-quiz">{e(s['quiz_nome'])}</h2>
+    <p class="home-motto" lang="scn">{e(s['motto'])}.</p>
+    <p>Venti domande sulle parole che cambiano da un paese all'altro, e alla fine la mappa indovina da dove vieni. La prima è già qui.</p>
+  </div>
+  <div class="home-quiz-domanda">
+    <p class="home-quiz-prima">{e(prima['testo'])}</p>
     <div class="opzioni opzioni-due">{tessere}</div>
     <p class="nota">Tre minuti, anonimo, senza registrazione.</p>
   </div>
 </section>
 
-<section class="sezione sezione-paisi">
-  {self.illustrazione_paisi()}
-  <div>
-    <h2>{e(self.sito['paisi_nome'])} Il gioco del giorno</h2>
-    <p>Ogni giorno {IN_LETTERE[self.dati_paisi['turni']]} posti a caso della Sicilia, dentro Street View. In ognuno hai {self.dati_paisi['secondi']} secondi per guardarti intorno, poi metti un segno sulla mappa: più ti avvicini, più punti fai. C'è anche la classifica, senza registrazione.</p>
-    <p><a class="bottone" href="{self.link('', PERCORSO_PAISI)}" data-paisi-link>Gioca a {e(self.sito['paisi_nome'])}</a></p>
-  </div>
+<section class="home-giochi">
+  <article class="home-gioco">
+    <a class="home-gioco-figura" href="{self.link('', PERCORSO_PAISI)}" tabindex="-1" aria-hidden="true">{self.illustrazione_paisi()}</a>
+    <h2>{e(s['paisi_nome'])} <span class="home-gioco-sotto">Il gioco del giorno</span></h2>
+    <p class="home-motto" lang="scn">{e(s.get('paisi_motto', ''))}.</p>
+    <p>Ogni giorno {IN_LETTERE[p['turni']]} posti a caso della Sicilia, dentro Street View. In ognuno hai {p['secondi']} secondi per guardarti intorno, poi metti un segno sulla mappa: più ti avvicini, più punti fai. C'è anche la classifica, senza registrazione.</p>
+    <p><a class="bottone" href="{self.link('', PERCORSO_PAISI)}" data-paisi-link>Gioca a {e(s['paisi_nome'])}</a></p>
+  </article>
+  <article class="home-gioco">
+    <a class="home-gioco-figura" href="{self.link('', 'quannu/')}" tabindex="-1" aria-hidden="true">{self.pila_di_foto()}</a>
+    <h2>{e(s['quannu_nome'])} <span class="home-gioco-sotto">Le foto della Sicilia di una volta</span></h2>
+    <p class="home-motto" lang="scn">{e(s['quannu_motto'])}.</p>
+    <p>{IN_LETTERE[5].capitalize()} foto storiche al giorno, da Messina a Trapani: per ognuna devi indovinare l'anno. Più ti avvicini, più punti fai.</p>
+    <p><a class="bottone" href="{self.link('', 'quannu/')}">Gioca a {e(s['quannu_nome'])}</a></p>
+  </article>
 </section>
 
-<section class="sezione sezione-quannu">
-  <img class="quannu-anteprima" src="{self.link('', 'foto/mulino1958.jpg')}" alt="" width="240" height="282" loading="lazy">
-  <div>
-    <h2>{e(self.sito['quannu_nome'])} Le foto della Sicilia di una volta</h2>
-    <p>Cinque foto storiche al giorno, da Messina a Trapani: per ognuna devi indovinare l'anno. Più ti avvicini, più punti fai.</p>
-    <p><a class="bottone" href="{self.link('', 'quannu/')}">Gioca a {e(self.sito['quannu_nome'])}</a></p>
-  </div>
-</section>
-
-<section class="sezione">
+<section class="home-mappe">
   <h2>Le mappe del siciliano</h2>
   <p>Ogni risposta al quiz finisce su una mappa, comune per comune. Più si gioca, più la mappa diventa precisa.</p>
-  <ul class="elenco-mappe">{mappe}</ul>
+  <ul class="home-tessere">{mappe}</ul>
   <p><a href="{self.link('', 'mappe/')}">Tutte le mappe</a></p>
 </section>
 """
-        self.pagina("", f"{self.sito['nome']}: giochi e mappe sul siciliano",
-                    self.sito["descrizione"], corpo, "home", "pagina-home", titolo_completo=True)
+        self.pagina("", f"{s['nome']}: giochi e mappe sul siciliano",
+                    s["descrizione"], corpo, "home", "pagina-home", titolo_completo=True)
+
+    def mappa_parole(self) -> str:
+        """La Sicilia con i nomi della trottola, ognuno nella zona dove lo collocano gli studi
+        (le zone di contenuti/domande.toml), su una città di quella zona."""
+        domanda = next((d for d in self.domande if d["id"] == "trottola"), None)
+        if not domanda:
+            return ""
+        perno = {c["nome"]: c for c in self.dati_paisi["comuni"]}
+        # per ogni zona: la città dove mettere il punto, e dove scrivere la parola rispetto al punto
+        # (spostamento orizzontale e verticale, allineamento del testo)
+        posti = {
+            "trapanese": ("Trapani", 30, 165, "start"),
+            "palermitano": ("Palermo", -40, 165, "start"),
+            "agrigentino-ovest": ("Agrigento", 0, -70, "middle"),
+            "agrigentino-est": ("Agrigento", 0, -70, "middle"),
+            "nisseno-ennese": ("Caltanissetta", 40, -60, "start"),
+            "catanese": ("Catania", -40, 170, "end"),
+            "messinese": ("Messina", -50, 175, "end"),
+        }
+        numeri = [int(n) for n in re.findall(r"\d+", self.dati_paisi["sagoma"])]
+        xs, ys = numeri[0::2], numeri[1::2]
+        margine = 70
+        x0, y0 = min(xs) - margine, min(ys) - margine
+        larghezza, altezza = max(xs) - x0 + margine, max(ys) - y0 + margine
+        segni, parole, etichette = [], [], []
+        for o in domanda["opzione"]:
+            zona = next((z for z in o.get("zone", []) if z in posti), None)
+            if not zona:
+                continue
+            citta, dx, dy, ancora = posti[zona]
+            c = perno[citta]
+            segni.append(f'<circle cx="{c["x"]}" cy="{c["y"]}" r="34"/>')
+            parole.append(f'<text x="{c["x"] + dx}" y="{c["y"] + dy}" text-anchor="{ancora}">{html.escape(o["testo"])}</text>')
+            etichette.append(f'{html.escape(o["testo"])} ({html.escape(citta)})')
+        descrizione = "Mappa della Sicilia con i nomi siciliani della trottola: " + ", ".join(etichette) + "."
+        return (
+            f'<figure class="home-parole">'
+            f'<svg viewBox="{x0} {y0} {larghezza} {altezza}" role="img" aria-label="{html.escape(descrizione)}">'
+            f'<path class="terra" d="{self.dati_paisi["sagoma"]}"/>'
+            f'<g class="segni">{"".join(segni)}</g><g class="parole" lang="scn">{"".join(parole)}</g></svg>'
+            f'<figcaption>Una trottola, cinque nomi. '
+            f'<a href="{self.link("", "mappe/trottola/")}">E tu comu a chiami?</a></figcaption></figure>')
+
+    def pila_di_foto(self) -> str:
+        """Tre foto di Quannu fu? una sull'altra, come stampe sul tavolo (senza anni: non si svela niente)."""
+        preferite = ["trezza1930", "spada1965", "vulcano1888"]
+        per_id = {f["id"]: f for f in self.foto}
+        scelte = [per_id[i] for i in preferite if i in per_id] or self.foto[:3]
+        return '<span class="home-pila">' + "".join(
+            f'<img src="{self.link("", "foto/" + f["id"] + ".jpg")}" alt="" width="{f["w"]}" height="{f["h"]}" '
+            f'loading="lazy" decoding="async">' for f in scelte[:3]) + "</span>"
 
     def illustrazione_paisi(self) -> str:
         """La Sicilia con un segno sbagliato, il posto giusto e la distanza tra i due (solo disegno)."""
@@ -474,10 +537,10 @@ class Pagine:
             f'<circle class="vero" cx="{vero["x"]}" cy="{vero["y"]}" r="125"/></svg>')
 
     def quiz(self) -> None:
-        corpo = """
+        corpo = f"""
 <section class="quiz" data-quiz>
   <div class="quiz-intro">
-    <h1>Unni si? Il quiz del siciliano</h1>
+    <h1>{html.escape(self.sito['quiz_nome'])} Il quiz del siciliano</h1>
     <p>Venti domande su parole e pronunce che cambiano da una zona all'altra della Sicilia. Rispondi come parli a casa, non come si dovrebbe dire. Alla fine ti mostriamo il paese che parla più come te.</p>
     <noscript><p class="avviso">Per giocare serve JavaScript attivo nel browser.</p></noscript>
   </div>
@@ -603,7 +666,7 @@ class Pagine:
   </ul>
 
   <h2 id="foto">Le foto di «{e(self.sito['quannu_nome'])}»</h2>
-  <p>Vengono tutte da Wikimedia Commons e sono in pubblico dominio o con licenza libera. Sul sito sono ridimensionate, e due diapositive sono ritagliate per togliere il bordo della pellicola.</p>
+  <p>Vengono tutte da Wikimedia Commons e sono in pubblico dominio o con licenza libera. Sul sito sono ridimensionate, e alcune sono ritagliate per togliere bordi, cornici e didascalie che avrebbero svelato la data.</p>
   <ul class="crediti-foto">{crediti}</ul>
 </article>
 """

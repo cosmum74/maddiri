@@ -28,30 +28,32 @@ QUALITA = 76
 
 
 def scarica(titolo: str) -> bytes:
-    """Miniatura del file. Se Wikimedia risponde «troppe richieste» (succede quando la miniatura va ancora
-    generata) si prova una misura più piccola e alla fine il file originale, che poi si rimpicciolisce qui."""
+    """Miniatura del file in una misura standard. Gli originali non si chiedono: Wikimedia li concede con il
+    contagocce, e le miniature standard arrivano anche quando l'originale è più piccolo (le ingrandisce lui).
+    Se Wikimedia risponde «troppe richieste» si aspetta quanto chiede, ma almeno mezzo minuto e ogni volta di
+    più, e si riprova la stessa misura; si passa a quella più piccola solo se la miniatura non esiste."""
     nome = titolo.split(":", 1)[1].replace(" ", "_")
     h = hashlib.md5(nome.encode("utf-8")).hexdigest()  # Wikimedia organizza i file così
-    base = f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(nome)}"
     miniatura = f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{urllib.parse.quote(nome)}"
-    indirizzi = [f"{miniatura}/{l}px-{urllib.parse.quote(nome)}" for l in LARGHEZZE]
     if nome.lower().endswith((".tif", ".tiff")):
         indirizzi = [f"{miniatura}/lossy-page1-{l}px-{urllib.parse.quote(nome)}.jpg" for l in LARGHEZZE]
-    indirizzi.append(base)
-    ultimo = None
+    else:
+        indirizzi = [f"{miniatura}/{l}px-{urllib.parse.quote(nome)}" for l in LARGHEZZE]
     for url in indirizzi:
-        richiesta = urllib.request.Request(url, headers={"User-Agent": UA})
-        try:
-            with urllib.request.urlopen(richiesta, timeout=120) as risposta:
-                return risposta.read()
-        except urllib.error.HTTPError as errore:
-            if errore.code == 404 and url != base:
-                continue  # miniatura che non esiste: si passa alla prossima misura
-            if errore.code not in (429, 503):
-                raise
-            ultimo = errore
-            time.sleep(20)
-    raise ultimo
+        for tentativo in range(8):
+            richiesta = urllib.request.Request(url, headers={"User-Agent": UA})
+            try:
+                with urllib.request.urlopen(richiesta, timeout=120) as risposta:
+                    return risposta.read()
+            except urllib.error.HTTPError as errore:
+                if errore.code == 404:
+                    break  # miniatura che non esiste: si passa alla prossima misura
+                if errore.code not in (429, 503):
+                    raise
+                attesa = max(int(errore.headers.get("retry-after") or 0), 30) + 15 * tentativo
+                print(f"  (Wikimedia chiede di rallentare: aspetto {attesa} secondi)", flush=True)
+                time.sleep(attesa)
+    raise RuntimeError("Wikimedia non ha dato la foto")
 
 
 def prepara(foto: dict, forza: bool) -> None:
@@ -69,7 +71,7 @@ def prepara(foto: dict, forza: bool) -> None:
     immagine.thumbnail((LATO_MASSIMO, LATO_MASSIMO), Image.LANCZOS)
     immagine.save(destinazione, "JPEG", quality=QUALITA, optimize=True, progressive=True)
     print(f"{foto['id']}: {immagine.size[0]}×{immagine.size[1]}, {destinazione.stat().st_size // 1024} KB")
-    time.sleep(1.5)  # con garbo verso i server di Wikimedia
+    time.sleep(8)  # con garbo verso i server di Wikimedia
 
 
 def main() -> None:

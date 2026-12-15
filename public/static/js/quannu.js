@@ -31,6 +31,8 @@ let timerContatore = null;
 
 const intervallo = (f) => [f.da ?? f.anno, f.a ?? f.anno];
 const annoScritto = (f) => (f.da !== undefined && f.da !== f.a ? `tra il ${f.da} e il ${f.a}` : `nel ${f.anno}`);
+/** L'anno in breve: 1908, oppure 1890–1899 per le foto datate solo a grandi linee. */
+const annoBreve = (f) => (f.da !== undefined && f.da !== f.a ? `${f.da}–${f.a}` : String(f.anno));
 
 /** Anni di distanza dalla risposta giusta (zero dentro l'intervallo, per le foto di data incerta). */
 function scarto(f, anno) {
@@ -119,9 +121,35 @@ function salva() {
 function disegna() {
   clearInterval(timerContatore);
   const n = partita.foto.length;
-  if (partita.viste < partita.risposte.length) return schermoRisposta(partita.viste);
-  if (partita.risposte.length < n) return schermoFoto(partita.risposte.length);
+  // lo stile cambia con la schermata: sul computer foto e risposta stanno affiancate.
+  // --r (larghezza diviso altezza della foto) serve al foglio di stile per mostrarla grande.
+  const proporzioni = (indice) => {
+    const f = perId.get(partita.foto[indice]);
+    radice.style.setProperty("--r", (f.w / f.h).toFixed(4));
+  };
+  if (partita.viste < partita.risposte.length) {
+    radice.dataset.schermo = "risposta";
+    proporzioni(partita.viste);
+    return schermoRisposta(partita.viste);
+  }
+  if (partita.risposte.length < n) {
+    radice.dataset.schermo = "foto";
+    proporzioni(partita.risposte.length);
+    return schermoFoto(partita.risposte.length);
+  }
+  radice.dataset.schermo = "fine";
   return schermoFine();
+}
+
+/**
+ * Alla foto successiva: sul telefono la pagina parte dalla foto, così cursore e pulsante restano
+ * vicini; sul computer, dove foto e risposta stanno affiancate, torna in cima.
+ */
+function vaiAllaFoto() {
+  const foto = radice.querySelector(".quannu-foto");
+  if (foto && window.matchMedia("(max-width: 63.99rem)").matches) foto.scrollIntoView({ block: "start" });
+  else if (foto) window.scrollTo({ top: 0 });
+  else radice.scrollIntoView({ block: "start" });
 }
 
 function testata(indice) {
@@ -145,8 +173,9 @@ function testata(indice) {
 function figura(f, indice) {
   return `
     <figure class="quannu-foto">
-      <button type="button" class="quannu-ingrandisci" data-ingrandisci aria-label="Ingrandisci la foto">
+      <button type="button" class="quannu-ingrandisci" data-ingrandisci aria-label="Apri la foto a tutto schermo">
         <img src="${indirizzo(`foto/${f.id}.jpg`)}" alt="${escape(f.alt)}" width="${f.w}" height="${f.h}" decoding="async" ${indice === 0 ? 'fetchpriority="high"' : ""}>
+        <span class="quannu-lente" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
       </button>
       <figcaption class="quannu-luogo">${escape(f.luogo)}</figcaption>
     </figure>`;
@@ -234,7 +263,7 @@ function schermoRisposta(indice) {
     ${testata(indice)}
     ${figura(f, indice)}
     <section class="quannu-esito" aria-live="polite">
-      <p class="quannu-giusto"><span class="quannu-anno-giusto">${f.da !== undefined ? `${f.da}–${f.a}` : f.anno}</span> <span class="quannu-giudizio">${giudizio(s)}</span></p>
+      <p class="quannu-giusto"><span class="quannu-anno-giusto">${annoBreve(f)}</span> <span class="quannu-giudizio">${giudizio(s)}</span></p>
       <p>Hai detto <strong>${risposta}</strong>: ${s === 0 ? "proprio così" : `${s} ${s === 1 ? "anno" : "anni"} di differenza`}. <strong>${numero(punti(s))} punti.</strong></p>
       ${lineaDelTempo(f, risposta)}
       <h2>${escape(f.titolo)}</h2>
@@ -248,7 +277,7 @@ function schermoRisposta(indice) {
     partita.viste = indice + 1;
     salva();
     disegna();
-    radice.scrollIntoView({ block: "start" });
+    vaiAllaFoto();
   });
 }
 
@@ -291,7 +320,7 @@ async function schermoFine() {
         ${righe.map((r) => `
           <li>
             <img src="${indirizzo(`foto/${r.f.id}.jpg`)}" alt="" width="${r.f.w}" height="${r.f.h}" loading="lazy">
-            <span class="quannu-riepilogo-testo"><strong>${escape(r.f.titolo)}</strong><br><span class="nota">${escape(r.f.luogo)}, ${r.f.da !== undefined ? `${r.f.da}–${r.f.a}` : r.f.anno}. Hai detto ${r.risposta}.</span></span>
+            <span class="quannu-riepilogo-testo"><strong>${escape(r.f.titolo)}</strong><br><span class="nota">${escape(r.f.luogo)}, ${annoBreve(r.f)}. Hai detto ${r.risposta}.</span></span>
             <span class="quannu-riepilogo-punti">${numero(r.p)}</span>
           </li>`).join("")}
       </ol>
@@ -336,7 +365,7 @@ async function schermoFine() {
       etichetta: "Mappa della Sicilia con i luoghi delle foto della partita",
       descrivi: (c) => {
         const qui = conLuogo.filter((r) => r.f.comune === c.id);
-        return `<strong>${escape(c.nome)}</strong>${qui.length ? qui.map((r) => `${escape(r.f.titolo)} (${r.f.anno})`).join("<br>") : ""}`;
+        return `<strong>${escape(c.nome)}</strong>${qui.length ? qui.map((r) => `${escape(r.f.titolo)} (${annoBreve(r.f)})`).join("<br>") : ""}`;
       },
     });
     if (!contenitore.isConnected) return;
