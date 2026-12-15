@@ -11,7 +11,7 @@ quiz_nome = "Comu parri?"
 quiz_motto = "Dimmi comu parri e ti dicu di unni si"
 
 # Indirizzo pubblico del sito, senza barra finale. Serve per la sitemap e le anteprime dei link.
-url = "https://maddiri.pages.dev"
+url = "https://maddiri.com"
 
 # Il gioco del giorno con Street View (pagina unnisi/). Nel codice e qui sotto si chiama ancora
 # «paisi», il suo vecchio nome: conta solo quello scritto in paisi_nome.
@@ -21,7 +21,7 @@ paisi_motto = "Talìa attornu e dimmi unni semu"
 lancio_paisi = "2026-12-01"
 # Posti per partita e secondi per guardarsi intorno in ogni posto
 paisi_turni = 5
-paisi_secondi = 30
+paisi_secondi = 60
 # Chiave di Google Maps per il browser (si vede nelle pagine: va limitata all'indirizzo del sito,
 # vedi il README). Finché è vuota, la pagina del gioco mostra un avviso.
 google_chiave = "AIzaSyB9SzuKOyKXswn962mGBGqtSfNkMG8yp6M"
