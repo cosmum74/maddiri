@@ -219,7 +219,8 @@ def scrivi_paisi(sito: dict) -> dict:
         errore("google_chiave non sembra una chiave di Google Maps (comincia di solito con AIza)")
     impostazioni = {"turni": turni, "secondi": secondi, "lancio": sito["lancio_paisi"]}
     (PUBBLICO / "dati" / "paisi.json").write_text(json.dumps(
-        {**impostazioni, "nome": sito["paisi_nome"], "chiave": chiave, "proiezione": proiezione,
+        {**impostazioni, "nome": sito["paisi_nome"], "motto": sito.get("paisi_motto", ""), "chiave": chiave,
+         "proiezione": proiezione,
          "riquadroPelagie": mappa["riquadroPelagie"]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     elenco = [[c["id"], c["nome"], c["prov"]] for c in comuni]
@@ -286,8 +287,90 @@ def carica_foto(sito: dict) -> list[dict]:
             "w": larghezza, "h": altezza,
         })
     (PUBBLICO / "dati" / "foto.json").write_text(json.dumps(
-        {"lancio": sito["lancio_quannu"], "foto": pronte}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        {"lancio": sito["lancio_quannu"], "nome": sito["quannu_nome"], "motto": sito.get("quannu_motto", ""),
+         "foto": pronte}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return pronte
+
+
+# ------------------------------------------------------------------ parola del giorno, proverbi, curiosità
+
+# Valori che non stanno in contenuti/sito.toml (quel file non si aggiorna con i pacchetti):
+# se un giorno si vogliono cambiare, basta aggiungere la stessa voce in sito.toml.
+PREDEFINITI = {
+    "muttu_nome": "Comu si dicìa 'na vota",
+    "muttu_motto": "Iu accuminciu u muttu, tu u finisci",
+    "lancio_muttu": "2026-12-17",
+    "lancio_parola": "2026-12-17",
+}
+PERCORSO_MUTTU = "muttu/"
+DATA_VALIDA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def impostazione(sito: dict, voce: str) -> str:
+    valore = sito.get(voce, PREDEFINITI[voce])
+    if voce.startswith("lancio_") and not DATA_VALIDA.match(str(valore)):
+        errore(f"{voce} deve essere una data come 2026-12-17")
+    return str(valore)
+
+
+def _elenco(nome_file: str, chiave: str, campi: tuple[str, ...], facoltativi: tuple[str, ...] = ()) -> list[tuple[dict, dict]]:
+    """Legge un elenco da contenuti/, controlla id e campi obbligatori e toglie gli spazi in più."""
+    voci = tomllib.loads((RADICE / "contenuti" / nome_file).read_text(encoding="utf-8")).get(chiave, [])
+    visti, pulite = set(), []
+    for v in voci:
+        for campo in ("id",) + campi:
+            if not isinstance(v.get(campo), str) or not v[campo].strip():
+                errore(f"in {nome_file} la voce {v.get('id', '?')} non ha il campo «{campo}»")
+        if not ID_VALIDO.match(v["id"]) or v["id"] in visti:
+            errore(f"in {nome_file} id non valido o ripetuto: {v['id']!r} (solo minuscole e numeri)")
+        visti.add(v["id"])
+        pulita = {campo: v[campo].strip() for campo in ("id",) + campi}
+        for campo in facoltativi:
+            if isinstance(v.get(campo), str) and v[campo].strip():
+                pulita[campo] = v[campo].strip()
+        pulite.append((pulita, v))
+    return pulite
+
+
+def carica_parole(sito: dict) -> list[dict]:
+    parole = [p for p, _ in _elenco("parole.toml", "parola",
+                                    ("parola", "categoria", "significato", "esempio", "traduzione", "origine"), ("varianti",))]
+    if not parole:
+        errore("contenuti/parole.toml non contiene parole")
+    (PUBBLICO / "dati" / "parole.json").write_text(json.dumps(
+        {"lancio": impostazione(sito, "lancio_parola"), "parole": parole}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
+    return parole
+
+
+def carica_proverbi(sito: dict) -> list[dict]:
+    proverbi = [p for p, _ in _elenco("proverbi.toml", "muttu", ("inizio", "fine", "significato"))]
+    if len(proverbi) < 5:
+        errore("per il gioco dei proverbi servono almeno cinque proverbi")
+    finali = [p["fine"].lower() for p in proverbi]
+    doppi = {f for f in finali if finali.count(f) > 1}
+    if doppi:
+        errore(f"in proverbi.toml due proverbi hanno lo stesso finale: {sorted(doppi)}")
+    (PUBBLICO / "dati" / "proverbi.json").write_text(json.dumps(
+        {"lancio": impostazione(sito, "lancio_muttu"), "proverbi": proverbi}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
+    return proverbi
+
+
+def carica_sapivi(sito: dict) -> list[dict]:
+    storie = []
+    for s, originale in _elenco("sapivi.toml", "storia", ("titolo", "testo")):
+        fonti = originale.get("fonti", [])
+        if not fonti:
+            errore(f"la storia {s['id']} di sapivi.toml non ha fonti")
+        for f in fonti:
+            if not f.get("nome") or not str(f.get("url", "")).startswith("https://"):
+                errore(f"fonte non valida nella storia {s['id']}: servono nome e un indirizzo https://")
+        storie.append({**s, "fonti": [{"nome": f["nome"], "url": f["url"]} for f in fonti]})
+    (PUBBLICO / "dati" / "sapivi.json").write_text(json.dumps(
+        {"lancio": impostazione(sito, "lancio_parola"), "storie": [{k: s[k] for k in ("id", "titolo", "testo")} for s in storie]},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return storie
 
 
 # ------------------------------------------------------------------ riggiole decorative (stessi disegni di riggiole.js)
@@ -318,12 +401,17 @@ def impronta(*file: Path) -> str:
 
 
 class Pagine:
-    def __init__(self, sito: dict, domande: list[dict], foto: list[dict], paisi: dict, anteprima: bool):
+    def __init__(self, sito: dict, domande: list[dict], foto: list[dict], paisi: dict, anteprima: bool,
+                 parole: list[dict], proverbi: list[dict], storie: list[dict]):
         self.sito = sito
         self.domande = domande
         self.foto = foto
         self.dati_paisi = paisi
         self.anteprima = anteprima
+        self.parole = parole
+        self.proverbi = proverbi
+        self.storie = storie
+        self.muttu_nome = impostazione(sito, "muttu_nome")
         statico = PUBBLICO / "static"
         self.versione = impronta(statico / "stile.css", *sorted((statico / "js").glob("*.js")))
 
@@ -338,7 +426,7 @@ class Pagine:
         return prefisso + a if (prefisso + a) else "./"
 
     def pagina(self, percorso: str, titolo: str, descrizione: str, corpo: str, script: str | None,
-               classe: str, titolo_completo: bool = False) -> None:
+               classe: str, titolo_completo: bool = False, indicizza: bool = True) -> None:
         s = self.sito
         e = html.escape
         url = s["url"].rstrip("/") + "/" + percorso
@@ -346,11 +434,15 @@ class Pagine:
         l = lambda a: self.link(percorso, a)  # noqa: E731
         script_tag = (f'<script type="module" src="{l("static/js/" + script + ".js")}?v={self.versione}"></script>'
                       if script else "")
-        nav = [(PERCORSO_QUIZ, s["quiz_nome"]), (PERCORSO_PAISI, s["paisi_nome"]), ("quannu/", s["quannu_nome"]),
-               ("mappe/", "Le mappe")]
+        # menu corto, come nella bozza: i giochi stanno tutti nella home, sotto «Jucamu?»
+        giochi = (PERCORSO_QUIZ, PERCORSO_PAISI, "quannu/", PERCORSO_MUTTU)
+        nav = [("#giochi", "I giochi", percorso.startswith(giochi)), ("parola/", "A parola", percorso.startswith("parola/")),
+               ("mappe/", "Le mappe", percorso.startswith("mappe/"))]
         corrente = ' aria-current="page"'
         voci = "".join(
-            f'<a href="{l(a)}"{corrente if percorso.startswith(a) else ""}>{t}</a>' for a, t in nav)
+            f'<a href="{l("") + a if a.startswith("#") and percorso else a if a.startswith("#") else l(a)}"'
+            f'{corrente if attuale else ""}>{t}</a>' for a, t, attuale in nav)
+        robot = "" if indicizza else '<meta name="robots" content="noindex, nofollow">\n'
         radice_html = '<html lang="it" data-anteprima>' if self.anteprima else '<html lang="it">'
         documento = f"""<!doctype html>
 {radice_html}
@@ -359,7 +451,7 @@ class Pagine:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titolo_pagina)}</title>
 <meta name="description" content="{e(descrizione)}">
-<link rel="canonical" href="{e(url)}">
+{robot}<link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="{e(s['nome'])}">
@@ -368,8 +460,8 @@ class Pagine:
 <meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{e(s['url'].rstrip('/'))}/static/condivisione.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2a4cb3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131b30" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1d26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{l('static/icona.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{l('static/icone/apple-touch-icon.png')}">
 <link rel="manifest" href="{l('manifest.json')}">
@@ -388,8 +480,9 @@ class Pagine:
 {corpo}
 </main>
 <footer class="piede">
-  <p><a href="{l('info/')}">Come funziona</a> <a href="{l('info/')}#privacy">Privacy</a> <a href="{l('info/')}#dati">Dati e fonti</a></p>
-  <p>Fatto in Sicilia, senza pubblicità e senza raccogliere dati personali.</p>
+  <p class="piede-firma"><a class="marchio" href="{l('')}">{e(s['nome'])}</a> <span lang="scn">Fattu 'n Sicilia, cu cori.</span></p>
+  <p class="piede-link"><a href="{l('info/')}">Come funziona</a> <a href="{l('sapivi/')}">U sapivi?</a> <a href="{l('numeri/')}">I numeri</a> <a href="{l('cunta/')}">Cunta puru tu</a> <a href="{l('info/')}#privacy">Privacy</a> <a href="{l('info/')}#dati">Dati e fonti</a></p>
+  <p class="nota">Senza pubblicità e senza raccogliere dati personali.</p>
 </footer>
 {script_tag}
 </body>
@@ -406,68 +499,145 @@ class Pagine:
     def home(self) -> None:
         e = html.escape
         s = self.sito
+        l = lambda a: self.link("", a)  # noqa: E731
         prima = self.domande[0]
         tessere = "".join(
-            f'<a class="opzione" href="{self.link("", PERCORSO_QUIZ)}?prima={e(prima["id"])}:{e(o["id"])}">'
-            f'<span class="opzione-parola">{e(o["testo"])}</span></a>'
+            f'<a class="opzione" href="{l(PERCORSO_QUIZ)}?prima={e(prima["id"])}:{e(o["id"])}">'
+            f'<span class="opzione-parola" lang="scn">{e(o["testo"])}</span></a>'
             for o in prima["opzione"])
         piu_viste = ["arancina", "carne", "trottola", "quando", "pacchiona", "soldi"]
         mappe = "".join(
-            f'<li><a class="home-tessera" href="{self.link("", "mappe/" + d["id"] + "/")}">'
+            f'<li><a class="home-tessera" href="{l("mappe/" + d["id"] + "/")}">'
             f'<svg class="riggiola" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
             f'{DISEGNI[i % 4](f"var(--rg-{[1, 2, 3, 4, 1, 3][i]})", "var(--carta)")}</svg>'
             f'<span>{e(d["titolo"])}</span></a></li>'
             for i, d in enumerate(d for nome in piu_viste for d in self.domande if d["id"] == nome))
         p = self.dati_paisi
+
+        def icona(n: int) -> str:
+            return (f'<svg class="riggiola" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+                    f'{DISEGNI[n - 1](f"var(--rg-{n})", "var(--carta)")}</svg>')
+
+        def gioco(classe: str, n: int, tema: str, nome: str, motto: str, testo: str, figura: str, link: str,
+                  bottone: str, dato: str = "") -> str:
+            return f"""
+    <article class="home-gioco {classe}">
+      <div class="home-gioco-figura">{figura}</div>
+      <p class="home-gioco-tema">{icona(n)}{e(tema)}</p>
+      <h3>{e(nome)}</h3>
+      <p class="home-motto" lang="scn">{e(motto)}.</p>
+      <p>{testo}</p>
+      <p><a class="bottone" href="{l(link)}"{dato}>{e(bottone)}</a></p>
+    </article>"""
+
+        figura_quiz = f"""<div class="home-quiz-domanda">
+        <p class="home-quiz-prima">{e(prima['testo'])}</p>
+        <div class="opzioni opzioni-due">{tessere}</div>
+      </div>"""
+        giochi = "".join([
+            gioco("gioco-parri", 1, "Le parole", s["quiz_nome"], s["motto"],
+                  "Venti domande sulle parole che cambiano da un paese all'altro: alla fine la mappa indovina da dove vieni. "
+                  "Tre minuti, anonimo, senza registrazione.",
+                  figura_quiz, PERCORSO_QUIZ, "Accuminciamu"),
+            gioco("gioco-unni", 2, "I luoghi", s["paisi_nome"], s.get("paisi_motto", ""),
+                  f"Ogni giorno {IN_LETTERE[p['turni']]} posti a caso dentro Street View, {p['secondi']} secondi per guardarti "
+                  "intorno e un segno sulla mappa. Con la classifica.",
+                  f'<a href="{l(PERCORSO_PAISI)}" tabindex="-1" aria-hidden="true">{self.illustrazione_paisi()}</a>',
+                  PERCORSO_PAISI, "Gioca", " data-paisi-link"),
+            gioco("gioco-quannu", 3, "I ricordi", s["quannu_nome"], s["quannu_motto"],
+                  f"{IN_LETTERE[5].capitalize()} foto della Sicilia di una volta al giorno: indovina in che anno sono state scattate.",
+                  f'<a href="{l("quannu/")}" tabindex="-1" aria-hidden="true">{self.pila_di_foto()}</a>',
+                  "quannu/", "Gioca", " data-quannu-link"),
+            gioco("gioco-muttu", 4, "I proverbi", self.muttu_nome, impostazione(s, "muttu_motto"),
+                  "Cinque proverbi siciliani al giorno: tu sai come cominciano, ma sai anche come finiscono?",
+                  f'<a href="{l(PERCORSO_MUTTU)}" tabindex="-1" aria-hidden="true">{self.illustrazione_muttu()}</a>',
+                  PERCORSO_MUTTU, "Gioca", " data-muttu-link"),
+        ])
         corpo = f"""
 <section class="home-eroe">
   <div class="home-eroe-testo">
-    <h1 class="eroe-titolo">{e(s['nome'])}</h1>
-    <p class="home-eroe-frase">Giochi e mappe sul siciliano di tutti i giorni. Si comincia da {e(s['quiz_nome'])}, il quiz che indovina il tuo paese da come parli.</p>
-    <div class="fascia" aria-hidden="true">{fascia_riggiole()}</div>
+    <p class="home-occhiello" lang="scn">A Sicilia, paisi pi paisi</p>
+    <h1 class="home-titolo" lang="scn">A Sicilia, comu a canusci tu.</h1>
+    <p class="home-eroe-frase">Parole, luoghi, ricordi e proverbi: giochi e mappe sul siciliano di tutti i giorni. Si comincia da {e(s['quiz_nome'])}, il quiz che indovina il tuo paese da come parli.</p>
+    <p class="bottoni"><a class="bottone" href="#giochi">Jucamu?</a> <a class="bottone secondario" href="{l('mappe/')}">Le mappe</a></p>
+  </div>
+  {self.isola_maioliche()}
+</section>
+
+<section class="home-oggi" aria-label="Oggi">
+  <article class="home-parola" data-parola-home>
+    <h2 lang="scn"><a href="{l('parola/')}">A parola dû jornu</a></h2>
+    <div data-contenuto><p><a class="freccia" href="{l('parola/')}">Scopri la parola di oggi</a></p></div>
+  </article>
+  <article class="home-sapivi" data-sapivi-home>
+    <h2 lang="scn"><a href="{l('sapivi/')}">U sapivi?</a></h2>
+    <div data-contenuto><p><a class="freccia" href="{l('sapivi/')}">Piccole storie sulla Sicilia</a></p></div>
+  </article>
+</section>
+
+<section class="home-giochi" id="giochi" aria-labelledby="titolo-giochi">
+  <div class="home-sezione-testa">
+    <h2 id="titolo-giochi" lang="scn">Jucamu?</h2>
+    <p>Quattro giochi: le parole, i luoghi, i ricordi e i proverbi della Sicilia.</p>
+  </div>
+  <div class="home-giochi-griglia">{giochi}
+  </div>
+</section>
+
+<section class="home-mappe" aria-labelledby="titolo-mappe">
+  <div class="home-mappe-testo">
+    <h2 id="titolo-mappe" lang="scn">Un'isola, mille parole</h2>
+    <p>Ogni risposta al quiz finisce su una mappa, comune per comune. Più si gioca, più la mappa diventa precisa.</p>
+    <ul class="home-tessere">{mappe}</ul>
+    <p><a class="freccia" href="{l('mappe/')}">Tutte le mappe</a></p>
   </div>
   {self.mappa_parole()}
 </section>
 
-<section class="home-quiz" aria-labelledby="titolo-quiz">
-  <div class="home-quiz-testo">
-    <h2 id="titolo-quiz">{e(s['quiz_nome'])}</h2>
-    <p class="home-motto" lang="scn">{e(s['motto'])}.</p>
-    <p>Venti domande sulle parole che cambiano da un paese all'altro, e alla fine la mappa indovina da dove vieni. La prima è già qui.</p>
+<section class="home-cunta" aria-labelledby="titolo-cunta">
+  <div class="home-cunta-testo">
+    <h2 id="titolo-cunta" lang="scn">Cunta puru tu</h2>
+    <p>Conosci una parola, un proverbio o un modo di dire che rischia di andare perduto? Aiutaci a conservarlo: dopo una lettura compare sul sito, e i più belli diventano la parola del giorno o entrano nel gioco dei proverbi.</p>
+    <p><a class="bottone secondario" href="{l('cunta/')}">Racconta una parola</a></p>
   </div>
-  <div class="home-quiz-domanda">
-    <p class="home-quiz-prima">{e(prima['testo'])}</p>
-    <div class="opzioni opzioni-due">{tessere}</div>
-    <p class="nota">Tre minuti, anonimo, senza registrazione.</p>
-  </div>
-</section>
-
-<section class="home-giochi">
-  <article class="home-gioco">
-    <a class="home-gioco-figura" href="{self.link('', PERCORSO_PAISI)}" tabindex="-1" aria-hidden="true">{self.illustrazione_paisi()}</a>
-    <h2>{e(s['paisi_nome'])} <span class="home-gioco-sotto">Il gioco del giorno</span></h2>
-    <p class="home-motto" lang="scn">{e(s.get('paisi_motto', ''))}.</p>
-    <p>Ogni giorno {IN_LETTERE[p['turni']]} posti a caso della Sicilia, dentro Street View. In ognuno hai {p['secondi']} secondi per guardarti intorno, poi metti un segno sulla mappa: più ti avvicini, più punti fai. C'è anche la classifica, senza registrazione.</p>
-    <p><a class="bottone" href="{self.link('', PERCORSO_PAISI)}" data-paisi-link>Gioca a {e(s['paisi_nome'])}</a></p>
-  </article>
-  <article class="home-gioco">
-    <a class="home-gioco-figura" href="{self.link('', 'quannu/')}" tabindex="-1" aria-hidden="true">{self.pila_di_foto()}</a>
-    <h2>{e(s['quannu_nome'])} <span class="home-gioco-sotto">Le foto della Sicilia di una volta</span></h2>
-    <p class="home-motto" lang="scn">{e(s['quannu_motto'])}.</p>
-    <p>{IN_LETTERE[5].capitalize()} foto storiche al giorno, da Messina a Trapani: per ognuna devi indovinare l'anno. Più ti avvicini, più punti fai.</p>
-    <p><a class="bottone" href="{self.link('', 'quannu/')}">Gioca a {e(s['quannu_nome'])}</a></p>
-  </article>
-</section>
-
-<section class="home-mappe">
-  <h2>Le mappe del siciliano</h2>
-  <p>Ogni risposta al quiz finisce su una mappa, comune per comune. Più si gioca, più la mappa diventa precisa.</p>
-  <ul class="home-tessere">{mappe}</ul>
-  <p><a href="{self.link('', 'mappe/')}">Tutte le mappe</a></p>
+  <div class="home-numeri" data-numeri-home hidden></div>
 </section>
 """
         self.pagina("", f"{s['nome']}: giochi e mappe sul siciliano",
                     s["descrizione"], corpo, "home", "pagina-home", titolo_completo=True)
+
+    def isola_maioliche(self) -> str:
+        """La Sicilia fatta di maioliche: la sagoma dell'isola riempita con quattro riggiole che si ripetono."""
+        numeri = [int(n) for n in re.findall(r"\d+", self.dati_paisi["sagoma"])]
+        xs, ys = numeri[0::2], numeri[1::2]
+        margine = 60
+        x0, y0 = min(xs) - margine, min(ys) - margine
+        larghezza, altezza = max(xs) - x0 + margine + 40, max(ys) - y0 + margine + 40
+        lato = 160  # lato di una riggiola, in unità della mappa
+        riggiole = "".join(
+            f'<g transform="translate({(i % 2) * lato} {(i // 2) * lato}) scale({lato / 40})">'
+            f'{DISEGNI[i](f"var(--rg-{[1, 2, 3, 1][i]})", "var(--carta)")}</g>'
+            for i in range(4))
+        sagoma = self.dati_paisi["sagoma"]
+        return (
+            f'<figure class="home-isola">'
+            f'<svg viewBox="{x0} {y0} {larghezza} {altezza}" role="img" aria-label="La Sicilia disegnata con le maioliche">'
+            f'<defs><pattern id="maioliche" patternUnits="userSpaceOnUse" x="{x0}" y="{y0}" width="{2 * lato}" height="{2 * lato}">'
+            f'{riggiole}</pattern></defs>'
+            f'<path class="ombra" d="{sagoma}" transform="translate(28 28)"/>'
+            f'<path class="maioliche" d="{sagoma}" fill="url(#maioliche)"/>'
+            f'<path class="contorno" d="{sagoma}"/></svg></figure>')
+
+    def illustrazione_muttu(self) -> str:
+        """Un fumetto con l'inizio di un proverbio e tre finali, uno giusto (solo disegno)."""
+        return (
+            '<svg class="muttu-anteprima" viewBox="0 0 320 200" aria-hidden="true" focusable="false">'
+            '<path class="fumetto" d="M24 22h272a14 14 0 0 1 14 14v58a14 14 0 0 1-14 14H110l-26 22 4-22H24a14 14 0 0 1-14-14V36a14 14 0 0 1 14-14z"/>'
+            '<text class="inizio" x="160" y="74" text-anchor="middle" lang="scn">Cu’ mancia…</text>'
+            '<rect class="finale" x="24" y="140" width="84" height="38" rx="8"/>'
+            '<rect class="finale giusto" x="118" y="140" width="84" height="38" rx="8"/>'
+            '<rect class="finale" x="212" y="140" width="84" height="38" rx="8"/>'
+            '<path class="segno" d="M146 159l9 9 18-18"/></svg>')
 
     def mappa_parole(self) -> str:
         """La Sicilia con i nomi della trottola, ognuno nella zona dove lo collocano gli studi
@@ -585,6 +755,131 @@ class Pagine:
                     "Cinque foto storiche della Sicilia al giorno: indovina in che anno sono state scattate.",
                     corpo, "quannu", "pagina-quannu")
 
+    def parola(self) -> None:
+        corpo = f"""
+<section class="parola" data-parola>
+  <h1 class="parola-etichetta" lang="scn">A parola dû jornu</h1>
+  <div class="parola-scheda" data-scheda aria-live="polite">
+    <noscript><p class="avviso">Per vedere la parola di oggi serve JavaScript attivo nel browser.</p></noscript>
+  </div>
+  <section class="parola-passate" data-passate hidden>
+    <h2>Le parole dei giorni passati</h2>
+    <ul class="parola-elenco" data-elenco></ul>
+  </section>
+  <p class="nota">Ogni giorno una parola siciliana, con il suo significato e da dove viene. Ne conosci una che dovrebbe stare qui? <a href="{self.link('parola/', 'cunta/')}">Cunta puru tu</a>.</p>
+</section>
+"""
+        self.pagina("parola/", "A parola dû jornu: una parola siciliana al giorno",
+                    "Ogni giorno una parola siciliana: cosa vuol dire, come si usa e da dove viene, dall'arabo al catalano.",
+                    corpo, "parola", "pagina-parola")
+
+    def muttu(self) -> None:
+        e = html.escape
+        nome = self.muttu_nome
+        corpo = f"""
+<section class="muttu" data-muttu>
+  <div class="muttu-intro">
+    <h1>{e(nome)}</h1>
+    <p lang="scn" class="nota">{e(impostazione(self.sito, 'muttu_motto'))}.</p>
+    <p>Cinque proverbi siciliani al giorno: ti diciamo come cominciano, tu scegli come finiscono. Dopo ogni risposta trovi il proverbio intero e cosa vuol dire.</p>
+    <noscript><p class="avviso">Per giocare serve JavaScript attivo nel browser.</p></noscript>
+  </div>
+</section>
+"""
+        # dopo un nome con il punto di domanda si va avanti con la maiuscola, altrimenti con i due punti
+        titolo = f"{nome} Il gioco dei proverbi siciliani" if nome.endswith(("?", "!")) else f"{nome}: il gioco dei proverbi siciliani"
+        self.pagina(PERCORSO_MUTTU, titolo,
+                    "Cinque proverbi siciliani al giorno: indovina come finiscono e scopri cosa vogliono dire.",
+                    corpo, "muttu", "pagina-muttu")
+
+    def sapivi(self) -> None:
+        e = html.escape
+        storie = []
+        for s in self.storie:
+            fonti = ", ".join('<a href="{}">{}</a>'.format(e(f["url"]), e(f["nome"])) for f in s["fonti"])
+            storie.append(f'<article class="sapivi-storia" id="{e(s["id"])}"><h2>{e(s["titolo"])}</h2>'
+                          f'<p>{e(s["testo"])}</p><p class="nota">Fonti: {fonti}.</p></article>')
+        corpo = f"""
+<section class="sapivi">
+  <h1 lang="scn">U sapivi?</h1>
+  <p class="sapivi-intro">Piccole storie sulla Sicilia: nomi, parole, leggende e tradizioni. Nella pagina iniziale ne trovi una al giorno; qui ci sono tutte.</p>
+  {"".join(storie)}
+</section>
+"""
+        self.pagina("sapivi/", "U sapivi? Piccole storie sulla Sicilia",
+                    "Perché la Sicilia si chiama Trinacria, da dove viene il nome Mongibello, arancina o arancino: "
+                    "piccole storie sulla Sicilia, con le fonti.", corpo, None, "pagina-sapivi")
+
+    def numeri(self) -> None:
+        corpo = f"""
+<section class="numeri" data-numeri>
+  <h1>{html.escape(self.sito['nome'])} in numeri</h1>
+  <p class="numeri-intro">Quanto si gioca e cosa rispondono i siciliani, contato dalle risposte anonime arrivate al sito. I numeri si aggiornano da soli ogni pochi minuti.</p>
+  <div data-contenuto aria-live="polite"><p class="nota">Sto contando…</p></div>
+  <noscript><p class="avviso">Per vedere i numeri serve JavaScript attivo nel browser.</p></noscript>
+</section>
+"""
+        self.pagina("numeri/", f"{self.sito['nome']} in numeri",
+                    "Quanti quiz, quanti comuni e l'eterna disputa: arancina o arancino? I numeri del siciliano, "
+                    "dalle risposte anonime dei giocatori.", corpo, "numeri", "pagina-numeri")
+
+    def cunta(self) -> None:
+        corpo = f"""
+<section class="cunta" data-cunta>
+  <h1 lang="scn">Cunta puru tu</h1>
+  <p class="cunta-intro">Conosci una parola, un modo di dire o un proverbio che rischia di andare perduto? Scrivilo qui. Ogni proposta viene letta prima di comparire sul sito, e le più belle possono diventare una parola del giorno o un proverbio del gioco.</p>
+  <form class="cunta-modulo" data-modulo novalidate>
+    <fieldset class="scelte">
+      <legend>Cosa vuoi raccontare?</legend>
+      <label><input type="radio" name="tipo" value="parola" checked><span>Una parola</span></label>
+      <label><input type="radio" name="tipo" value="muttu"><span>Un proverbio o un modo di dire</span></label>
+    </fieldset>
+    <label class="campo"><span data-etichetta-testo>La parola, in siciliano</span>
+      <input name="testo" type="text" maxlength="120" required autocomplete="off" spellcheck="false" lang="scn">
+    </label>
+    <label class="campo"><span>Cosa vuol dire, e quando si usa</span>
+      <textarea name="significato" rows="4" maxlength="500" required></textarea>
+    </label>
+    <div class="campo cerca">
+      <label for="cunta-comune">Dove si dice così (facoltativo)</label>
+      <input id="cunta-comune" type="text" autocomplete="off" spellcheck="false" role="combobox"
+        aria-autocomplete="list" aria-expanded="false" aria-controls="cunta-lista" placeholder="Scrivi il nome del comune">
+      <ul id="cunta-lista" class="suggerimenti" role="listbox" hidden></ul>
+    </div>
+    <label class="cunta-trappola" aria-hidden="true">Non scrivere qui <input name="sito" type="text" tabindex="-1" autocomplete="off"></label>
+    <p class="nota">Non scrivere nomi di persone, indirizzi, email o numeri di telefono: le proposte non devono contenere dati personali.</p>
+    <p><button class="bottone" type="submit">Invia la proposta</button></p>
+    <p class="messaggio" data-esito role="status"></p>
+  </form>
+  <section class="cunta-pubblicati">
+    <h2>Raccontati dai visitatori</h2>
+    <div data-elenco aria-live="polite"><p class="nota">Sto caricando…</p></div>
+  </section>
+  <noscript><p class="avviso">Per inviare una proposta serve JavaScript attivo nel browser.</p></noscript>
+</section>
+"""
+        self.pagina("cunta/", "Cunta puru tu: parole e proverbi dei visitatori",
+                    "Proponi una parola, un modo di dire o un proverbio siciliano: dopo una lettura compare sul sito.",
+                    corpo, "cunta", "pagina-cunta")
+
+    def gestione(self) -> None:
+        corpo = """
+<section class="gestione" data-gestione>
+  <h1>Proposte da approvare</h1>
+  <form class="gestione-accesso" data-accesso novalidate>
+    <label class="campo"><span>Parola segreta</span>
+      <input name="segreto" type="password" autocomplete="current-password" required>
+    </label>
+    <p><button class="bottone" type="submit">Entra</button></p>
+    <p class="messaggio" data-esito role="status"></p>
+  </form>
+  <div data-elenco hidden></div>
+  <noscript><p class="avviso">Serve JavaScript attivo nel browser.</p></noscript>
+</section>
+"""
+        self.pagina("gestione/", "Proposte da approvare", "Pagina riservata.", corpo, "gestione", "pagina-gestione",
+                    indicizza=False)
+
     def mappe(self) -> None:
         e = html.escape
 
@@ -647,9 +942,18 @@ class Pagine:
   <p>I punti dipendono dalla distanza tra il tuo segno e il posto vero: mille entro cento metri, circa 870 a 5 km, 750 a 10 km, 420 a 30 km, 240 a 50 km e quasi niente oltre i 150 km. Il conto lo fa il server, così vale per tutti allo stesso modo.</p>
   <p>Per entrare in classifica basta scegliere un nome, senza registrazione e senza password. Il nome resta legato al tuo browser con un codice segreto, così nessun altro può usarlo; per giocare con lo stesso nome su un altro telefono c'è un link apposta. Nella classifica di ogni giorno conta solo la prima partita. È una classifica tra amici, basata sulla fiducia: chi vuole imbrogliare ci riesce, ma non vince niente. I nomi offensivi vengono tolti.</p>
 
+  <h2 id="parola">La parola del giorno e «{e(self.muttu_nome)}»</h2>
+  <p>Ogni giorno, a mezzanotte, cambiano la parola del giorno, la storia di «U sapivi?» nella pagina iniziale e i {IN_LETTERE[5]} proverbi di «{e(self.muttu_nome)}»: sono uguali per tutti, così se ne può parlare con gli amici. In «{e(self.muttu_nome)}» i finali sbagliati sono i finali di altri proverbi veri, mai frasi inventate. Quando tutte le parole e tutti i proverbi sono usciti, l'ordine si rimescola e si ricomincia.</p>
+  <p>La grafia è quella semplice di tutti i giorni, e molte parole si dicono in modi diversi da una zona all'altra: se da te si dice in un altro modo, puoi raccontarlo in <a href="{self.link('info/', 'cunta/')}">Cunta puru tu</a>.</p>
+
+  <h2 id="cunta">Cunta puru tu</h2>
+  <p>Chiunque può proporre una parola, un modo di dire o un proverbio, con la sua spiegazione e, se vuole, il comune dove si dice così. Ogni proposta viene letta prima di comparire sul sito; quelle pubblicate possono diventare, un giorno, una parola del giorno o un proverbio del gioco. Le proposte con offese, pubblicità o dati personali non vengono pubblicate.</p>
+
   <h2 id="privacy">Privacy</h2>
   <p>Non chiediamo email o numero di telefono e non usiamo cookie. Quando invii le risposte al quiz salviamo soltanto: le risposte, il comune in cui sei cresciuto, la fascia d'età e quanto parli siciliano (questi ultimi due sono facoltativi), il giorno dell'invio. Il tuo indirizzo IP non viene salvato: lo usiamo per pochi minuti, solo in memoria, per bloccare chi prova a inviare centinaia di risposte finte.</p>
-  <p>Le eventuali parole scritte a mano («nessuna di queste») servono solo a migliorare le domande e non vengono pubblicate. Il tuo browser ricorda l'ultima partita e le statistiche dei giochi nella memoria locale del dispositivo: puoi cancellarle quando vuoi dalle impostazioni del browser. Le partite di {e(self.sito['quannu_nome'])} non vengono inviate a nessuno.</p>
+  <p>Le eventuali parole scritte a mano («nessuna di queste») servono solo a migliorare le domande e non vengono pubblicate. Il tuo browser ricorda l'ultima partita e le statistiche dei giochi nella memoria locale del dispositivo: puoi cancellarle quando vuoi dalle impostazioni del browser. Le partite di «{e(self.sito['quannu_nome'])}» e di «{e(self.muttu_nome)}» non vengono inviate a nessuno, e le cartoline dei risultati si disegnano nel tuo browser.</p>
+  <p>Quando proponi una parola o un proverbio in «Cunta puru tu» salviamo soltanto il testo, la spiegazione, il comune (se lo indichi) e il giorno: niente nome, niente email. Anche qui l'indirizzo IP non viene salvato, ma usato per poco tempo, solo in memoria, per fermare chi invia decine di proposte. Le proposte pubblicate sono visibili a tutti e restano sul sito; quelle scartate vengono cancellate dopo 30 giorni. Per questo è meglio non scrivere nomi di persone, indirizzi o numeri di telefono.</p>
+  <p>La pagina <a href="{self.link('info/', 'numeri/')}">I numeri</a> mostra solo totali: quante partite, quanti comuni, quante risposte per ogni variante.</p>
   <p>Le partite di {e(self.sito['paisi_nome'])} passano dal nostro server, che sceglie i posti e calcola i punti: per ogni partita salviamo i segni che metti sulla mappa, i punti e i tempi, senza sapere chi sei, e li cancelliamo dopo 30 giorni. Se entri in classifica, il nome che scegli e i tuoi punteggi sono pubblici e restano finché la classifica esiste: non usare il tuo nome e cognome veri. Nel browser resta il codice segreto del nome.</p>
   <p>{e(self.sito['paisi_nome'])} usa Google Maps e Street View. Si caricano solo quando premi «Gioca»: da quel momento Google riceve il tuo indirizzo IP e i dati tecnici che servono a mostrare le immagini, come per qualunque mappa di Google su un altro sito. Giocando accetti i <a href="https://policies.google.com/terms">Termini di servizio di Google</a> e i <a href="https://www.google.com/help/terms_maps/">Termini di servizio aggiuntivi di Google Maps</a>; vale anche l'<a href="https://policies.google.com/privacy">Informativa sulla privacy di Google</a>.</p>
   <p>Il sito è ospitato da Cloudflare, che per far funzionare il servizio tratta gli indirizzi IP dei visitatori come qualunque fornitore di hosting.</p>
@@ -662,6 +966,9 @@ class Pagine:
     <li>Popolazione, altitudine, abitanti, patroni e nomi in siciliano dei comuni: Wikidata, licenza CC0.</li>
     <li>Le zone usate per la stima iniziale seguono la classificazione dei dialetti siciliani di Giorgio Piccitto, ripresa negli studi successivi; le singole varianti vengono da lavori di dialettologia e da cataloghi dei beni etnografici della Regione.</li>
     <li>I conteggi delle risposte, anonimi e aggregati per comune, sono pubblici: chiunque può usarli citando la fonte.</li>
+    <li>Origini delle parole del giorno: Giovanni Ruffino e Roberto Sottile, <i>Parole migranti tra Oriente e Occidente</i>, Centro di studi filologici e linguistici siciliani, 2015, per le parole venute dall'arabo; per le altre, le sezioni sul lessico della voce «Sicilian language» di Wikipedia.</li>
+    <li>Proverbi: molti vengono dall'indagine di Rossana Sidoti sui proverbi siciliani ancora in uso («The popular Sicilian proverbs in use today», <i>Paremia</i> 29, 2019), gli altri sono tra i più conosciuti della tradizione raccolta da Giuseppe Pitrè.</li>
+    <li>Le storie di «U sapivi?» hanno ognuna le sue fonti, scritte sotto il testo nella <a href="{self.link('info/', 'sapivi/')}">pagina delle storie</a>.</li>
     <li>Caratteri tipografici: Young Serif e Hanken Grotesk, licenza SIL Open Font.</li>
   </ul>
 
@@ -671,7 +978,7 @@ class Pagine:
 </article>
 """
         self.pagina("info/", "Come funziona, privacy e fonti",
-                    "Come il quiz indovina il tuo paese, quali dati raccogliamo (pochissimi) e da dove vengono le mappe.",
+                    "Come funzionano i giochi, quali dati raccogliamo (pochissimi) e da dove vengono mappe, parole e proverbi.",
                     corpo, None, "pagina-info")
 
     def non_trovata(self) -> None:
@@ -697,8 +1004,8 @@ class Pagine:
             "start_url": "./",
             "scope": "./",
             "display": "standalone",
-            "background_color": "#ffffff",
-            "theme_color": "#2a4cb3",
+            "background_color": "#f6f0e4",
+            "theme_color": "#294d65",
             "icons": [
                 {"src": "static/icone/icona-192.png", "sizes": "192x192", "type": "image/png"},
                 {"src": "static/icone/icona-512.png", "sizes": "512x512", "type": "image/png"},
@@ -709,12 +1016,13 @@ class Pagine:
 
     def sitemap(self) -> None:
         base = self.sito["url"].rstrip("/")
-        percorsi = ["", PERCORSO_QUIZ, PERCORSO_PAISI, "quannu/", "mappe/", "info/"] + [f"mappe/{d['id']}/" for d in self.domande]
+        percorsi = (["", PERCORSO_QUIZ, PERCORSO_PAISI, "quannu/", PERCORSO_MUTTU, "parola/", "sapivi/", "numeri/", "cunta/",
+                     "mappe/", "info/"] + [f"mappe/{d['id']}/" for d in self.domande])
         voci = "".join(f"<url><loc>{base}/{p}</loc></url>" for p in percorsi)
         (PUBBLICO / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             f"{voci}</urlset>\n", encoding="utf-8")
-        (PUBBLICO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {base}/sitemap.xml\n",
+        (PUBBLICO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /gestione/\n\nSitemap: {base}/sitemap.xml\n",
                                              encoding="utf-8")
 
 
@@ -726,17 +1034,25 @@ def main() -> None:
     scrivi_dati(sito, domande)
     paisi = scrivi_paisi(sito)
     foto = carica_foto(sito)
-    pagine = Pagine(sito, domande, foto, paisi, opzioni.anteprima)
+    parole, proverbi, storie = carica_parole(sito), carica_proverbi(sito), carica_sapivi(sito)
+    pagine = Pagine(sito, domande, foto, paisi, opzioni.anteprima, parole, proverbi, storie)
     pagine.home()
     pagine.quiz()
     pagine.paisi()
     pagine.quannu()
+    pagine.muttu()
+    pagine.parola()
+    pagine.sapivi()
+    pagine.numeri()
+    pagine.cunta()
+    pagine.gestione()
     pagine.mappe()
     pagine.info()
     pagine.non_trovata()
     pagine.manifest()
     pagine.sitemap()
-    print(f"Pagine generate in {PUBBLICO} ({len(domande)} domande, {len(foto)} foto, versione risorse {pagine.versione}).")
+    print(f"Pagine generate in {PUBBLICO} ({len(domande)} domande, {len(foto)} foto, {len(parole)} parole, "
+          f"{len(proverbi)} proverbi, {len(storie)} storie, versione risorse {pagine.versione}).")
 
 
 if __name__ == "__main__":

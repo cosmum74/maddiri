@@ -1,0 +1,103 @@
+# U sapivi?: piccole storie sulla Sicilia. Nella home ne compare una al giorno, a turno;
+# nella pagina «U sapivi?» ci sono tutte.
+#
+# Ogni [[storia]] ha:
+#   id      solo minuscole e numeri, non va cambiato
+#   titolo  una domanda o una frase breve
+#   testo   poche righe, in italiano
+#   fonti   dove si può verificare: [[storia.fonti]] con nome e indirizzo
+
+[[storia]]
+id = "trinacria"
+titolo = "Perché la Sicilia si chiama Trinacria?"
+testo = "Trinacria è il nome che davano all'isola i Greci: viene da treis, «tre», e àkra, «promontori». Sono le tre punte della Sicilia: Capo Peloro vicino a Messina, Capo Passero a sud di Siracusa e Capo Lilibeo, oggi Capo Boeo, a Marsala. Le tre gambe del simbolo dell'isola ricordano proprio quei tre capi."
+[[storia.fonti]]
+nome = "Balarm, «La Trinacria tra storia e curiosità»"
+url = "https://www.balarm.it/news/e-un-icona-a-tutti-gli-effetti-e-c-e-pure-chi-l-ha-tatuata-sul-corpo-la-trinacria-tra-storia-e-curiosita-124916"
+
+[[storia]]
+id = "mongibello"
+titolo = "Perché l'Etna si chiama anche Mongibello?"
+testo = "Per i Greci era Aitna, forse da un verbo che vuol dire «bruciare». Gli Arabi la chiamavano semplicemente jabal, «monte». Al latino mons si aggiunse quel nome arabo, e ne venne Mongibello, in siciliano Mungibeddu: alla lettera, «il monte monte». Per chi ci vive sotto, però, l'Etna è soprattutto a Muntagna."
+[[storia.fonti]]
+nome = "Avvenire, «Maschio o femmina? Etna»"
+url = "https://www.avvenire.it/attualita/maschio-o-femmina-etna_81858"
+[[storia.fonti]]
+nome = "Wiktionary, «Muncibbeḍḍu»"
+url = "https://en.wiktionary.org/wiki/Muncibbe%E1%B8%8D%E1%B8%8Du"
+
+[[storia]]
+id = "arancina"
+titolo = "Arancina o arancino?"
+testo = "Nella Sicilia occidentale si dice arancina, ed è rotonda; in quella orientale si dice arancino, e spesso è a punta, forse a ricordare l'Etna. Per l'Accademia della Crusca vanno bene tutte e due: in siciliano l'arancia è aranciu, e il diminutivo arancinu ha dato arancino; chi dice arancina segue invece l'italiano arancia. La parola arancinu c'è già nel vocabolario siciliano di Antonino Traina, del 1868."
+[[storia.fonti]]
+nome = "Linkiesta con l'Accademia della Crusca, «Arancino o arancina?»"
+url = "https://www.linkiesta.it/2016/09/arancino-o-arancina-risponde-laccademia-della-crusca/"
+
+[[storia]]
+id = "sonetto"
+titolo = "Il sonetto è nato in Sicilia"
+testo = "La forma di poesia più famosa d'Italia, quattordici versi in rima, nasce nel Duecento alla corte di Federico II di Svevia. Il suo inventore, per gli studiosi, è Giacomo da Lentini, un notaio che Dante chiama semplicemente «il Notaro». Con lui e con gli altri poeti della Scuola siciliana comincia la poesia in volgare italiano."
+[[storia.fonti]]
+nome = "Wikipedia, «Scuola siciliana»"
+url = "https://it.wikipedia.org/wiki/Scuola_siciliana"
+[[storia.fonti]]
+nome = "Studenti.it, «Il sonetto di Giacomo da Lentini e la scuola siciliana»"
+url = "https://www.studenti.it/scuola-siciliana-giacomo-da-lentini-sonetto.html"
+
+[[storia]]
+id = "colapesce"
+titolo = "Chi regge la Sicilia?"
+testo = "Secondo la leggenda, a Messina viveva Nicola, detto Colapesce, che nuotava come un pesce. Il re volle metterlo alla prova e lo mandò sempre più giù, finché Cola scoprì su cosa poggia l'isola: tre colonne, e una era tutta crepata. Colapesce non risalì più: è ancora laggiù a reggerla. E quando la terra trema, si dice, è lui che cambia spalla."
+[[storia.fonti]]
+nome = "Italia.it, «Miti e leggende di Sicilia»"
+url = "https://www.italia.it/it/sicilia/cosa-fare/miti-e-leggende-di-sicilia"
+[[storia.fonti]]
+nome = "Comune di Messina, «Myths and Legends of Messina»"
+url = "https://visitme.comune.messina.it/en/?p=483"
+
+[[storia]]
+id = "pupi"
+titolo = "I pupi sono patrimonio dell'umanità"
+testo = "L'Opera dei pupi, il teatro delle marionette armate che raccontano le imprese dei paladini di Francia, nasce in Sicilia all'inizio dell'Ottocento. Nel 2001 l'UNESCO l'ha proclamata capolavoro del patrimonio orale e immateriale dell'umanità. Palermo e Catania hanno due scuole diverse, con pupi di misure e meccanismi differenti."
+[[storia.fonti]]
+nome = "UNESCO, «Opera dei Pupi, Sicilian puppet theatre»"
+url = "https://ich.unesco.org/en/RL/opera-dei-pupi-sicilian-puppet-tre-00011"
+
+[[storia]]
+id = "lampedusa"
+titolo = "Lampedusa è più vicina all'Africa"
+testo = "Lampedusa è il punto più a sud dell'Italia, ed è più vicina all'Africa che alla Sicilia: circa 130 chilometri la separano dalla Tunisia, più di 200 dalla costa siciliana. Anche la roccia di cui è fatta appartiene alla piattaforma continentale africana."
+[[storia.fonti]]
+nome = "CNES, «Lampedusa, un'isola frontiera»"
+url = "https://cnes.fr/geoimage/lampedusa-unisola-frontiera-al-centro-delle-migrazioni-internazionali-tra-lafrica-e-leuropa"
+
+[[storia]]
+id = "vucciria"
+titolo = "Perché la Vucciria si chiama così?"
+testo = "Il mercato più famoso di Palermo, all'inizio, era il mercato della carne: il nome viene dal francese boucherie, «macelleria», diventato prima bocceria e poi vucciria. Col tempo la parola ha preso anche un altro senso: in siciliano una vucciria è una gran confusione, come il vociare dei venditori al mercato."
+[[storia.fonti]]
+nome = "Italia.it, «Vucciria»"
+url = "https://www.italia.it/it/sicilia/palermo/vucciria-mercato-storico-palermo"
+[[storia.fonti]]
+nome = "La Sicilia, «Perché si chiama Vucciria»"
+url = "https://www.lasicilia.it/news/archivio-storico/993900/perche-si-chiama-vucciria.html"
+
+[[storia]]
+id = "qalat"
+titolo = "I castelli arabi nei nomi dei paesi"
+testo = "Caltanissetta, Caltagirone, Calatafimi, Caltabellotta: quel Calta- o Cala- viene dall'arabo qal'at, «castello, rocca». Caltabellotta, per esempio, era Qal'at al-Ballūṭ, «la rocca delle querce». Altri paesi portano altre parole arabe: Favara viene da fawwāra, «sorgente», Marsala da marsa, «porto»."
+[[storia.fonti]]
+nome = "Wikipedia, «Arabic exonyms»"
+url = "https://en.wikipedia.org/wiki/Arabic_exonyms"
+[[storia.fonti]]
+nome = "G. Ruffino e R. Sottile, «Parole migranti tra Oriente e Occidente»"
+url = "https://core.ac.uk/download/53301219.pdf"
+
+[[storia]]
+id = "lucia"
+titolo = "Perché a Santa Lucia non si mangiano pane e pasta?"
+testo = "Il 13 dicembre, a Palermo e in tante parti della Sicilia, non si mangiano né pane né pasta, ma arancine e cuccìa, il grano bollito. La tradizione ricorda la carestia del 1646: si racconta che finì proprio il giorno di Santa Lucia, quando arrivò in porto una nave carica di grano, e la gente era così affamata che lo mangiò bollito, senza aspettare di macinarlo."
+[[storia.fonti]]
+nome = "AGI, «Arancina day a Palermo»"
+url = "https://www.agi.it/cronaca/news/2022-12-13/arancina-day-a-palermo-crusca-dilemma-di-genere-19188365/"

@@ -1,0 +1,333 @@
+# A parola dû jornu: una parola siciliana al giorno, uguale per tutti.
+#
+# Ogni [[parola]] ha:
+#   id           solo minuscole e numeri, non va cambiato
+#   parola       come si scrive, con l'accento sulla sillaba forte quando aiuta a leggerla
+#   categoria    per esempio "sostantivo femminile", "verbo", "aggettivo"
+#   significato  in italiano
+#   esempio      una frase in siciliano, e traduzione: la stessa frase in italiano
+#   origine      da dove viene la parola
+#   varianti     facoltativo: altre forme o altre parole usate in qualche zona
+#
+# Le origini seguono: G. Ruffino e R. Sottile, «Parole migranti tra Oriente e Occidente»
+# (Centro di studi filologici e linguistici siciliani, 2015) per le parole di origine araba;
+# la voce «Sicilian language» di Wikipedia (sezioni sul lessico) per le altre.
+# L'ordine dei giorni si rimescola da solo: le parole si possono aggiungere in fondo.
+
+[[parola]]
+id = "camurria"
+parola = "camurrìa"
+categoria = "sostantivo femminile"
+significato = "Seccatura, fastidio; cosa o persona che dà noia."
+esempio = "Chi camurrìa, stu trafficu!"
+traduzione = "Che seccatura, questo traffico!"
+origine = "Di origine incerta. È una delle parole siciliane più conosciute anche fuori dall'isola, grazie ai romanzi di Andrea Camilleri."
+
+[[parola]]
+id = "taliari"
+parola = "taliàri"
+categoria = "verbo"
+significato = "Guardare."
+esempio = "Talìa cu c'è!"
+traduzione = "Guarda chi c'è!"
+origine = "Si sente dire che viene dall'arabo, ma per gli studiosi è arrivata probabilmente attraverso il catalano talaiar, «osservare, fare la guardia», che a sua volta l'aveva presa dall'arabo."
+
+[[parola]]
+id = "ammucciari"
+parola = "ammucciàri"
+categoria = "verbo"
+significato = "Nascondere."
+esempio = "Unni ammucciasti i chiavi?"
+traduzione = "Dove hai nascosto le chiavi?"
+origine = "Dall'antico francese dei Normanni muchier, «nascondere»."
+
+[[parola]]
+id = "accattari"
+parola = "accattàri"
+categoria = "verbo"
+significato = "Comprare."
+esempio = "Vaju a accattari u pani."
+traduzione = "Vado a comprare il pane."
+origine = "Dal francese dei Normanni acater; in francese di oggi si dice acheter."
+
+[[parola]]
+id = "carusu"
+parola = "carùsu"
+categoria = "sostantivo maschile"
+significato = "Ragazzo."
+esempio = "Ddu carusu è spertu assai."
+traduzione = "Quel ragazzo è molto sveglio."
+origine = "Forse dal greco antico koûros, «ragazzo». Carusi si chiamavano anche i ragazzi che lavoravano nelle zolfare."
+
+[[parola]]
+id = "babbiari"
+parola = "babbiàri"
+categoria = "verbo"
+significato = "Scherzare, prendere in giro."
+esempio = "Nun babbiari, dicu daveru!"
+traduzione = "Non scherzare, dico sul serio!"
+origine = "Dal greco antico babázō, «chiacchierare a vuoto»."
+
+[[parola]]
+id = "pistiari"
+parola = "pistiàri"
+categoria = "verbo"
+significato = "Mangiare, detto per scherzo."
+esempio = "Doppu u travagghiu, tutti a pistiari!"
+traduzione = "Dopo il lavoro, tutti a mangiare!"
+origine = "Dal greco antico esthíō, «mangiare»."
+
+[[parola]]
+id = "naca"
+parola = "naca"
+categoria = "sostantivo femminile"
+significato = "Culla."
+esempio = "U picciriddu dormi ntâ naca."
+traduzione = "Il bambino dorme nella culla."
+origine = "Dal greco antico nákē. Da naca vengono annacàri, «cullare», e annacàrisi, «dondolarsi», che a Palermo vuol dire anche «sbrigarsi»: annàcati!"
+
+[[parola]]
+id = "cirasa"
+parola = "ciràsa"
+categoria = "sostantivo femminile"
+significato = "Ciliegia."
+esempio = "Na cirasa tira l'àutra."
+traduzione = "Una ciliegia tira l'altra."
+origine = "Dal greco antico kerasós, «ciliegio»."
+
+[[parola]]
+id = "grasta"
+parola = "grasta"
+categoria = "sostantivo femminile"
+significato = "Vaso da fiori."
+esempio = "Annacqua i grasti ô balcuni."
+traduzione = "Annaffia i vasi sul balcone."
+origine = "Dal greco antico gástra, il vaso panciuto."
+varianti = "Nel Trapanese si dice anche casirìa, una parola di origine araba."
+
+[[parola]]
+id = "cuddura"
+parola = "cùddura"
+categoria = "sostantivo femminile"
+significato = "Pane o dolce a forma di ciambella, come la cuddura cu l'ova di Pasqua."
+esempio = "A Pasqua a nonna fa a cuddura cu l'ova."
+traduzione = "A Pasqua la nonna fa la cuddura con le uova."
+origine = "Dal greco antico kollýra, una piccola pagnotta."
+
+[[parola]]
+id = "tuppiari"
+parola = "tuppiàri"
+categoria = "verbo"
+significato = "Bussare."
+esempio = "Cu è ca tuppìa a st'ura?"
+traduzione = "Chi bussa a quest'ora?"
+origine = "Dal greco antico týptō, «colpire»."
+
+[[parola]]
+id = "casentaru"
+parola = "casèntaru"
+categoria = "sostantivo maschile"
+significato = "Lombrico."
+esempio = "Quannu chiovi, nèscinu i casèntari."
+traduzione = "Quando piove escono i lombrichi."
+origine = "Dal greco antico gês énteron: «l'intestino della terra»."
+
+[[parola]]
+id = "gebbia"
+parola = "gèbbia"
+categoria = "sostantivo femminile"
+significato = "Vasca di campagna dove si raccoglie l'acqua per irrigare."
+esempio = "D'estati i carusi si jittavanu ntâ gebbia."
+traduzione = "D'estate i ragazzi si tuffavano nella vasca."
+origine = "Dall'arabo ǵābiya, «vasca, cisterna»."
+
+[[parola]]
+id = "giuggiulena"
+parola = "giuggiulèna"
+categoria = "sostantivo femminile"
+significato = "Sesamo, e il torrone di sesamo."
+esempio = "U pani câ giuggiulena è u megghiu."
+traduzione = "Il pane col sesamo è il migliore."
+origine = "Dall'arabo ǵulǵulān, «sesamo»."
+varianti = "Si dice anche juriulèna."
+
+[[parola]]
+id = "zagara"
+parola = "zàgara"
+categoria = "sostantivo femminile"
+significato = "Il fiore degli agrumi: arancio, limone, mandarino."
+esempio = "A primavera si senti u ciauru dâ zàgara."
+traduzione = "In primavera si sente il profumo della zagara."
+origine = "Dall'arabo zahra, «fiore»."
+
+[[parola]]
+id = "zibbibbu"
+parola = "zibbìbbu"
+categoria = "sostantivo maschile"
+significato = "Il moscato d'Alessandria, un'uva dolce che si fa anche appassire."
+esempio = "A Pantelleria cu u zibbibbu si fa u passitu."
+traduzione = "A Pantelleria con lo zibibbo si fa il passito."
+origine = "Dall'arabo zabīb, «uva passa»."
+
+[[parola]]
+id = "tabbutu"
+parola = "tabbùtu"
+categoria = "sostantivo maschile"
+significato = "Bara, cassa da morto."
+esempio = "Nun parrari di tabbuti a tavula!"
+traduzione = "Non parlare di bare a tavola!"
+origine = "Dall'arabo tābūt, «cassa». In italiano antico c'era anche ataùto."
+
+[[parola]]
+id = "giarra"
+parola = "giarra"
+categoria = "sostantivo femminile"
+significato = "Grande vaso di terracotta per l'olio."
+esempio = "L'ogghiu novu u misi ntâ giarra."
+traduzione = "L'olio nuovo l'ho messo nella giara."
+origine = "Dall'arabo ǧarra. È la giara della novella di Pirandello."
+
+[[parola]]
+id = "burnia"
+parola = "burnìa"
+categoria = "sostantivo femminile"
+significato = "Vaso di terracotta smaltata per le conserve."
+esempio = "L'alivi cunzati stannu ntâ burnìa."
+traduzione = "Le olive condite stanno nel vaso."
+origine = "Dall'arabo burnīya."
+
+[[parola]]
+id = "coffa"
+parola = "coffa"
+categoria = "sostantivo femminile"
+significato = "Cesta, sporta intrecciata con le foglie della palma nana."
+esempio = "Pigghia a coffa e va' accatta a frutta."
+traduzione = "Prendi la cesta e vai a comprare la frutta."
+origine = "Dall'arabo quffa, «cesta»."
+
+[[parola]]
+id = "sfincia"
+parola = "sfìncia"
+categoria = "sostantivo femminile"
+significato = "Frittella morbida; a Palermo è anche il dolce di San Giuseppe, il 19 marzo."
+esempio = "Pi San Giuseppi si mancianu i sfinci."
+traduzione = "Per San Giuseppe si mangiano le sfince."
+origine = "Dall'arabo isfanǧ."
+
+[[parola]]
+id = "fastuca"
+parola = "fastùca"
+categoria = "sostantivo femminile"
+significato = "Pistacchio."
+esempio = "A fastuca di Bronti è canusciuta in tuttu u munnu."
+traduzione = "Il pistacchio di Bronte è conosciuto in tutto il mondo."
+origine = "Dall'arabo fustuq, «pistacchio»."
+
+[[parola]]
+id = "custureri"
+parola = "custurèri"
+categoria = "sostantivo maschile"
+significato = "Sarto."
+esempio = "Purtai a giacca nô custureri."
+traduzione = "Ho portato la giacca dal sarto."
+origine = "Dall'antico francese cousturier, «sarto»."
+
+[[parola]]
+id = "racina"
+parola = "racìna"
+categoria = "sostantivo femminile"
+significato = "Uva."
+esempio = "Â vinnigna si cogghi a racina."
+traduzione = "Alla vendemmia si raccoglie l'uva."
+origine = "Dal francese raisin, «uva»."
+
+[[parola]]
+id = "muccaturi"
+parola = "muccatùri"
+categoria = "sostantivo maschile"
+significato = "Fazzoletto."
+esempio = "Ti cadìu u muccaturi."
+traduzione = "Ti è caduto il fazzoletto."
+origine = "Dal catalano mocador, «fazzoletto»."
+
+[[parola]]
+id = "addunarisi"
+parola = "addunàrisi"
+categoria = "verbo"
+significato = "Accorgersi."
+esempio = "Nun mi nn'addunai ca era tardu."
+traduzione = "Non mi sono accorto che era tardi."
+origine = "Dal catalano adonar-se, «accorgersi»."
+
+[[parola]]
+id = "affruntarisi"
+parola = "affruntàrisi"
+categoria = "verbo"
+significato = "Vergognarsi, provare imbarazzo."
+esempio = "M'affruntu a cantari davanti a tutti."
+traduzione = "Mi vergogno a cantare davanti a tutti."
+origine = "Dal catalano afrontar-se."
+
+[[parola]]
+id = "sparagnari"
+parola = "sparagnàri"
+categoria = "verbo"
+significato = "Risparmiare."
+esempio = "Sparagnamu pi l'estati."
+traduzione = "Risparmiamo per l'estate."
+origine = "Da una parola germanica: l'antico alto tedesco sparen, come il tedesco di oggi."
+
+[[parola]]
+id = "abbanniari"
+parola = "abbanniàri"
+categoria = "verbo"
+significato = "Gridare la merce per venderla, come i venditori dei mercati."
+esempio = "Ô mercatu u pisciaru abbannìa u pisci friscu."
+traduzione = "Al mercato il pescivendolo grida il pesce fresco."
+origine = "Dal gotico bandwjan, «fare segnali, annunciare». Le grida dei venditori si chiamano abbanniàti."
+
+[[parola]]
+id = "vucceri"
+parola = "vuccèri"
+categoria = "sostantivo maschile"
+significato = "Macellaio."
+esempio = "Va' nô vucceri e pigghia a carni."
+traduzione = "Vai dal macellaio e prendi la carne."
+origine = "Dall'antico francese bouchier. Dalla stessa famiglia di parole viene il nome della Vucciria, il mercato di Palermo che in origine era il mercato della carne."
+varianti = "Si dice anche buccèri."
+
+[[parola]]
+id = "giugnettu"
+parola = "giugnèttu"
+categoria = "sostantivo maschile"
+significato = "Luglio."
+esempio = "A giugnettu fa un caudu ca nun si campa."
+traduzione = "A luglio fa un caldo che non si vive."
+origine = "Dall'antico francese juignet, cioè «piccolo giugno»: il mese che viene dopo giugno."
+
+[[parola]]
+id = "ammatula"
+parola = "ammàtula"
+categoria = "avverbio"
+significato = "Invano, inutilmente."
+esempio = "Ammàtula ci parri, tantu nun t'ascuta."
+traduzione = "È inutile che gli parli, tanto non ti ascolta."
+origine = "Si collega all'arabo baṭṭāl, «inutile, fuori uso»."
+
+[[parola]]
+id = "mischinu"
+parola = "mischìnu"
+categoria = "aggettivo"
+significato = "Poverino, detto con compassione."
+esempio = "Mischinu, si fici mali!"
+traduzione = "Poverino, si è fatto male!"
+origine = "Dall'arabo miskīn, «povero». Viene da lì anche l'italiano meschino."
+
+[[parola]]
+id = "babbaluciu"
+parola = "babbalùciu"
+categoria = "sostantivo maschile"
+significato = "Lumaca, chiocciola."
+esempio = "Pi Santa Rusulìa a Palermu si mancianu i babbaluci."
+traduzione = "Per Santa Rosalia a Palermo si mangiano le lumache."
+origine = "Probabilmente dall'arabo del Maghreb babūš, «lumaca»."

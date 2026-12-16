@@ -4,6 +4,7 @@ import {
   archivio, carica, casuale, condividi, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
   mescola, msAMezzanotteRoma, numero, oggiRoma,
 } from "./base.js";
+import { collegaCartolina } from "./cartolina.js";
 import { creaMappa } from "./mappa.js";
 
 const radice = document.querySelector("[data-quannu]");
@@ -17,6 +18,8 @@ const CHIAVE_LIBERA = "unnisi.quannu.libera";
 const CHIAVE_STATISTICHE = "unnisi.quannu.statistiche";
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
+let nome = "Quannu fu?";
+let motto = "";
 let foto; // tutte le foto disponibili
 let perId;
 let lancio;
@@ -74,6 +77,8 @@ function fotoLibere() {
 
 async function avvia() {
   const dati = await carica("dati/foto.json");
+  nome = dati.nome || nome;
+  motto = dati.motto || "";
   foto = dati.foto;
   lancio = dati.lancio;
   perId = new Map(foto.map((f) => [f.id, f]));
@@ -329,8 +334,10 @@ async function schermoFine() {
         : `<div class="bottoni">
             <a class="bottone" href="${escape(linkWhatsApp(testo, url))}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
             <button type="button" class="bottone secondario" data-copia>Copia il risultato</button>
+            <button type="button" class="bottone secondario" data-cartolina>Crea la cartolina</button>
           </div>
           <p class="messaggio ok" data-copiato role="status"></p>
+          <div data-cartolina-posto></div>
           <div class="paisi-ancora">
             <p>Vuoi giocare ancora? Le partite libere usano altre foto e non contano nelle statistiche.</p>
             ${ancora}
@@ -347,6 +354,15 @@ async function schermoFine() {
     const esito = await condividi(testo, url);
     radice.querySelector("[data-copiato]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
   });
+  collegaCartolina(radice.querySelector("[data-cartolina]"), radice.querySelector("[data-cartolina-posto]"), () => ({
+    gioco: nome,
+    sottotitolo: oggi.prova ? "Partita di prova" : `Partita n. ${oggi.numero}`,
+    risultato: `${numero(totale)} punti`,
+    quadratini: righe.map((r) => (r.s <= 2 ? "verde" : r.s <= 6 ? "giallo" : r.s <= 12 ? "arancio" : "rosso")),
+    riga: motto ? `${motto}.` : "",
+    indirizzo: url,
+    nomeFile: `quannu-${giorno}.png`,
+  }));
   const contatore = radice.querySelector("[data-contatore]");
   if (contatore) {
     const scorri = () => {
@@ -376,7 +392,7 @@ async function schermoFine() {
 }
 
 function condivisione(righe, totale) {
-  const titolo = modo === "libera" ? "Quannu fu? libero" : oggi.prova ? "Quannu fu? di prova" : `Quannu fu? n. ${oggi.numero}`;
+  const titolo = modo === "libera" ? `${nome} libero` : oggi.prova ? `${nome} di prova` : `${nome} n. ${oggi.numero}`;
   return `${titolo}: ${numero(totale)}/${numero(PER_PARTITA * 1000)}\n${righe.map((r) => quadratino(r.s)).join("")}`;
 }
 

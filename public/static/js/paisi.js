@@ -5,6 +5,7 @@ import {
   ANTEPRIMA, archivio, carica, condividi, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
   msAMezzanotteRoma, numero, oggiRoma,
 } from "./base.js";
+import { collegaCartolina } from "./cartolina.js";
 
 const radice = document.querySelector("[data-paisi]");
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
@@ -87,9 +88,13 @@ async function riprova(funzione, volte = 3) {
 
 // ------------------------------------------------------------------ testi
 
+function numeroPartita(s = partita) {
+  return s?.numero ?? giorniTra(config.lancio, giorno) + 1;
+}
+
 function titolo(s = partita) {
   if (modo === "libera" || s?.modo === "libera") return "Partita libera";
-  const n = s?.numero ?? giorniTra(config.lancio, giorno) + 1;
+  const n = numeroPartita(s);
   return n < 1 ? `${config.nome} di prova` : `${config.nome} n. ${n}`;
 }
 
@@ -580,13 +585,26 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
       ${libera ? "" : `<div class="bottoni">
         <a class="bottone" href="${escape(linkWhatsApp(testo, url))}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
         <button type="button" class="bottone secondario" data-copia>Copia il risultato</button>
+        <button type="button" class="bottone secondario" data-cartolina>Crea la cartolina</button>
       </div>
-      <p class="messaggio ok" data-copiato role="status"></p>`}
+      <p class="messaggio ok" data-copiato role="status"></p>
+      <div data-cartolina-posto></div>`}
     </div>`;
   el.sopra.querySelector("[data-copia]")?.addEventListener("click", async () => {
     const esito = await condividi(testo, url);
     el.sopra.querySelector("[data-copiato]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
   });
+  // niente isola sulla cartolina: i posti di oggi resterebbero svelati a chi non ha ancora giocato
+  collegaCartolina(el.sopra.querySelector("[data-cartolina]"), el.sopra.querySelector("[data-cartolina-posto]"), () => ({
+    gioco: config.nome,
+    sottotitolo: numeroPartita(s) < 1 ? "Partita di prova" : `Partita n. ${numeroPartita(s)}`,
+    risultato: `${numero(s.punti)} punti`,
+    quadratini: s.tentativi.map((t) => (t.km === null || t.km === undefined ? "vuoto"
+      : t.punti >= 750 ? "verde" : t.punti >= 400 ? "giallo" : t.punti >= 150 ? "arancio" : "rosso")),
+    riga: config.motto ? `${config.motto}.` : "",
+    indirizzo: url,
+    nomeFile: `unnisi-${s.giorno}.png`,
+  }));
 
   // la mappa con tutti i segni: subito se Google è già caricato, altrimenti a richiesta
   if (motore) {

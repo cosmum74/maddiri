@@ -1,0 +1,272 @@
+# Comu si dicìa 'na vota: il gioco dei proverbi. Il gioco mostra l'inizio, e tra tre finali bisogna
+# scegliere quello giusto. I finali sbagliati sono i finali di altri proverbi di questo elenco:
+# così nel gioco non compare mai un siciliano inventato.
+#
+# Ogni [[muttu]] ha:
+#   id           solo minuscole e numeri, non va cambiato
+#   inizio       la prima parte del proverbio
+#   fine         la parte che il giocatore deve indovinare
+#   significato  in italiano: cosa vuol dire e quando si usa
+#
+# Molti di questi proverbi vengono dall'indagine di Rossana Sidoti sui proverbi siciliani
+# ancora in uso («The popular Sicilian proverbs in use today», Paremia 29, 2019); gli altri
+# sono tra i più conosciuti della tradizione raccolta da Giuseppe Pitrè. La grafia è quella
+# semplice di tutti i giorni: chi li dice in un altro modo può proporre la sua versione.
+
+[[muttu]]
+id = "muddichi"
+inizio = "Cu' mancia"
+fine = "fa muddichi"
+significato = "Chi mangia fa briciole: chi fa qualcosa, prima o poi sbaglia. Si dice per scusare un errore."
+
+[[muttu]]
+id = "sparti"
+inizio = "Cu' sparti"
+fine = "avi a megghiu parti"
+significato = "Chi divide si tiene la parte migliore."
+
+[[muttu]]
+id = "petra"
+inizio = "Tira a petra"
+fine = "e ammuccia a manu"
+significato = "Lancia il sasso e nasconde la mano: fa il danno e poi finge di non saperne niente."
+
+[[muttu]]
+id = "occhiu"
+inizio = "Occhiu nun vidi,"
+fine = "cori nun doli"
+significato = "Occhio non vede, cuore non duole: quello che non si sa non fa soffrire."
+
+[[muttu]]
+id = "ovu"
+inizio = "Megghiu l'ovu oggi"
+fine = "ca a gaddina dumani"
+significato = "Meglio l'uovo oggi che la gallina domani: meglio poco e sicuro che tanto e incerto."
+
+[[muttu]]
+id = "tunnu"
+inizio = "Cu' nasci tunnu"
+fine = "nun pò moriri quatratu"
+significato = "Chi nasce tondo non può morire quadrato: il carattere non si cambia."
+
+[[muttu]]
+id = "lingua"
+inizio = "A lingua nun avi ossa"
+fine = "ma rumpi l'ossa"
+significato = "La lingua non ha ossa ma rompe le ossa: le parole possono fare più male dei colpi."
+
+[[muttu]]
+id = "roma"
+inizio = "Cu' avi lingua"
+fine = "arriva a Roma"
+significato = "Chi ha la lingua arriva a Roma: chiedendo si arriva dappertutto."
+
+[[muttu]]
+id = "diavulu"
+inizio = "Quannu u diavulu t'alliscia,"
+fine = "voli l'arma"
+significato = "Quando il diavolo ti accarezza vuole l'anima: diffida di chi ti lusinga troppo."
+
+[[muttu]]
+id = "rutta"
+inizio = "Rutta pi rutta,"
+fine = "rumpemula tutta"
+significato = "Rotta per rotta, rompiamola tutta: se il guaio è fatto, tanto vale andare fino in fondo."
+
+[[muttu]]
+id = "tempu"
+inizio = "Bon tempu e malu tempu"
+fine = "nun dura sempri un tempu"
+significato = "Il bel tempo e il brutto tempo non durano per sempre: la fortuna e la sfortuna passano."
+
+[[muttu]]
+id = "vecchia"
+inizio = "Cu' cancia a vecchia pâ nova"
+fine = "sapi chiddu ca lassa e nun sapi chiddu ca trova"
+significato = "Chi cambia il vecchio per il nuovo sa cosa lascia ma non sa cosa trova."
+
+[[muttu]]
+id = "aceddu"
+inizio = "Aceddu 'n gaggia"
+fine = "o canta pi 'mmidia o canta pi raggia"
+significato = "L'uccello in gabbia canta per invidia o per rabbia: chi non è libero non canta per allegria."
+
+[[muttu]]
+id = "rassumigghianu"
+inizio = "Nun si pigghianu"
+fine = "si nun s'arrassumigghianu"
+significato = "Non si mettono insieme se non si somigliano: chi si sceglie, si assomiglia."
+
+[[muttu]]
+id = "parenti"
+inizio = "Amici e parenti,"
+fine = "nun accattari e nun vinniri nenti"
+significato = "Con gli amici e con i parenti non comprare e non vendere niente: gli affari rovinano gli affetti."
+
+[[muttu]]
+id = "vutti"
+inizio = "Vo' a vutti china"
+fine = "e a mugghieri 'mbriaca"
+significato = "Vuoi la botte piena e la moglie ubriaca: non si può avere tutto."
+
+[[muttu]]
+id = "rispettu"
+inizio = "U rispettu è misuratu:"
+fine = "cu' u porta l'avi purtatu"
+significato = "Il rispetto ha la sua misura: chi lo dà lo riceve."
+
+[[muttu]]
+id = "beni"
+inizio = "Fa beni e scordatillu,"
+fine = "fa mali e pensaci"
+significato = "Fai il bene e dimenticalo, fai il male e pensaci."
+
+[[muttu]]
+id = "bedda"
+inizio = "Cu' bedda voli pariri"
+fine = "na picca avi a suffriri"
+significato = "Chi vuole sembrare bella deve soffrire un poco."
+
+[[muttu]]
+id = "denti"
+inizio = "Cu' avi u pani nun avi i denti,"
+fine = "e cu' avi i denti nun avi u pani"
+significato = "Chi ha il pane non ha i denti, e chi ha i denti non ha il pane: le cose non vanno mai a chi servono."
+
+[[muttu]]
+id = "cani"
+inizio = "Ogni cani"
+fine = "è liuni ntâ so casa"
+significato = "Ogni cane è un leone a casa sua: tutti fanno i forti nel loro territorio."
+
+[[muttu]]
+id = "simina"
+inizio = "Cu' simina bonu,"
+fine = "bonu ricogghi"
+significato = "Chi semina bene raccoglie bene."
+
+[[muttu]]
+id = "cunta"
+inizio = "Cu' cunta"
+fine = "metti a junta"
+significato = "Chi racconta aggiunge: chi riferisce una storia ci mette sempre del suo."
+
+[[muttu]]
+id = "lucia"
+inizio = "Santa Lucia"
+fine = "è u jornu cchiù curtu chi ci sia"
+significato = "Santa Lucia, il 13 dicembre, è il giorno più corto che ci sia: lo era davvero con il calendario antico, prima della riforma del 1582."
+
+[[muttu]]
+id = "nesci"
+inizio = "Cu' nesci"
+fine = "arrinesci"
+significato = "Chi esce riesce: chi lascia il paese o la casa per cercare fortuna, la trova."
+
+[[muttu]]
+id = "juncu"
+inizio = "Calati, juncu,"
+fine = "ca passa a china"
+significato = "Piegati, giunco, che passa la piena: nei momenti difficili conviene abbassare la testa e aspettare."
+
+[[muttu]]
+id = "surdu"
+inizio = "Cu' è surdu, orbu e taci"
+fine = "campa cent'anni 'mpaci"
+significato = "Chi è sordo, cieco e sta zitto vive cent'anni in pace: chi non si immischia non ha guai."
+
+[[muttu]]
+id = "mari"
+inizio = "Cu' va pi stu mari"
+fine = "sti pisci pigghia"
+significato = "Chi va per questo mare prende questi pesci: chi fa certe scelte ne paga le conseguenze."
+
+[[muttu]]
+id = "acqua"
+inizio = "L'acqua cheta"
+fine = "rumpi i ponti"
+significato = "L'acqua cheta rompe i ponti: diffida di chi sembra tranquillo."
+
+[[muttu]]
+id = "jocu"
+inizio = "Cu' sapi u jocu"
+fine = "nun u 'nsigna"
+significato = "Chi conosce il gioco non lo insegna: chi sa un segreto del mestiere se lo tiene."
+
+[[muttu]]
+id = "muru"
+inizio = "Duru cu duru"
+fine = "nun fa bonu muru"
+significato = "Duro con duro non fa un buon muro: due testardi non vanno d'accordo."
+
+[[muttu]]
+id = "pisci"
+inizio = "U pisci feti"
+fine = "dâ testa"
+significato = "Il pesce puzza dalla testa: i guai cominciano da chi comanda."
+
+[[muttu]]
+id = "spiranza"
+inizio = "Cu' di spiranza campa"
+fine = "dispiratu mori"
+significato = "Chi vive di sola speranza muore disperato: bisogna darsi da fare."
+
+[[muttu]]
+id = "pecura"
+inizio = "Cu' pecura si fa,"
+fine = "u lupu su mancia"
+significato = "Chi si fa pecora, il lupo se lo mangia: chi è troppo arrendevole viene approfittato."
+
+[[muttu]]
+id = "sulu"
+inizio = "Cu' joca sulu"
+fine = "nun perdi mai"
+significato = "Chi gioca da solo non perde mai: chi fa da sé non deve rendere conto a nessuno."
+
+[[muttu]]
+id = "quartara"
+inizio = "Tantu va a quartara all'acqua"
+fine = "ca a la fini si rumpi"
+significato = "Tanto va la brocca all'acqua che alla fine si rompe: a forza di rischiare, prima o poi va male."
+
+[[muttu]]
+id = "pensa"
+inizio = "Cu' prima nun pensa"
+fine = "all'urtimu suspira"
+significato = "Chi non pensa prima, alla fine sospira."
+
+[[muttu]]
+id = "parola"
+inizio = "A megghiu parola"
+fine = "è chidda ca nun si dici"
+significato = "La parola migliore è quella che non si dice."
+
+[[muttu]]
+id = "lupu"
+inizio = "U lupu di mala cuscienza"
+fine = "comu opira penza"
+significato = "Il lupo di cattiva coscienza pensa che gli altri facciano come lui: chi è disonesto sospetta di tutti."
+
+[[muttu]]
+id = "accumpagnatu"
+inizio = "Megghiu sulu"
+fine = "ca malu accumpagnatu"
+significato = "Meglio soli che male accompagnati."
+
+[[muttu]]
+id = "sabbatu"
+inizio = "Nun c'è sabbatu"
+fine = "senza suli"
+significato = "Non c'è sabato senza sole: anche nella settimana più grigia arriva un po' di luce."
+
+[[muttu]]
+id = "vasceddu"
+inizio = "A bon vasceddu"
+fine = "nun manca timuni"
+significato = "A una buona nave non manca il timone: chi è ben preparato trova sempre il modo."
+
+[[muttu]]
+id = "saziu"
+inizio = "U saziu"
+fine = "nun cridi ô dijunu"
+significato = "Chi è sazio non crede a chi ha fame: chi sta bene non capisce chi sta male."

@@ -2,12 +2,15 @@
 
 In siciliano «mi devi dire».
 
-Giochi e mappe sul siciliano: **Comu parri?**, il quiz che indovina il tuo paese da come parli, **Unni si?**, il gioco del giorno con Street View, e **Quannu fu?**, le foto della Sicilia di una volta.
+Giochi e mappe sul siciliano: **Comu parri?**, il quiz che indovina il tuo paese da come parli, **Unni si?**, il gioco del giorno con Street View, **Quannu fu?**, le foto della Sicilia di una volta, e **Comu si dicìa 'na vota**, il gioco dei proverbi.
 
 - **Comu parri?** (pagina `comuparri/`): 20 domande su parole e pronunce che cambiano da zona a zona. Alla fine la mappa della Sicilia si colora dove si parla come te. Chi vuole indica dove è cresciuto e le sue risposte entrano nelle mappe.
 - **Unni si?** (pagina `unnisi/`): ogni giorno cinque posti a caso della Sicilia, dentro Google Street View. In ogni posto si hanno 60 secondi per guardarsi intorno (e camminare), poi si mette un segno sulla mappa: più è vicino, più punti (fino a 1000 a posto). Classifica del giorno e della settimana con un nome scelto dal giocatore, senza registrazione. Dopo la partita del giorno ci sono le partite libere, con posti sempre nuovi.
 - **Quannu fu?**: cinque foto storiche al giorno; per ognuna si indovina l'anno. Anche qui, partite libere a volontà.
+- **Comu si dicìa 'na vota** (pagina `muttu/`): cinque proverbi al giorno; il gioco mostra l'inizio e tra tre finali si sceglie quello giusto. I finali sbagliati sono finali di altri proverbi veri.
 - **Le mappe**: una per domanda, comune per comune, costruita con le risposte dei giocatori.
+- **A parola dû jornu** (`parola/`), **U sapivi?** (`sapivi/`, piccole storie sulla Sicilia, una al giorno nella pagina iniziale), **Maddiri in numeri** (`numeri/`) e **Cunta puru tu** (`cunta/`), dove i visitatori propongono parole e proverbi che compaiono sul sito solo dopo che li hai approvati.
+- Alla fine di ogni gioco si può creare una **cartolina** del risultato, un'immagine da mandare su WhatsApp, disegnata nel browser.
 
 Costo: 0 €, finché Unni si? resta nelle quote gratuite di Google (circa 5.000 partite al mese, vedi sotto). Manutenzione: praticamente nessuna.
 
@@ -93,6 +96,18 @@ L'indirizzo gratuito `maddiri.pages.dev` funziona per sempre. Un dominio (`maddi
 
 Quando il dominio funziona: scrivilo in `contenuti/sito.toml` alla voce `url` (per esempio `https://maddiri.it`) e aggiungi `https://maddiri.it/*` e `https://www.maddiri.it/*` ai siti ammessi della chiave del browser di Google (punto 5). L'indirizzo `maddiri.pages.dev` continua a funzionare.
 
+### 7. Leggere le proposte di «Cunta puru tu» (5 minuti)
+
+Le parole e i proverbi proposti dai visitatori restano nascosti finché non li approvi. Per leggerli serve una parola segreta, scelta da te:
+
+1. Su Cloudflare apri il progetto Pages `maddiri` → **Settings → Variables and Secrets** → **Add**.
+2. Tipo **Secret**, nome `SEGRETO_GESTIONE`, valore: una frase lunga che conosci solo tu (almeno 16 caratteri, per esempio quattro parole a caso). Salva.
+3. **Deployments** → sull'ultimo deploy, menu con i tre puntini → **Retry deployment**: le variabili nuove valgono solo dai deploy successivi.
+
+Poi apri `https://maddiri.com/gestione/` (la pagina non compare nei motori di ricerca e non è linkata da nessuna parte), scrivi la parola segreta e scegli **Pubblica** o **Scarta** per ogni proposta. Il browser ricorda la parola segreta finché non chiudi la scheda. Dopo 10 tentativi sbagliati la pagina si blocca per un quarto d'ora. Le proposte scartate si cancellano da sole dopo 30 giorni; quelle pubblicate si possono togliere dal sito in ogni momento.
+
+Una proposta che ti piace può diventare una parola del giorno o un proverbio del gioco: basta aggiungerla in fondo a `contenuti/parole.toml` o `contenuti/proverbi.toml` (vedi «Cambiare qualcosa»).
+
 ---
 
 ## Aggiornare il sito
@@ -111,6 +126,9 @@ Tutti i testi modificabili stanno in `contenuti/`:
 
 - `contenuti/domande.toml`: domande e risposte del quiz. Si può correggere un testo quando si vuole, ma **gli `id` non vanno mai cambiati dopo il lancio** (le risposte raccolte sono legate agli id).
 - `contenuti/sito.toml`: nome del sito e dei giochi, indirizzo, date di partenza dei giochi del giorno, numero di posti e secondi di Unni si?, chiave di Google per il browser. Gli indirizzi delle pagine (`comuparri/`, `unnisi/`, `quannu/`) invece non cambiano con i nomi: dopo la pubblicazione è meglio lasciarli così.
+- `contenuti/parole.toml`: le parole del giorno (significato, esempio, origine). Le nuove si aggiungono in fondo; gli `id` non si cambiano.
+- `contenuti/proverbi.toml`: i proverbi di Comu si dicìa 'na vota, divisi in inizio e fine. Due proverbi non possono avere lo stesso finale (il generatore lo controlla), perché i finali sbagliati del gioco sono i finali degli altri proverbi.
+- `contenuti/sapivi.toml`: le storie di U sapivi?, ognuna con almeno una fonte (un link `https`).
 - `contenuti/foto.toml`: le foto di Quannu fu?. Per aggiungerne una basta il nome del file su Wikimedia Commons, l'anno e i testi; poi `python3 strumenti/prepara_foto.py` la scarica e la ridimensiona (serve Pillow: `pip install pillow`). Vanno bene solo foto in pubblico dominio o con licenza libera, e senza persone famose.
 
 Su GitHub basta salvare il file: Cloudflare rigenera le pagine (vedi «Aggiornare il sito»). Sul computer invece, dopo una modifica, si rigenerano con Python 3.11 o più recente:
@@ -139,7 +157,7 @@ Finché le partite sono poche (meno di 300, regolabile in `sito.toml`), la stima
 
 ## Dati raccolti
 
-Nessun dato personale: niente email, cookie o indirizzo IP salvato. Per ogni partita del quiz inviata si salvano le risposte, il comune in cui la persona è cresciuta, la fascia d'età e quanto parla siciliano (questi due facoltativi) e il giorno. Gli invii ripetuti dallo stesso browser, o fatti in pochi secondi, vengono conservati ma non contano nelle mappe. Per Unni si? si salvano, senza sapere chi gioca, i segni sulla mappa, i punti e i tempi di ogni partita (cancellati dopo 30 giorni) e, per chi entra in classifica, il nome scelto e i punteggi. I dettagli sono nella pagina `info/` del sito.
+Nessun dato personale: niente email, cookie o indirizzo IP salvato. Per ogni partita del quiz inviata si salvano le risposte, il comune in cui la persona è cresciuta, la fascia d'età e quanto parla siciliano (questi due facoltativi) e il giorno. Gli invii ripetuti dallo stesso browser, o fatti in pochi secondi, vengono conservati ma non contano nelle mappe. Per Unni si? si salvano, senza sapere chi gioca, i segni sulla mappa, i punti e i tempi di ogni partita (cancellati dopo 30 giorni) e, per chi entra in classifica, il nome scelto e i punteggi. Per «Cunta puru tu» si salvano il testo della proposta, la spiegazione, il comune (facoltativo) e il giorno; le proposte scartate si cancellano dopo 30 giorni. Comu si dicìa 'na vota, la parola del giorno e Quannu fu? non mandano niente al server. I dettagli sono nella pagina `info/` del sito.
 
 Per scaricare tutte le risposte: Cloudflare → D1 → `maddiri` → **Console**, oppure il pulsante di esportazione.
 
@@ -158,7 +176,8 @@ Se il sito diventasse così popolare da superarli, il piano Workers Paid costa 5
 
 ```
 public/          il sito statico (pagine generate, CSS, JavaScript, dati)
-functions/api/   le funzioni Cloudflare: POST /api/risposta, GET /api/conteggi e /api/paisi/*
+functions/api/   le funzioni Cloudflare: POST /api/risposta, GET /api/conteggi, /api/paisi/*,
+                 /api/contributi (proposte), /api/gestione (approvazione) e GET /api/numeri
 lib/             validazione, database e server di Unni si? (lib/regole.js e lib/paisi-dati.js sono generati)
 contenuti/       domande e impostazioni
 strumenti/       generatore delle pagine, preparazione dei dati geografici e delle foto
@@ -171,7 +190,7 @@ cd strumenti && npm install && cd ..
 strumenti/node_modules/.bin/wrangler pages dev public --d1 DB=maddiri-locale
 ```
 
-Per provare Unni si? in locale senza Google, crea un file `.dev.vars` (non va su GitHub) con `GOOGLE_CHIAVE_SERVER`, `SEGRETO_PAISI` e `GOOGLE_METADATI_URL` che punta a un finto servizio dei metadati. Le pagine generate con `--anteprima` invece funzionano senza server: Unni si? usa le foto di Quannu fu? al posto di Street View e la mappa del sito al posto di quella di Google.
+Per provare Unni si? in locale senza Google, crea un file `.dev.vars` (non va su GitHub) con `GOOGLE_CHIAVE_SERVER`, `SEGRETO_PAISI` e `GOOGLE_METADATI_URL` che punta a un finto servizio dei metadati; aggiungi `SEGRETO_GESTIONE` per provare la pagina `gestione/`. Le pagine generate con `--anteprima` invece funzionano senza server: Unni si? usa le foto di Quannu fu? al posto di Street View e la mappa del sito al posto di quella di Google.
 
 Rigenerare mappe e dati dei comuni (scarica circa 160 MB di dati ISTAT):
 
@@ -190,5 +209,8 @@ python3 strumenti/immagine_condivisione.py   # anteprima dei link e icone (serve
 - Immagini e mappe di Unni si?: Google Street View e Google Maps, tramite le API ufficiali e secondo i loro termini.
 - Dati dei comuni (popolazione, altitudine, abitanti, patroni, nomi in siciliano): Wikidata, CC0.
 - Zone dialettali della stima iniziale: classificazione di Giorgio Piccitto e studi successivi; varianti da lavori di dialettologia e dai cataloghi dei beni etnografici della Regione Siciliana.
+- Origini delle parole del giorno: G. Ruffino e R. Sottile, *Parole migranti tra Oriente e Occidente* (Centro di studi filologici e linguistici siciliani, 2015) e le sezioni sul lessico della voce «Sicilian language» di Wikipedia.
+- Proverbi: R. Sidoti, «The popular Sicilian proverbs in use today» (*Paremia* 29, 2019) e la tradizione raccolta da Giuseppe Pitrè.
+- Storie di U sapivi?: le fonti di ciascuna sono nel file `contenuti/sapivi.toml` e sotto ogni storia nella pagina `sapivi/`.
 - Foto di Quannu fu?: Wikimedia Commons, in pubblico dominio o CC BY-SA 4.0 (Archivio Storico del Touring Club Italiano, Fondo Paolo Monti della BEIC e altri); l'elenco completo con autori e licenze è nella pagina `info/` del sito.
 - Caratteri: Young Serif e Hanken Grotesk, SIL Open Font License (testi in `public/static/font/`).

@@ -3,6 +3,7 @@ import {
   ANTEPRIMA, accoda, archivio, carica, caricaConteggi, condividi, escape, inCoda, indirizzo, indirizzoPubblico,
   inviaInSospeso, linkWhatsApp, mescola, nuovoId, percentuale,
 } from "./base.js";
+import { CALORE, collegaCartolina } from "./cartolina.js";
 import { collegaRicerca } from "./cerca-comune.js";
 import { creaMappa } from "./mappa.js";
 import { creaModello } from "./modello.js";
@@ -368,8 +369,10 @@ async function schermoEsito() {
       <div class="bottoni">
         <a class="bottone" href="${linkWhatsApp(testo, urlQuiz)}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
         <button type="button" class="bottone secondario" data-copia>Copia il risultato</button>
+        ${pochi ? "" : `<button type="button" class="bottone secondario" data-cartolina>Crea la cartolina</button>`}
       </div>
       <p class="messaggio ok" data-messaggio role="status"></p>
+      <div data-cartolina-posto></div>
       <section class="dona" data-dona></section>
       <section data-confronto></section>
       <p><button type="button" class="link-bottone" data-rifai>Rifai il quiz da capo</button></p>
@@ -397,6 +400,21 @@ async function schermoEsito() {
   // mappa del calore
   const massimo = stimaFatta.post[stimaFatta.ordine[0]];
   const indice = modello.indice;
+  collegaCartolina(radice.querySelector("[data-cartolina]"), radice.querySelector("[data-cartolina-posto]"), () => ({
+    gioco: nomeQuiz(),
+    sottotitolo: modoComune ? "Parlo come a" : "Parlo come in provincia di",
+    risultato: modoComune ? top.nome : PROVINCE[provTop],
+    isola: {
+      comuni: comuni
+        .map((c) => ({ id: c.id, passo: livello(stimaFatta.post[indice.get(c.id)] / massimo).passo }))
+        .filter((c) => c.passo > 0)
+        .map((c) => ({ id: c.id, colore: CALORE[c.passo - 1] })),
+      segno: modoComune ? { x: top.x, y: top.y } : null,
+    },
+    riga: "E tu, di unni si?",
+    indirizzo: urlQuiz,
+    nomeFile: "comu-parri.png",
+  }));
   const contenitoreMappa = radice.querySelector("[data-mappa]");
   const mappa = await creaMappa(contenitoreMappa, {
     etichetta: pochi ? "Mappa della Sicilia" : `Mappa della Sicilia: i comuni dove si parla come te sono colorati più scuri, il più simile è ${top.nome}`,

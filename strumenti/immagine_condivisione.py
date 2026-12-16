@@ -18,7 +18,9 @@ DISEGNI = [
     lambda a, b: f'<rect width="40" height="40" fill="{a}"/><path fill="{b}" d="M16 0h8v16h16v8H24v16h-8V24H0v-8h16z"/><rect x="17" y="17" width="6" height="6" fill="{a}"/>',
     lambda a, b: f'<rect width="40" height="40" fill="{a}"/><path fill="{b}" d="M20 3l17 17-17 17L3 20z"/><path fill="{a}" d="M20 12l8 8-8 8-8-8z"/>',
 ]
-COLORI = ["#2a4cb3", "#e8a020", "#0f8a7e", "#6b3d2b"]
+# blu mare, ocra, verde ramina e terracotta, con il disegno color avorio
+COLORI = ["#294d65", "#ddb354", "#569c85", "#b94f35"]
+AVORIO = "#f6f0e4"
 SCHEMA = [0, 1, 0, 2, 1, 0, 2, 0, 1, 0, 1, 0, 3, 0, 2, 0, 2, 1, 0, 1]
 
 
@@ -29,23 +31,24 @@ def main():
     nome, quiz = valori["nome"], valori["quiz_nome"]
     streetview = valori["paisi_nome"]
     quannu = valori["quannu_nome"]
+    muttu = valori.get("muttu_nome", "Comu si dicìa 'na vota")
     tessere = "".join(
-        f'<svg viewBox="0 0 40 40" width="88" height="88">{DISEGNI[i % 4](COLORI[c], "#ffffff")}</svg>'
+        f'<svg viewBox="0 0 40 40" width="88" height="88">{DISEGNI[i % 4](COLORI[c], AVORIO)}</svg>'
         for i, c in enumerate(SCHEMA))
     pagina = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: Y; src: url("{(STATICO / 'font/young-serif.woff2').as_uri()}"); }}
 @font-face {{ font-family: H; src: url("{(STATICO / 'font/hanken-grotesk.woff2').as_uri()}"); font-weight: 100 900; }}
-html, body {{ margin: 0; width: 1200px; height: 630px; background: #fff; }}
+html, body {{ margin: 0; width: 1200px; height: 630px; background: {AVORIO}; }}
 .tela {{ display: grid; grid-template-columns: 1fr 470px; align-items: center; gap: 40px; height: 630px; padding: 0 64px; box-sizing: border-box; }}
-h1 {{ font: 400 92px/0.95 Y; white-space: nowrap; color: #2a4cb3; margin: 0 0 18px; letter-spacing: -1px; }}
-p {{ margin: 0; color: #13286a; }}
+h1 {{ font: 400 92px/0.95 Y; white-space: nowrap; color: #294d65; margin: 0 0 18px; letter-spacing: -1px; }}
+p {{ margin: 0; color: #292b27; }}
 .motto {{ font: 400 36px/1.25 Y; margin-bottom: 26px; }}
-.sotto {{ font: 500 27px/1.4 H; color: #47567f; }}
+.sotto {{ font: 500 25px/1.4 H; color: #5c584f; }}
 .pavimento {{ display: grid; grid-template-columns: repeat(5, 88px); gap: 6px; }}
 .pavimento svg {{ display: block; border-radius: 3px; }}
 </style></head><body><div class="tela"><div>
 <h1>{nome}</h1><p class="motto">Giochi e mappe sul siciliano di tutti i giorni.</p>
-<p class="sotto">{quiz}, il quiz che indovina il tuo paese da come parli; {streetview}, cinque posti al giorno con Street View; {quannu}, le foto di una volta.</p>
+<p class="sotto">{quiz}, il quiz che indovina il tuo paese da come parli; {streetview}, cinque posti al giorno con Street View; {quannu}, le foto di una volta; {muttu}, i proverbi.</p>
 </div><div class="pavimento">{tessere}</div></div></body></html>"""
     with tempfile.TemporaryDirectory() as cartella:
         html = Path(cartella) / "condivisione.html"
@@ -74,7 +77,7 @@ def icone() -> None:
     cartella = STATICO / "icone"
     cartella.mkdir(exist_ok=True)
     for nome, lato in (("apple-touch-icon.png", 180), ("icona-192.png", 192), ("icona-512.png", 512)):
-        pagina = (f'<!doctype html><html><head><style>html,body{{margin:0;background:#2a4cb3}}'
+        pagina = (f'<!doctype html><html><head><style>html,body{{margin:0;background:#294d65}}'
                   f'svg{{display:block;width:{lato}px;height:{lato}px}}</style></head><body>{svg}</body></html>')
         fotografa(pagina, lato, lato, cartella / nome)
         print("Scritto", cartella / nome)

@@ -1,7 +1,8 @@
 /* Maddiri: foglio di stile
-   Idea guida: le riggiole, le mattonelle di maiolica siciliana. Inchiostro blu cobalto su smalto
-   bianco, ocra e verde ramina come accenti. Un solo elemento audace: il «pavimento» di riggiole
-   che si colora mentre rispondi. */
+   Idea guida: le riggiole, le mattonelle di maiolica siciliana, con una palette mediterranea un po'
+   rétro: fondo avorio, testo carbone, blu mare per titoli e pulsanti, terracotta e ocra come accenti.
+   Un solo elemento audace: il «pavimento» di riggiole che si colora mentre rispondi.
+   (Nel codice il blu principale si chiama ancora --cobalto.) */
 
 @font-face {
   font-family: "Young Serif";
@@ -21,47 +22,55 @@
 
 :root {
   color-scheme: light;
-  --carta: #ffffff;
-  --smalto: #f1f4fb;
-  --smalto-2: #e3e9f6;
-  --linea: #cdd7ee;
-  --inchiostro: #13286a;
-  --inchiostro-2: #47567f;
-  --cobalto: #2a4cb3;
-  --cobalto-forte: #1d3a8f;
-  --su-cobalto: #ffffff;
-  --ocra: #e8a020;
-  --ramina: #0f8a7e;
-  --manganese: #6b3d2b;
-  --errore: #a8262f;
-  --ok: #146c43;
-  --arancio: #c45a1c;
+  /* la palette: avorio, carbone, blu mare, terracotta e ocra */
+  --carta: #f6f0e4;
+  --smalto: #eee5d2;
+  --smalto-2: #e4d7be;
+  --linea: #d3c3a4;
+  --inchiostro: #292b27;
+  --inchiostro-2: #5c584f;
+  --cobalto: #294d65;
+  --cobalto-forte: #1b3649;
+  --su-cobalto: #fbf8f2;
+  --terracotta: #b94f35;
+  --ocra: #ddb354;
+  --errore: #9e2b25;
+  --ok: #2d6a45;
+  --arancio: #a15a16;
+
+  /* quadratini dei punti (verde, giallo, arancio, rosso): distinti anche per chi è daltonico */
+  --voto-verde: #3aa273;
+  --voto-giallo: #ddb354;
+  --voto-arancio: #a15a16;
+  --voto-rosso: #651818;
+  --voto-bordo: rgb(41 43 39 / 0.16);
+  --voto-vuoto: #eee5d2;
 
   /* colori delle mappe (validati per daltonismo, tutti contro tutti) */
-  --serie-1: #3359c4;
-  --serie-2: #f0a020;
-  --serie-3: #0f9b8e;
-  --serie-altre: #b4bccb;
-  --senza-dati: #ffffff;
-  --bordo-comune: #ffffff;
-  --costa: #8fa1cf;
-  --terra: #ffffff;
-  --mare: #d5e0f5;
-  --calore-1: #98aee6;
-  --calore-2: #7090db;
-  --calore-3: #4e70c8;
-  --calore-4: #3454ab;
-  --calore-5: #213c88;
-  --calore-6: #152a63;
+  --serie-1: #235176;
+  --serie-2: #d98b09;
+  --serie-3: #4b8876;
+  --serie-altre: #c2bdb3;
+  --senza-dati: #fdfaf3;
+  --bordo-comune: #fdfaf3;
+  --costa: #9dafb8;
+  --terra: #fdfaf3;
+  --mare: #dce6e8;
+  --calore-1: #c5d5e0;
+  --calore-2: #9db9cc;
+  --calore-3: #7499b3;
+  --calore-4: #4f7b98;
+  --calore-5: #325c78;
+  --calore-6: #1b3b51;
 
   /* riggiole: un colore per posizione della risposta */
-  --rg-1: #2a4cb3;
-  --rg-2: #e8a020;
-  --rg-3: #0f8a7e;
-  --rg-4: #6b3d2b;
-  --rg-5: #6f4ab0;
-  --rg-6: #a8343a;
-  --rg-vuota: #e3e9f6;
+  --rg-1: #294d65;
+  --rg-2: #ddb354;
+  --rg-3: #569c85;
+  --rg-4: #b94f35;
+  --rg-5: #b395d7;
+  --rg-6: #6e1a26;
+  --rg-vuota: #e4d7be;
 
   --display: "Young Serif", "Iowan Old Style", Georgia, serif;
   --testo: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -73,89 +82,103 @@
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --carta: #131b30;
-    --smalto: #1b2540;
-    --smalto-2: #25314f;
-    --linea: #34446e;
-    --inchiostro: #eaf0fc;
-    --inchiostro-2: #aab7d8;
-    --cobalto: #8ea8f5;
-    --cobalto-forte: #b6c8fb;
-    --su-cobalto: #0f1628;
-    --ocra: #dba13c;
-    --ramina: #2bb3a3;
-    --manganese: #cf9576;
-    --errore: #ff9a9a;
-    --ok: #7fdcac;
-    --arancio: #f0894a;
+    /* il blu mare, molto scuro, al posto del nero */
+    --carta: #0f1d26;
+    --smalto: #162a36;
+    --smalto-2: #203746;
+    --linea: #2f4a5b;
+    --inchiostro: #f3ecdf;
+    --inchiostro-2: #b9beb8;
+    --cobalto: #93bbd6;
+    --cobalto-forte: #b8d4e7;
+    --su-cobalto: #0f1d26;
+    --terracotta: #e58d70;
+    --ocra: #e2bf66;
+    --errore: #ff9d8f;
+    --ok: #8ed6a8;
+    --arancio: #f0a066;
 
-    --serie-1: #6d8ae8;
-    --serie-2: #d08a2c;
-    --serie-3: #22a091;
-    --serie-altre: #4c5676;
-    --senza-dati: #131b30;
-    --bordo-comune: #131b30;
-    --costa: #4a5b8c;
-    --terra: #25314f;
-    --mare: #0c1222;
-    --calore-1: #3c5596;
-    --calore-2: #4c68b0;
-    --calore-3: #5f7fcc;
-    --calore-4: #7a98e0;
-    --calore-5: #9bb3ef;
-    --calore-6: #c2d2fa;
+    --voto-verde: #60ba8d;
+    --voto-giallo: #e2bf66;
+    --voto-arancio: #d47d0d;
+    --voto-rosso: #b73f4e;
+    --voto-bordo: transparent;
+    --voto-vuoto: #203746;
 
-    --rg-1: #6d8ae8;
-    --rg-2: #dba13c;
-    --rg-3: #2bb3a3;
-    --rg-4: #c98a6a;
-    --rg-5: #a58be6;
-    --rg-6: #e07a7f;
-    --rg-vuota: #25314f;
+    --serie-1: #63b2dd;
+    --serie-2: #d58d25;
+    --serie-3: #51946d;
+    --serie-altre: #5a6268;
+    --senza-dati: #0f1d26;
+    --bordo-comune: #0f1d26;
+    --costa: #4c6676;
+    --terra: #203746;
+    --mare: #0a151c;
+    --calore-1: #2a4a60;
+    --calore-2: #3a6582;
+    --calore-3: #5381a0;
+    --calore-4: #73a0be;
+    --calore-5: #9abdd5;
+    --calore-6: #c6dcea;
+
+    --rg-1: #508cbf;
+    --rg-2: #eec469;
+    --rg-3: #5bc8aa;
+    --rg-4: #cf6b5a;
+    --rg-5: #cdb7f6;
+    --rg-6: #b73f6e;
+    --rg-vuota: #203746;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --carta: #131b30;
-  --smalto: #1b2540;
-  --smalto-2: #25314f;
-  --linea: #34446e;
-  --inchiostro: #eaf0fc;
-  --inchiostro-2: #aab7d8;
-  --cobalto: #8ea8f5;
-  --cobalto-forte: #b6c8fb;
-  --su-cobalto: #0f1628;
-  --ocra: #dba13c;
-  --ramina: #2bb3a3;
-  --manganese: #cf9576;
-  --errore: #ff9a9a;
-  --ok: #7fdcac;
-    --arancio: #f0894a;
+  /* il blu mare, molto scuro, al posto del nero */
+  --carta: #0f1d26;
+  --smalto: #162a36;
+  --smalto-2: #203746;
+  --linea: #2f4a5b;
+  --inchiostro: #f3ecdf;
+  --inchiostro-2: #b9beb8;
+  --cobalto: #93bbd6;
+  --cobalto-forte: #b8d4e7;
+  --su-cobalto: #0f1d26;
+  --terracotta: #e58d70;
+  --ocra: #e2bf66;
+  --errore: #ff9d8f;
+  --ok: #8ed6a8;
+  --arancio: #f0a066;
 
-  --serie-1: #6d8ae8;
-  --serie-2: #d08a2c;
-  --serie-3: #22a091;
-  --serie-altre: #4c5676;
-  --senza-dati: #131b30;
-  --bordo-comune: #131b30;
-  --costa: #4a5b8c;
-  --terra: #25314f;
-  --mare: #0c1222;
-  --calore-1: #3c5596;
-  --calore-2: #4c68b0;
-  --calore-3: #5f7fcc;
-  --calore-4: #7a98e0;
-  --calore-5: #9bb3ef;
-  --calore-6: #c2d2fa;
+  --voto-verde: #60ba8d;
+  --voto-giallo: #e2bf66;
+  --voto-arancio: #d47d0d;
+  --voto-rosso: #b73f4e;
+  --voto-bordo: transparent;
+  --voto-vuoto: #203746;
 
-  --rg-1: #6d8ae8;
-  --rg-2: #dba13c;
-  --rg-3: #2bb3a3;
-  --rg-4: #c98a6a;
-  --rg-5: #a58be6;
-  --rg-6: #e07a7f;
-  --rg-vuota: #25314f;
+  --serie-1: #63b2dd;
+  --serie-2: #d58d25;
+  --serie-3: #51946d;
+  --serie-altre: #5a6268;
+  --senza-dati: #0f1d26;
+  --bordo-comune: #0f1d26;
+  --costa: #4c6676;
+  --terra: #203746;
+  --mare: #0a151c;
+  --calore-1: #2a4a60;
+  --calore-2: #3a6582;
+  --calore-3: #5381a0;
+  --calore-4: #73a0be;
+  --calore-5: #9abdd5;
+  --calore-6: #c6dcea;
+
+  --rg-1: #508cbf;
+  --rg-2: #eec469;
+  --rg-3: #5bc8aa;
+  --rg-4: #cf6b5a;
+  --rg-5: #cdb7f6;
+  --rg-6: #b73f6e;
+  --rg-vuota: #203746;
 }
 
 *,
@@ -283,7 +306,7 @@ p {
 .menu a:hover,
 .menu a[aria-current="page"] {
   color: var(--inchiostro);
-  border-bottom-color: var(--ocra);
+  border-bottom-color: var(--terracotta);
 }
 
 main > * {
@@ -486,7 +509,7 @@ main > * {
 }
 
 .riggiola.attuale {
-  outline: 2px solid var(--ocra);
+  outline: 2px solid var(--terracotta);
   outline-offset: 1px;
 }
 
@@ -504,8 +527,8 @@ main > * {
 }
 
 /* ------------------------------------------------------------ pagina iniziale
-   L'isola è la protagonista: in alto la Sicilia con i nomi della trottola, ognuno nella sua zona.
-   Sotto i tre giochi e le mappe, che sono riggiole. */
+   Come una rivista che si gioca: in alto la Sicilia fatta di maioliche, poi la parola e la storia
+   del giorno, i quattro giochi (ognuno col suo colore di riggiola), le mappe e i contributi. */
 
 .pagina-home main > *,
 .pagina-home .piede {
@@ -514,147 +537,277 @@ main > * {
 
 .home-eroe {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem;
   align-items: center;
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
 }
 
-.eroe-titolo {
-  font-size: clamp(2.4rem, calc(15.5vw - 0.5rem), 6.5rem);
-  overflow-wrap: anywhere;
-  line-height: 0.92;
-  margin: 0 0 0.3rem;
-  color: var(--cobalto);
-}
-
-.home-eroe-frase {
-  max-width: 30rem;
-  margin: 0.9rem 0 1.4rem;
-  font-size: clamp(1.1rem, 3.6vw, 1.3rem);
-  line-height: 1.5;
-}
-
-.home-parole {
-  margin: 0;
-}
-
-.home-parole svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.home-parole .terra {
-  fill: var(--smalto-2);
-}
-
-.home-parole .segni circle {
-  fill: var(--ocra);
-  stroke: var(--carta);
-  stroke-width: 14;
-}
-
-.home-parole .parole text {
-  font-family: var(--display);
-  font-size: 132px;
-  fill: var(--cobalto);
-}
-
-.home-parole figcaption {
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
+.home-occhiello {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  font-weight: 650;
   color: var(--inchiostro-2);
 }
 
+.home-occhiello::before {
+  content: "";
+  width: 1.75rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--terracotta);
+}
+
+.home-titolo {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 4.4rem);
+  line-height: 1.02;
+  color: var(--cobalto);
+  text-wrap: balance;
+}
+
+.home-eroe-frase {
+  max-width: 31rem;
+  margin: 1rem 0 1.4rem;
+  font-size: clamp(1.08rem, 3.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.home-isola {
+  margin: 0;
+}
+
+.home-isola svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-isola .ombra {
+  fill: var(--smalto-2);
+}
+
+.home-isola .contorno {
+  fill: none;
+  stroke: var(--cobalto);
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+
 .home-motto {
-  margin: 0.15rem 0 1rem;
+  margin: 0.15rem 0 0.9rem;
   font-family: var(--display);
   font-size: 1.1rem;
   line-height: 1.35;
   color: var(--inchiostro-2);
 }
 
-/* Comu parri?: la prima domanda si gioca subito, dentro una fascia di smalto */
-.home-quiz {
+/* oggi: la parola e la storia del giorno */
+.home-oggi {
   display: grid;
-  gap: 0.75rem 3rem;
-  align-items: center;
-  margin-top: 2.5rem;
-  padding-block: 1.75rem 1.25rem;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.home-parola,
+.home-sapivi {
+  padding: 1.25rem 1.4rem 1.1rem;
   border-top: 4px solid var(--cobalto);
+  border-radius: 0 0 var(--raggio) var(--raggio);
   background: var(--smalto);
 }
 
-.home-quiz h2 {
-  margin: 0;
-  font-size: clamp(2rem, 6vw, 2.8rem);
-  color: var(--cobalto);
+.home-sapivi {
+  border-top-color: var(--terracotta);
 }
 
-.home-quiz-testo p:last-child {
-  margin-bottom: 0;
-}
-
-.home-quiz-prima {
-  margin: 0;
+.home-oggi h2 {
+  margin: 0 0 0.6rem;
   font-size: 1.15rem;
-  font-weight: 650;
-}
-
-.opzioni-due .opzione {
-  min-height: 6rem;
-}
-
-/* Unni si? e Quannu fu?, affiancati */
-.home-giochi {
-  display: grid;
-  gap: 2.75rem;
-  margin-top: 3rem;
-}
-
-.home-gioco {
-  display: flex;
-  flex-direction: column;
-}
-
-.home-gioco h2 {
-  margin: 0;
-  font-size: clamp(1.7rem, 4.5vw, 2.1rem);
-}
-
-.home-gioco-sotto {
-  display: block;
-  margin-top: 0.15rem;
-  font-family: var(--testo);
-  font-size: 1rem;
-  font-weight: 650;
   color: var(--inchiostro-2);
 }
 
-.home-gioco p:last-child {
-  margin: auto 0 0;
-  padding-top: 0.25rem;
+.home-oggi h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-oggi h2 a:hover {
+  text-decoration: underline;
+}
+
+.home-oggi p:last-child {
+  margin-bottom: 0;
+}
+
+.home-parola .parola-voce {
+  font-size: clamp(2.2rem, 8vw, 3rem);
+}
+
+.home-sapivi-titolo {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.freccia {
+  font-weight: 650;
+}
+
+/* Jucamu?: quattro giochi, ognuno col suo colore di riggiola */
+.home-giochi {
+  margin-top: 3.25rem;
+  scroll-margin-top: 1rem;
+}
+
+.home-sezione-testa h2,
+.home-mappe h2,
+.home-cunta h2 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  color: var(--cobalto);
+}
+
+.home-sezione-testa p {
+  margin: 0 0 1.5rem;
+  color: var(--inchiostro-2);
+}
+
+.home-giochi-griglia {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.home-gioco {
+  --gioco: var(--rg-1);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1.25rem;
+  border: 1px solid var(--linea);
+  border-top: 5px solid var(--gioco);
+  border-radius: var(--raggio);
+  background: var(--carta);
+}
+
+.gioco-unni { --gioco: var(--rg-2); }
+.gioco-quannu { --gioco: var(--rg-3); }
+.gioco-muttu { --gioco: var(--rg-4); }
+
+.home-gioco > :not(.home-gioco-figura) {
+  margin-inline: 1.25rem;
 }
 
 .home-gioco-figura {
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 1.1rem;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1rem;
   overflow: hidden;
-  border-radius: var(--raggio);
   background: var(--smalto);
+  background: color-mix(in srgb, var(--gioco) 9%, var(--carta));
+}
+
+.home-gioco-figura > a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* la prima domanda del quiz: stessa altezza delle altre figure, ma cresce se il testo va a capo */
+.gioco-parri .home-gioco-figura {
+  place-items: center stretch;
+  align-content: center;
+  overflow: visible;
+  padding: 1rem 1.25rem;
+}
+
+.home-quiz-prima {
+  margin: 0 0 0.75rem;
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+
+.opzioni-due .opzione {
+  min-height: 5.25rem;
+}
+
+.home-gioco-tema {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0;
+  margin-bottom: 0.2rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--inchiostro-2);
+}
+
+.home-gioco-tema .riggiola {
+  width: 1.35rem;
+  flex: none;
+}
+
+.home-gioco h3 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: clamp(1.7rem, 4.5vw, 2.05rem);
+}
+
+.home-gioco p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.25rem;
 }
 
 .home-gioco-figura .paisi-anteprima {
-  width: 78%;
+  width: 76%;
   margin: 0;
+}
+
+/* il gioco dei proverbi: un fumetto con l'inizio e tre finali */
+.muttu-anteprima {
+  width: 74%;
+  height: auto;
+}
+
+.muttu-anteprima .fumetto {
+  fill: var(--carta);
+  stroke: var(--rg-4);
+  stroke-width: 4;
+}
+
+.muttu-anteprima .inizio {
+  font-family: var(--display);
+  font-size: 34px;
+  fill: var(--inchiostro);
+}
+
+.muttu-anteprima .finale {
+  fill: var(--carta);
+  stroke: var(--linea);
+  stroke-width: 3;
+}
+
+.muttu-anteprima .finale.giusto {
+  fill: var(--rg-3);
+  stroke: var(--rg-3);
+}
+
+.muttu-anteprima .segno {
+  fill: none;
+  stroke: var(--carta);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* tre stampe sul tavolo */
 .home-pila {
   position: relative;
+  display: block;
   width: 84%;
   height: 86%;
 }
@@ -664,8 +817,8 @@ main > * {
   width: 50%;
   height: auto;
   padding: 0.3rem;
-  background: #ffffff;
-  box-shadow: 0 2px 10px rgb(10 20 50 / 0.28);
+  background: #fdfaf3;
+  box-shadow: 0 2px 10px rgb(41 43 39 / 0.28);
 }
 
 .home-pila img:nth-child(1) {
@@ -701,36 +854,68 @@ main > * {
   }
 }
 
-/* le mappe: una riggiola per domanda */
+/* Un'isola, mille parole: le mappe, con la trottola e i suoi cinque nomi */
 .home-mappe {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
   margin-top: 3.5rem;
 }
 
-.home-mappe h2 {
-  margin-bottom: 0.4rem;
+.home-parole {
+  margin: 0;
+}
+
+.home-parole svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.home-parole .terra {
+  fill: var(--smalto-2);
+}
+
+.home-parole .segni circle {
+  fill: var(--ocra);
+  stroke: var(--carta);
+  stroke-width: 14;
+}
+
+.home-parole .parole text {
+  font-family: var(--display);
+  font-size: 132px;
+  fill: var(--cobalto);
+}
+
+.home-parole figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--inchiostro-2);
 }
 
 .home-tessere {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 0.75rem;
-  margin: 1.25rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem;
+  margin: 1.1rem 0;
   padding: 0;
   list-style: none;
 }
 
 .home-tessera {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  gap: 0.9rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.8rem;
   align-items: center;
   height: 100%;
-  padding: 0.65rem 0.9rem 0.65rem 0.65rem;
+  padding: 0.55rem 0.85rem 0.55rem 0.55rem;
   border: 1px solid var(--linea);
   border-radius: var(--raggio);
   color: var(--inchiostro);
   font-family: var(--display);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.25;
   text-decoration: none;
 }
@@ -741,35 +926,60 @@ main > * {
 }
 
 .home-tessera .riggiola {
-  width: 2.75rem;
+  width: 2.5rem;
+}
+
+/* Cunta puru tu, e qualche numero quando ce ne sono abbastanza */
+.pagina-home .home-cunta {
+  display: grid;
+  gap: 1.5rem;
+  max-width: none;
+  /* il riquadro colorato si allinea al testo delle altre sezioni, non al loro margine */
+  margin-inline: max(1.25rem, (100% - var(--larghezza-larga)) / 2 + 1.25rem);
+  margin-top: 3.5rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-radius: var(--raggio);
+  background: var(--smalto);
+}
+
+.home-cunta-testo p:last-child,
+.home-numeri p:last-child {
+  margin-bottom: 0;
+}
+
+.home-numeri h2 {
+  font-size: 1.3rem;
+  color: var(--inchiostro);
 }
 
 @media (min-width: 46rem) {
-  .home-giochi {
+  .home-oggi,
+  .home-giochi-griglia {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
   }
 }
 
 @media (min-width: 56rem) {
   .home-eroe {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 3rem;
-    padding-top: 2.5rem;
+    padding-top: 2.25rem;
   }
 
-  /* il titolo sta nella sua colonna, senza andare a capo */
-  .home-eroe .eroe-titolo {
-    font-size: clamp(3.6rem, 6.4vw, 5.4rem);
-    overflow-wrap: normal;
+  .home-oggi {
+    margin-top: 1.5rem;
   }
 
-  .home-quiz {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    padding: 2rem 2.25rem 1.5rem;
-    border-top: 0;
-    border-left: 5px solid var(--cobalto);
-    border-radius: 0 var(--raggio) var(--raggio) 0;
+  .home-mappe {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .pagina-home .home-cunta {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 2rem 2.25rem;
   }
 }
 
@@ -836,7 +1046,8 @@ main > * {
 }
 
 .campo input[type="text"],
-.campo input[type="search"] {
+.campo input[type="search"],
+.campo input[type="password"] {
   width: 100%;
   min-height: 3rem;
   padding: 0.6rem 0.85rem;
@@ -893,7 +1104,7 @@ fieldset.campo {
 }
 
 .scelte input:focus-visible + span {
-  outline: 3px solid var(--ocra);
+  outline: 3px solid var(--terracotta);
   outline-offset: 2px;
 }
 
@@ -914,7 +1125,7 @@ fieldset.campo {
   list-style: none;
   border-radius: var(--raggio);
   background: var(--carta);
-  box-shadow: 0 0 0 1px var(--linea), 0 10px 24px rgb(19 40 106 / 0.14);
+  box-shadow: 0 0 0 1px var(--linea), 0 10px 24px rgb(41 43 39 / 0.14);
 }
 
 .suggerimenti li {
@@ -998,7 +1209,7 @@ main > .quiz.largo {
   padding: 1rem 1.1rem;
   border-radius: var(--raggio);
   background: var(--smalto);
-  border-left: 4px solid var(--ocra);
+  border-left: 4px solid var(--terracotta);
 }
 
 .rivelatrice strong {
@@ -1148,7 +1359,7 @@ main > .quiz.largo {
   color: var(--inchiostro);
   font-size: 0.85rem;
   line-height: 1.35;
-  box-shadow: 0 0 0 1px var(--linea), 0 8px 20px rgb(19 40 106 / 0.16);
+  box-shadow: 0 0 0 1px var(--linea), 0 8px 20px rgb(41 43 39 / 0.16);
 }
 
 .suggerimento-mappa strong {
@@ -1398,7 +1609,8 @@ details.vista-tabella summary {
   flex: 1;
   height: 0.5rem;
   border-radius: 3px;
-  background: var(--smalto-2);
+  background: var(--voto-vuoto);
+  box-shadow: inset 0 0 0 1px var(--voto-bordo);
 }
 
 .quannu-passi .attuale {
@@ -1406,19 +1618,19 @@ details.vista-tabella summary {
 }
 
 .quannu-passi .verde {
-  background: var(--ok);
+  background: var(--voto-verde);
 }
 
 .quannu-passi .giallo {
-  background: var(--ocra);
+  background: var(--voto-giallo);
 }
 
 .quannu-passi .arancio {
-  background: var(--arancio);
+  background: var(--voto-arancio);
 }
 
 .quannu-passi .rosso {
-  background: var(--errore);
+  background: var(--voto-rosso);
 }
 
 .quannu-foto {
@@ -1462,7 +1674,7 @@ details.vista-tabella summary {
   border-radius: 50%;
   background: rgb(255 255 255 / 0.88);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
-  color: #13286a;
+  color: #292b27;
 }
 
 .quannu-lente svg {
@@ -1830,7 +2042,7 @@ details.vista-tabella summary {
 }
 
 .quannu-grande::backdrop {
-  background: rgb(8 14 32 / 0.85);
+  background: rgb(9 22 30 / 0.85);
 }
 
 .quannu-grande img {
@@ -1940,7 +2152,7 @@ html.in-scena body {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: #0d1426;
+  background: #0b1820;
   color: #ffffff;
 }
 
@@ -1967,7 +2179,7 @@ html.in-scena body {
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 0.75rem 1.4rem;
-  background: linear-gradient(rgb(8 14 32 / 0.88), rgb(8 14 32 / 0));
+  background: linear-gradient(rgb(9 22 30 / 0.88), rgb(9 22 30 / 0));
   pointer-events: none;
 }
 
@@ -2054,7 +2266,7 @@ html.in-scena body {
   padding: 0.45rem 0.8rem;
   border: 0;
   border-radius: 99px;
-  background: rgb(8 14 32 / 0.72);
+  background: rgb(9 22 30 / 0.72);
   color: #ffffff;
   font: inherit;
   font-size: 0.85rem;
@@ -2107,7 +2319,7 @@ html.in-scena body {
 
 .scena-mappa-comandi .bottone:disabled {
   opacity: 1;
-  background: rgb(8 14 32 / 0.78);
+  background: rgb(9 22 30 / 0.78);
   border-color: rgb(255 255 255 / 0.35);
   color: #ffffff;
   font-weight: 550;
@@ -2235,13 +2447,13 @@ html.in-scena body {
 
 .pallino.segno,
 .segnaposto.segno {
-  background: #2a4cb3;
+  background: #294d65;
 }
 
 .pallino.vero,
 .segnaposto.vero {
-  background: #e8a020;
-  border-color: #13286a;
+  background: #ddb354;
+  border-color: #292b27;
 }
 
 /* segnaposti sulla mappa di Google (disegnati da noi) */
@@ -2273,7 +2485,7 @@ html.in-scena body {
   display: grid;
   place-items: center;
   padding: 1.25rem;
-  background: rgb(8 14 32 / 0.86);
+  background: rgb(9 22 30 / 0.86);
   text-align: center;
 }
 
@@ -2509,7 +2721,7 @@ html.in-scena body {
   transform: translateX(-50%);
   padding: 0.45rem 0.8rem;
   border-radius: var(--raggio);
-  background: rgb(8 14 32 / 0.78);
+  background: rgb(9 22 30 / 0.78);
   font-size: 0.85rem;
   text-align: center;
 }
@@ -2547,19 +2759,19 @@ html.in-scena body {
 }
 
 .prova-punto.segno {
-  fill: #2a4cb3;
+  fill: #294d65;
   stroke: #ffffff;
   stroke-width: 7;
 }
 
 .prova-punto.vero {
-  fill: #e8a020;
-  stroke: #13286a;
+  fill: #ddb354;
+  stroke: #292b27;
   stroke-width: 7;
 }
 
 .prova-linea {
-  stroke: #13286a;
+  stroke: #292b27;
   stroke-width: 6;
   stroke-dasharray: 18 14;
 }
@@ -2675,6 +2887,617 @@ html.in-scena body {
 
   .scena.mappa-aperta .prova-vista figcaption {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------ piede in siciliano */
+
+.piede-firma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  font-size: 1rem;
+  color: var(--inchiostro);
+}
+
+.piede-firma .marchio {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--cobalto);
+}
+
+.piede-link a {
+  display: inline-block;
+  margin: 0 1rem 0.2rem 0;
+}
+
+/* ------------------------------------------------------------ A parola dû jornu */
+
+.parola-etichetta {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--inchiostro-2);
+}
+
+.parola-carta {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-top: 5px solid var(--cobalto);
+  border-radius: 0 0 var(--raggio) var(--raggio);
+  background: var(--smalto);
+}
+
+.parola-quando {
+  margin: 0 0 0.25rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--inchiostro-2);
+}
+
+.parola-voce {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 12vw, 4.5rem);
+  line-height: 1.05;
+  color: var(--cobalto);
+  overflow-wrap: anywhere;
+}
+
+.parola-categoria {
+  margin: 0.2rem 0 0.75rem;
+  font-style: italic;
+  color: var(--inchiostro-2);
+}
+
+.parola-significato {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 550;
+}
+
+.parola-esempio {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--terracotta);
+  background: var(--carta);
+}
+
+.parola-esempio blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+
+.parola-esempio blockquote p {
+  margin: 0;
+}
+
+.parola-esempio figcaption {
+  margin-top: 0.3rem;
+  color: var(--inchiostro-2);
+}
+
+.parola-carta h2 {
+  margin: 1.1rem 0 0.3rem;
+  font-size: 1.2rem;
+}
+
+.parola-azioni {
+  margin: 1.25rem 0 0;
+}
+
+.parola-passate h2 {
+  font-size: 1.3rem;
+}
+
+.parola-elenco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.parola-elenco a {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+
+.parola-elenco a:hover {
+  border-color: var(--cobalto);
+  background: var(--smalto);
+}
+
+.parola-elenco-voce {
+  font-family: var(--display);
+  font-size: 1.1rem;
+}
+
+/* ------------------------------------------------------------ Comu si dicìa 'na vota (il gioco dei proverbi) */
+
+.muttu-testa h1 {
+  margin-bottom: 0.2rem;
+}
+
+.muttu-passi {
+  display: flex;
+  gap: 6px;
+  margin: 0.9rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.muttu-passi li {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 3px;
+  background: var(--voto-vuoto);
+  box-shadow: inset 0 0 0 1px var(--voto-bordo);
+}
+
+.muttu-passi .attuale {
+  background: var(--rg-4);
+}
+
+.muttu-passi .verde {
+  background: var(--voto-verde);
+}
+
+.muttu-passi .rosso {
+  background: var(--voto-rosso);
+}
+
+.muttu-carta {
+  padding: 1.4rem 1.25rem 1.25rem;
+  border-top: 5px solid var(--rg-4);
+  border-radius: 0 0 var(--raggio) var(--raggio);
+  background: var(--smalto);
+}
+
+.muttu-domanda {
+  margin: 0 0 0.4rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--inchiostro-2);
+}
+
+.muttu-inizio {
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--inchiostro);
+}
+
+.muttu-puntini {
+  color: var(--rg-4);
+}
+
+.muttu-opzioni {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.muttu-opzione {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--raggio);
+  background: var(--carta);
+  color: var(--inchiostro);
+  font: inherit;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.muttu-opzione:hover:not(:disabled) {
+  border-color: var(--rg-4);
+}
+
+.muttu-opzione:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.muttu-tasto {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 4px;
+  background: var(--smalto-2);
+  font-family: var(--testo);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--inchiostro-2);
+}
+
+.muttu-opzione:disabled {
+  cursor: default;
+}
+
+.muttu-opzione.giusta {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, var(--carta));
+}
+
+.muttu-opzione.giusta .muttu-tasto {
+  background: var(--ok);
+  color: var(--su-cobalto);
+}
+
+.muttu-opzione.sbagliata {
+  border-color: var(--errore);
+  background: color-mix(in srgb, var(--errore) 10%, var(--carta));
+}
+
+.muttu-opzione.sbagliata .muttu-tasto {
+  background: var(--errore);
+  color: var(--su-cobalto);
+}
+
+.muttu-opzione.spenta {
+  opacity: 0.55;
+}
+
+.muttu-aiuto {
+  display: none;
+}
+
+.muttu-esito {
+  margin-top: 1.25rem;
+}
+
+.muttu-giudizio {
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.muttu-esito.giusta .muttu-giudizio {
+  color: var(--ok);
+}
+
+.muttu-esito.sbagliata .muttu-giudizio {
+  color: var(--errore);
+}
+
+.muttu-intero {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.muttu-totale {
+  margin: 0.5rem 0 0;
+  font-size: 1.2rem;
+}
+
+.muttu-totale-numero {
+  font-family: var(--display);
+  font-size: 3.4rem;
+  color: var(--cobalto);
+}
+
+.muttu-commento {
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.muttu-riepilogo {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.muttu-riepilogo li {
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-left: 4px solid var(--ok);
+  border-bottom: 1px solid var(--linea);
+}
+
+.muttu-riepilogo li.sbagliata {
+  border-left-color: var(--errore);
+}
+
+.muttu-riepilogo .nota {
+  margin: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .muttu-aiuto {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------ U sapivi? */
+
+.sapivi-intro,
+.numeri-intro,
+.cunta-intro {
+  font-size: 1.1rem;
+  color: var(--inchiostro-2);
+}
+
+.sapivi-storia {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem 0.6rem;
+  border-left: 4px solid var(--terracotta);
+  background: var(--smalto);
+  scroll-margin-top: 1rem;
+}
+
+.sapivi-storia h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.4rem;
+}
+
+.sapivi-storia:target {
+  border-left-color: var(--cobalto);
+}
+
+/* ------------------------------------------------------------ i numeri */
+
+.numeri-scatole {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.numeri-scatola {
+  padding: 0.9rem 1rem;
+  border-top: 4px solid var(--cobalto);
+  border-radius: 0 0 var(--raggio) var(--raggio);
+  background: var(--smalto);
+}
+
+.numeri-scatola b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--cobalto);
+}
+
+.numeri-scatola span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--inchiostro-2);
+}
+
+.numeri-dispute {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.numeri-disputa h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.numeri-barre {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.numeri-barre li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 3rem;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+.numeri-voce {
+  font-family: var(--display);
+  overflow-wrap: anywhere;
+}
+
+.numeri-quota {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: right;
+}
+
+/* ------------------------------------------------------------ Cunta puru tu */
+
+.cunta-modulo {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.4rem 1.25rem 1rem;
+  border-top: 5px solid var(--rg-4);
+  border-radius: 0 0 var(--raggio) var(--raggio);
+  background: var(--smalto);
+}
+
+.cunta-modulo fieldset {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.cunta-modulo legend {
+  margin-bottom: 0.35rem;
+  font-weight: 650;
+}
+
+.campo textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--raggio);
+  background: var(--carta);
+  color: var(--inchiostro);
+  font: inherit;
+  resize: vertical;
+}
+
+.campo textarea:focus {
+  border-color: var(--cobalto);
+  outline: none;
+}
+
+.cunta-modulo .campo > label {
+  font-weight: 650;
+}
+
+.cunta-trappola {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.cunta-elenco,
+.gestione-elenco {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cunta-voce,
+.gestione-voce {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.cunta-voce p,
+.gestione-voce p {
+  margin: 0 0 0.3rem;
+}
+
+.cunta-testo {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--cobalto);
+}
+
+/* ------------------------------------------------------------ gestione dei contributi */
+
+.gestione-schede {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.gestione-scheda {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  background: var(--smalto);
+  color: var(--inchiostro);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gestione-scheda[aria-pressed="true"] {
+  border-color: var(--cobalto);
+  background: var(--cobalto);
+  color: var(--su-cobalto);
+}
+
+.gestione-tipo {
+  font-size: 0.9rem;
+  color: var(--inchiostro-2);
+}
+
+/* ------------------------------------------------------------ cartolina del risultato */
+
+.cartolina {
+  margin: 1.25rem 0;
+}
+
+.cartolina img {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  border-radius: var(--raggio);
+  box-shadow: 0 4px 18px rgb(41 43 39 / 0.22);
+}
+
+.cartolina figcaption {
+  margin-top: 0.9rem;
+}
+
+/* ------------------------------------------------------------ piccole animazioni
+   Solo per rispondere a quello che fai: la tessera scelta si abbassa, la nuova domanda entra piano,
+   il risultato giusto o sbagliato si accende. Niente per chi chiede meno movimento. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .bottone {
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.12s ease;
+  }
+
+  .opzione {
+    transition: box-shadow 0.15s, background-color 0.15s, color 0.15s, transform 0.12s ease;
+  }
+
+  .muttu-opzione {
+    transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .opzione:active,
+  .muttu-opzione:active:not(:disabled),
+  .bottone:active {
+    transform: scale(0.97);
+  }
+
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateY(0.6rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .quiz-domanda,
+  .opzioni,
+  .muttu-carta,
+  .quannu-esito,
+  .muttu-esito,
+  .parola-carta,
+  .cartolina {
+    animation: entra 0.28s ease-out both;
+  }
+
+  @keyframes illumina {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent);
+    }
+
+    to {
+      box-shadow: 0 0 0 0.6rem transparent;
+    }
+  }
+
+  .muttu-opzione.giusta {
+    animation: illumina 0.6s ease-out;
   }
 }
 
