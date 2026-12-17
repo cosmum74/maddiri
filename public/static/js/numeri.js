@@ -42,7 +42,8 @@ function disputa(d, conteggi) {
 async function avvia() {
   const [conteggi, server, domande] = await Promise.all([caricaConteggi(), numeriServer(), carica("dati/domande.json")]);
   const elenco = Array.isArray(domande) ? domande : domande.domande;
-  const comuni = Object.values(conteggi.comuni).filter((c) => c.n > 0).length;
+  // «cresciuto fuori dalla Sicilia» e «all'estero» non sono comuni
+  const comuni = Object.entries(conteggi.comuni).filter(([id, c]) => c.n > 0 && !id.startsWith("fuori")).length;
   let risposte = 0;
   for (const c of Object.values(conteggi.comuni)) {
     for (const r of Object.values(c.r || {})) for (const n of Object.values(r)) risposte += n;

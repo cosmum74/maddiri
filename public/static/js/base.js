@@ -145,6 +145,37 @@ export function msAMezzanotteRoma(adesso = new Date()) {
   return mezzanotte - adesso.getTime();
 }
 
+/**
+ * Conto alla rovescia fino alla mezzanotte di Roma, scritto in `posto` come 05:42:17. Quando il giorno
+ * cambia ricarica la pagina, una volta sola, così compaiono le partite nuove. Restituisce la funzione
+ * che lo ferma.
+ */
+export function contoAllaRovescia(posto, giorno) {
+  let fermo = false;
+  const scorri = () => {
+    if (fermo || !posto.isConnected) return ferma();
+    if (oggiRoma() !== giorno) {
+      ferma();
+      location.reload();
+      return;
+    }
+    const sec = Math.max(0, Math.floor(msAMezzanotteRoma() / 1000));
+    posto.textContent = [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60].map((v) => String(v).padStart(2, "0")).join(":");
+  };
+  const timer = setInterval(scorri, 1000);
+  function ferma() {
+    fermo = true;
+    clearInterval(timer);
+  }
+  scorri();
+  return ferma;
+}
+
+/** «a Palermo», ma «ad Agrigento»: la d eufonica davanti alla stessa vocale. */
+export function preposizioneA(nome) {
+  return /^[aàAÀ]/.test(String(nome)) ? "ad" : "a";
+}
+
 /** Generatore pseudo-casuale con seme (stesso seme, stessa sequenza su ogni dispositivo). */
 export function casuale(seme) {
   let a = seme >>> 0;
@@ -219,21 +250,26 @@ export function indirizzoPubblico(percorso) {
 const CODA = "unnisi.coda";
 const MASSIMO_IN_CODA = 20;
 
+function leggiCoda() {
+  const coda = archivio.leggi(CODA, []);
+  return Array.isArray(coda) ? coda.filter((x) => x && typeof x.id === "string") : [];
+}
+
 /** Mette da parte un invio non riuscito, per riprovare alla prossima visita. */
 export function accoda(invio) {
-  const coda = archivio.leggi(CODA, []);
+  const coda = leggiCoda();
   if (!coda.some((x) => x.id === invio.id)) coda.push(invio);
   archivio.scrivi(CODA, coda.slice(-MASSIMO_IN_CODA));
 }
 
 export function inCoda(id) {
-  return archivio.leggi(CODA, []).some((x) => x.id === id);
+  return leggiCoda().some((x) => x.id === id);
 }
 
 /** Riprova a inviare le risposte rimaste in sospeso (per esempio per mancanza di rete). */
 export async function inviaInSospeso() {
   if (ANTEPRIMA) return;
-  const coda = archivio.leggi(CODA, []);
+  const coda = leggiCoda();
   if (!coda.length) return;
   const chiusi = new Set(); // arrivati, o rifiutati per sempre (risposte non valide)
   for (const invio of coda) {
@@ -250,5 +286,5 @@ export async function inviaInSospeso() {
     }
   }
   // si rilegge la coda: nel frattempo la pagina potrebbe avere aggiunto un invio
-  archivio.scrivi(CODA, archivio.leggi(CODA, []).filter((x) => !chiusi.has(x.id)));
+  archivio.scrivi(CODA, leggiCoda().filter((x) => !chiusi.has(x.id)));
 }

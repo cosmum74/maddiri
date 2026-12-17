@@ -7,7 +7,7 @@ const DURATA_CACHE_S = 300;
 function risposta(dati, secondi = DURATA_CACHE_S, stato = 200) {
   return new Response(JSON.stringify(dati), {
     status: stato,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${secondi}` },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${secondi}`, "x-content-type-options": "nosniff" },
   });
 }
 

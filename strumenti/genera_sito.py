@@ -39,8 +39,23 @@ def errore(messaggio: str) -> None:
     sys.exit(f"Errore nei contenuti: {messaggio}")
 
 
+# La descrizione scritta in sito.toml fino a dicembre 2026, con tre giochi: se è ancora questa, il sito usa
+# quella nuova con tutti i giochi. Una descrizione cambiata a mano resta com'è.
+DESCRIZIONE_VECCHIA = ("Giochi e mappe sul siciliano: Comu parri?, il quiz che indovina il tuo paese da come parli, "
+                       "Unni si?, il gioco del giorno con Street View, e Quannu fu?, le foto della Sicilia di una volta.")
+
+
+def descrizione_sito(sito: dict) -> str:
+    if sito.get("descrizione") and sito["descrizione"].strip() != DESCRIZIONE_VECCHIA:
+        return sito["descrizione"]
+    return (f"Giochi e mappe sul siciliano: {sito['quiz_nome']}, il quiz che indovina il tuo paese da come parli; "
+            f"{sito['paisi_nome']}, il gioco del giorno con Street View; {sito['quannu_nome']}, le foto della Sicilia "
+            f"di una volta; «{impostazione(sito, 'muttu_nome')}», i proverbi.")
+
+
 def carica_contenuti() -> tuple[dict, list[dict]]:
     sito = tomllib.loads((RADICE / "contenuti" / "sito.toml").read_text(encoding="utf-8"))
+    sito["descrizione"] = descrizione_sito(sito)
     domande = tomllib.loads((RADICE / "contenuti" / "domande.toml").read_text(encoding="utf-8"))["domanda"]
     visti = set()
     for d in domande:
@@ -442,7 +457,8 @@ class Pagine:
         voci = "".join(
             f'<a href="{l("") + a if a.startswith("#") and percorso else a if a.startswith("#") else l(a)}"'
             f'{corrente if attuale else ""}>{t}</a>' for a, t, attuale in nav)
-        robot = "" if indicizza else '<meta name="robots" content="noindex, nofollow">\n'
+        robot = ('<link rel="canonical" href="{0}">\n<meta property="og:url" content="{0}">\n'.format(e(url)) if indicizza
+                 else '<meta name="robots" content="noindex, nofollow">\n')
         radice_html = '<html lang="it" data-anteprima>' if self.anteprima else '<html lang="it">'
         documento = f"""<!doctype html>
 {radice_html}
@@ -451,13 +467,11 @@ class Pagine:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titolo_pagina)}</title>
 <meta name="description" content="{e(descrizione)}">
-{robot}<link rel="canonical" href="{e(url)}">
-<meta property="og:type" content="website">
+{robot}<meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="{e(s['nome'])}">
 <meta property="og:title" content="{e(titolo_pagina)}">
 <meta property="og:description" content="{e(descrizione)}">
-<meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{e(s['url'].rstrip('/'))}/static/condivisione.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)">
@@ -543,15 +557,15 @@ class Pagine:
                   f"Ogni giorno {IN_LETTERE[p['turni']]} posti a caso dentro Street View, {p['secondi']} secondi per guardarti "
                   "intorno e un segno sulla mappa. Con la classifica.",
                   f'<a href="{l(PERCORSO_PAISI)}" tabindex="-1" aria-hidden="true">{self.illustrazione_paisi()}</a>',
-                  PERCORSO_PAISI, "Gioca", " data-paisi-link"),
+                  PERCORSO_PAISI, "Gioca", f' data-paisi-link data-lancio="{e(s["lancio_paisi"])}"'),
             gioco("gioco-quannu", 3, "I ricordi", s["quannu_nome"], s["quannu_motto"],
                   f"{IN_LETTERE[5].capitalize()} foto della Sicilia di una volta al giorno: indovina in che anno sono state scattate.",
                   f'<a href="{l("quannu/")}" tabindex="-1" aria-hidden="true">{self.pila_di_foto()}</a>',
-                  "quannu/", "Gioca", " data-quannu-link"),
+                  "quannu/", "Gioca", f' data-quannu-link data-lancio="{e(s["lancio_quannu"])}"'),
             gioco("gioco-muttu", 4, "I proverbi", self.muttu_nome, impostazione(s, "muttu_motto"),
                   "Cinque proverbi siciliani al giorno: tu sai come cominciano, ma sai anche come finiscono?",
                   f'<a href="{l(PERCORSO_MUTTU)}" tabindex="-1" aria-hidden="true">{self.illustrazione_muttu()}</a>',
-                  PERCORSO_MUTTU, "Gioca", " data-muttu-link"),
+                  PERCORSO_MUTTU, "Gioca", f' data-muttu-link data-lancio="{e(impostazione(s, "lancio_muttu"))}"'),
         ])
         corpo = f"""
 <section class="home-eroe">
@@ -984,12 +998,12 @@ class Pagine:
     def non_trovata(self) -> None:
         corpo = f"""
 <section class="sezione">
-  <h1>Unni sì capitatu?</h1>
+  <h1 lang="scn">Unni si' capitatu?</h1>
   <p>Questa pagina non esiste. Torna alla <a href="/">pagina iniziale</a> o gioca a <a href="/{PERCORSO_PAISI}">{html.escape(self.sito['paisi_nome'])}</a>.</p>
 </section>
 """
         # la pagina 404 viene servita da qualunque percorso: link assoluti
-        self.pagina("404/", "Pagina non trovata", "Pagina non trovata.", corpo, None, "pagina-404")
+        self.pagina("404/", "Pagina non trovata", "Pagina non trovata.", corpo, None, "pagina-404", indicizza=False)
         testo = (PUBBLICO / "404.html").read_text(encoding="utf-8")
         testo = re.sub(r'(href|src)="(\.\./)+', r'\1="/', testo)
         (PUBBLICO / "404.html").write_text(testo, encoding="utf-8")

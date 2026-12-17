@@ -10,6 +10,7 @@ function risposta(corpo, secondi = DURATA_CACHE_S) {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": `public, max-age=${secondi}`,
+      "x-content-type-options": "nosniff",
     },
   });
 }
@@ -38,7 +39,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     if (memoria) return risposta(memoria.corpo, 60);
     return new Response(JSON.stringify({ totale: 0, comuni: {}, avviso: "database non disponibile" }), {
       status: 503,
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" },
     });
   }
 }

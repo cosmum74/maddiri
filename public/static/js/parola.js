@@ -56,7 +56,12 @@ async function avvia(radice) {
   }
 
   const mostra = () => {
-    const richiesta = decodeURIComponent(location.hash.slice(1));
+    let richiesta = "";
+    try {
+      richiesta = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      /* indirizzo storpiato: si mostra la parola di oggi */
+    }
     const vecchia = passati.find((x) => x.p.id === richiesta);
     const p = vecchia ? vecchia.p : scelta(oggi);
     const quando = vecchia ? `La parola del ${dataScritta(vecchia.data)}` : `Oggi, ${dataScritta(oggi)}`;

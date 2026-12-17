@@ -6,21 +6,13 @@ import { parolaDelGiorno, riquadroParola } from "./parola.js";
 
 const SEME_SAPIVI = 13121646;
 
+/** «Gioca la partita n. 16»: il giorno del lancio di ogni gioco è scritto nella pagina (data-lancio). */
 async function numeriDelleSfide() {
   const oggi = oggiRoma();
-  const imposta = (selettore, lancio) => {
-    const link = document.querySelector(selettore);
-    const n = giorniTra(lancio, oggi) + 1;
-    if (link && n >= 1) link.textContent = `Gioca la partita n. ${n}`;
-  };
-  const [paisi, foto, proverbi] = await Promise.all([
-    carica("dati/paisi.json").catch(() => null),
-    carica("dati/foto.json").catch(() => null),
-    carica("dati/proverbi.json").catch(() => null),
-  ]);
-  if (paisi) imposta("[data-paisi-link]", paisi.lancio);
-  if (foto) imposta("[data-quannu-link]", foto.lancio);
-  if (proverbi) imposta("[data-muttu-link]", proverbi.lancio);
+  for (const link of document.querySelectorAll("[data-lancio]")) {
+    const n = giorniTra(link.dataset.lancio, oggi) + 1;
+    if (n >= 1) link.textContent = `Gioca la partita n. ${n}`;
+  }
 }
 
 async function parola() {
@@ -49,7 +41,7 @@ async function numeri() {
   if (!posto) return;
   const conteggi = await caricaConteggi();
   if (!conteggi.online || conteggi.totale < 30) return;
-  const comuni = Object.values(conteggi.comuni).filter((c) => c.n > 0).length;
+  const comuni = Object.entries(conteggi.comuni).filter(([id, c]) => c.n > 0 && !id.startsWith("fuori")).length;
   let ina = 0;
   let ino = 0;
   for (const c of Object.values(conteggi.comuni)) {

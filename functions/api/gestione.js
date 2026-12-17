@@ -2,7 +2,7 @@
 //   GET  ?stato=attesa|approvato|scartato   elenco delle proposte
 //   POST { id, stato }                       sposta una proposta: approvata, scartata o di nuovo in attesa
 import {
-  Errore, STATI, controllaOrigine, decidi, json, leggiCorpo, leggiPerStato, limitatore, uguali,
+  Errore, STATI, controllaOrigine, decidi, json, leggiCorpo, leggiPerStato, limitatore, normalizzaSegreto, uguali,
 } from "../../lib/contributi.js";
 
 const sbagliati = limitatore(10, 15 * 60 * 1000); // dieci tentativi sbagliati ogni quarto d'ora, poi si aspetta
@@ -13,11 +13,20 @@ function autorizza(request, env) {
     throw new Errore("Manca la parola segreta: aggiungi SEGRETO_GESTIONE tra le variabili del progetto su Cloudflare.", 503);
   }
   const indirizzo = request.headers.get("cf-connecting-ip") || "sconosciuto";
-  if ((bloccati.get(indirizzo) || 0) > Date.now()) throw new Errore("Troppi tentativi: riprova tra un quarto d'ora.", 429);
+  const adesso = Date.now();
+  if ((bloccati.get(indirizzo) || 0) > adesso) throw new Errore("Troppi tentativi: riprova tra un quarto d'ora.", 429);
+  if (bloccati.size > 1000) for (const [k, fino] of bloccati) if (fino <= adesso) bloccati.delete(k);
+  // il browser la manda codificata (encodeURIComponent): nelle intestazioni non ci stanno accenti e simboli
   const intestazione = request.headers.get("authorization") || "";
-  const segreto = intestazione.startsWith("Bearer ") ? intestazione.slice(7) : "";
-  if (!segreto || !uguali(segreto, env.SEGRETO_GESTIONE)) {
-    if (sbagliati(indirizzo)) bloccati.set(indirizzo, Date.now() + 15 * 60 * 1000);
+  let segreto = intestazione.startsWith("Bearer ") ? intestazione.slice(7) : "";
+  try {
+    segreto = decodeURIComponent(segreto);
+  } catch {
+    /* non era codificata: si usa com'è */
+  }
+  segreto = normalizzaSegreto(segreto);
+  if (!segreto || !uguali(segreto, normalizzaSegreto(env.SEGRETO_GESTIONE))) {
+    if (sbagliati(indirizzo)) bloccati.set(indirizzo, adesso + 15 * 60 * 1000);
     throw new Errore("Parola segreta sbagliata.", 401);
   }
 }

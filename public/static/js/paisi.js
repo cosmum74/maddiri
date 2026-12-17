@@ -2,13 +2,13 @@
 // caso in Sicilia, un minuto per guardarsi intorno, un segno sulla mappa. Il server sceglie i posti e calcola i punti (lib/paisi.js);
 // nell'anteprima, senza server e senza Google, si gioca con le foto di Quannu fu? (paisi-prova.js).
 import {
-  ANTEPRIMA, archivio, carica, condividi, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
-  msAMezzanotteRoma, numero, oggiRoma,
+  ANTEPRIMA, archivio, carica, condividi, contoAllaRovescia, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
+  numero, oggiRoma, preposizioneA,
 } from "./base.js";
 import { collegaCartolina } from "./cartolina.js";
+import { dataScritta } from "./delgiorno.js";
 
 const radice = document.querySelector("[data-paisi]");
-const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 const PROVINCE = { TP: "Trapani", PA: "Palermo", ME: "Messina", AG: "Agrigento", CL: "Caltanissetta", EN: "Enna", CT: "Catania", RG: "Ragusa", SR: "Siracusa" };
 const CHIAVE_GIOCATORE = "maddiri.paisi.giocatore"; // { nome, chiave } per la classifica
 const CHIAVE_STATISTICHE = "maddiri.paisi.statistiche";
@@ -27,7 +27,7 @@ let partita = null;
 let segno = null;
 let timer = null;
 let inviando = false;
-let contatore = null;
+let fermaContatore = null;
 let avvisoCodice = "";
 const el = {};
 
@@ -68,7 +68,9 @@ const apiServer = {
   classifica: (g) => chiama(`api/paisi/classifica?giorno=${g}`),
 };
 
-const attendi = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const attendi = (ms) => new Promise((ok) => {
+  setTimeout(ok, ms);
+});
 
 /** Stessa normalizzazione del server: maiuscole, accenti, spazi e segni non contano. */
 const chiaveDelNome = (nome) => nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -98,10 +100,7 @@ function titolo(s = partita) {
   return n < 1 ? `${config.nome} di prova` : `${config.nome} n. ${n}`;
 }
 
-function dataLeggibile(g) {
-  const [a, m, d] = g.split("-").map(Number);
-  return `${d} ${MESI[m - 1]} ${a}`;
-}
+const dataLeggibile = (g) => dataScritta(g, true);
 
 function distanza(km) {
   if (km < 1) return `${Math.max(1, Math.round(km * 1000))} m`;
@@ -111,7 +110,9 @@ function distanza(km) {
 
 function nomeComune(id) {
   const c = comuni.get(id);
-  return c ? { nome: c.nome, provincia: PROVINCE[c.prov] || c.prov } : { nome: "un posto della Sicilia", provincia: "" };
+  return c
+    ? { nome: c.nome, provincia: PROVINCE[c.prov] || c.prov, a: preposizioneA(c.nome) }
+    : { nome: "un posto della Sicilia", provincia: "", a: "in" };
 }
 
 function quadratino(t) {
@@ -281,7 +282,8 @@ async function preparaMotore() {
 async function mostraInizio() {
   scena(null);
   el.intro.hidden = false;
-  clearInterval(contatore);
+  fermaContatore?.();
+  fermaContatore = null;
   const salvata = archivio.leggi(modo === "giorno" ? chiaveGiorno(giorno) : CHIAVE_LIBERA, null);
   if (salvata?.id) {
     try {
@@ -465,7 +467,7 @@ function mostraRisposta(t, { scaduto = false, via = false } = {}) {
   scena("risposta");
   const segnoTuo = t.lat !== null && t.lat !== undefined ? { lat: t.lat, lng: t.lng } : null;
   motore.mostraRisposta({ segno: segnoTuo, vero: t.vero });
-  const { nome, provincia } = nomeComune(t.vero.comune);
+  const { nome, provincia, a } = nomeComune(t.vero.comune);
   const ultimo = t.turno >= partita.turni || partita.finita;
   const commento = segnoTuo
     ? `Il tuo segno era a <b>${distanza(t.km)}</b>.`
@@ -473,7 +475,7 @@ function mostraRisposta(t, { scaduto = false, via = false } = {}) {
   el.risposta.innerHTML = `
     <div class="risposta-testo">
       <p class="risposta-turno">Posto ${t.turno} di ${partita.turni}, totale ${numero(partita.punti)} punti</p>
-      <p class="risposta-luogo">Eri a <b>${escape(nome)}</b>${provincia ? ` <span class="nota">(${escape(provincia)})</span>` : ""}</p>
+      <p class="risposta-luogo">Eri ${a} <b>${escape(nome)}</b>${provincia ? ` <span class="nota">(${escape(provincia)})</span>` : ""}</p>
       <p class="risposta-distanza">${commento}</p>
       <p class="risposta-punti"><b>${numero(t.punti)}</b> punti</p>
       <div class="risposta-barra" aria-hidden="true"><span style="width:${(100 * t.punti) / 1000}%"></span></div>
@@ -491,7 +493,7 @@ function mostraRisposta(t, { scaduto = false, via = false } = {}) {
     }
   });
   bottone.focus({ preventScroll: true });
-  annuncia(`Eri a ${nome}. ${t.punti} punti.`);
+  annuncia(`Eri ${a} ${nome}. ${t.punti} punti.`);
 }
 
 /** Problema durante la partita: messaggio sopra la scena, con «Riprova» se ha senso. */
@@ -580,7 +582,7 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
   el.sopra.innerHTML = `
     <div class="paisi-fine">
       <p class="paisi-avvio-titolo"><b>${escape(titolo(s))}</b> <span class="nota">${libera ? "partita libera" : escape(dataLeggibile(s.giorno))}</span></p>
-      <p class="paisi-totale"><span class="paisi-totale-numero">${numero(s.punti)}</span> punti su ${numero(s.turni * 1000)}</p>
+      <p class="paisi-totale" tabindex="-1"><span class="paisi-totale-numero">${numero(s.punti)}</span> punti su ${numero(s.turni * 1000)}</p>
       ${confronto}
       ${libera ? "" : `<div class="bottoni">
         <a class="bottone" href="${escape(linkWhatsApp(testo, url))}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
@@ -659,27 +661,15 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
       mostraErroreAvvio(errore);
     }
   });
-  avviaContatore();
+  fermaContatore?.();
+  const posto = el.sotto.querySelector("[data-contatore]");
+  fermaContatore = posto ? contoAllaRovescia(posto, giorno) : null;
+  if (appena) {
+    // chi gioca con la tastiera o con un lettore di schermo riparte dal punteggio finale
+    el.sopra.querySelector(".paisi-totale")?.focus({ preventScroll: true });
+  }
   if (!libera) await classificaFinale(s, appena);
   if (appena) radice.scrollIntoView({ block: "start", behavior: "auto" });
-}
-
-function avviaContatore() {
-  clearInterval(contatore);
-  const posto = el.sotto.querySelector("[data-contatore]");
-  if (!posto) return;
-  const scorri = () => {
-    const ms = msAMezzanotteRoma();
-    if (ms < 1000 || oggiRoma() !== giorno) {
-      clearInterval(contatore);
-      location.reload();
-      return;
-    }
-    const s = Math.floor(ms / 1000);
-    posto.textContent = [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map((x) => String(x).padStart(2, "0")).join(":");
-  };
-  scorri();
-  contatore = setInterval(scorri, 1000);
 }
 
 // ------------------------------------------------------------------ classifica

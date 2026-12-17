@@ -1,8 +1,8 @@
 // Quannu fu?: cinque foto storiche della Sicilia, per ognuna si indovina l'anno.
 // Una partita al giorno uguale per tutti, più partite libere con foto a caso (?libera nell'indirizzo).
 import {
-  archivio, carica, casuale, condividi, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
-  mescola, msAMezzanotteRoma, numero, oggiRoma,
+  archivio, carica, casuale, condividi, contoAllaRovescia, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
+  mescola, numero, oggiRoma,
 } from "./base.js";
 import { collegaCartolina } from "./cartolina.js";
 import { creaMappa } from "./mappa.js";
@@ -28,7 +28,20 @@ let oggi; // { numero, prova, foto }
 let modo = "giorno";
 let partita; // { foto: [id], risposte: [anno], viste: quante rivelazioni sono state chiuse }
 let chiave;
-let timerContatore = null;
+let fermaContatore = null;
+
+// le risposte si annunciano da qui: il riquadro della risposta è nuovo a ogni foto, e un'area
+// «aria-live» appena creata i lettori di schermo non la leggono
+const annuncio = document.createElement("p");
+annuncio.className = "visivamente-nascosto";
+annuncio.setAttribute("role", "status");
+radice?.after(annuncio);
+function annuncia(testo) {
+  annuncio.textContent = "";
+  setTimeout(() => {
+    annuncio.textContent = testo;
+  }, 50);
+}
 
 // ------------------------------------------------------------------ punteggi
 
@@ -124,7 +137,8 @@ function salva() {
 // ------------------------------------------------------------------ schermate
 
 function disegna() {
-  clearInterval(timerContatore);
+  fermaContatore?.();
+  fermaContatore = null;
   const n = partita.foto.length;
   // lo stile cambia con la schermata: sul computer foto e risposta stanno affiancate.
   // --r (larghezza diviso altezza della foto) serve al foglio di stile per mostrarla grande.
@@ -151,10 +165,12 @@ function disegna() {
  * vicini; sul computer, dove foto e risposta stanno affiancate, torna in cima.
  */
 function vaiAllaFoto() {
-  const foto = radice.querySelector(".quannu-foto");
-  if (foto && window.matchMedia("(max-width: 63.99rem)").matches) foto.scrollIntoView({ block: "start" });
-  else if (foto) window.scrollTo({ top: 0 });
+  const figuraFoto = radice.querySelector(".quannu-foto");
+  if (figuraFoto && window.matchMedia("(max-width: 63.99rem)").matches) figuraFoto.scrollIntoView({ block: "start" });
+  else if (figuraFoto) window.scrollTo({ top: 0 });
   else radice.scrollIntoView({ block: "start" });
+  // chi usa la tastiera o un lettore di schermo riparte dal cursore degli anni
+  radice.querySelector("#anno")?.focus({ preventScroll: true });
 }
 
 function testata(indice) {
@@ -169,7 +185,7 @@ function testata(indice) {
   const sottotitolo = libera ? "Partita libera, con foto a caso." : oggi.prova ? `Partita di prova del ${data}.` : `Partita n. ${oggi.numero} del ${data}.`;
   return `
     <div class="quannu-testa">
-      <h1>Quannu fu?</h1>
+      <h1>${escape(nome)}</h1>
       <p class="nota">${sottotitolo} ${libera ? `<a href="${escape(location.pathname)}">Torna alla partita del giorno</a>` : `<a href="?libera">Gioca una partita libera</a>`}</p>
     </div>
     <ol class="quannu-passi" aria-label="Le cinque foto della partita">${passi}</ol>`;
@@ -267,7 +283,7 @@ function schermoRisposta(indice) {
   radice.innerHTML = `
     ${testata(indice)}
     ${figura(f, indice)}
-    <section class="quannu-esito" aria-live="polite">
+    <section class="quannu-esito">
       <p class="quannu-giusto"><span class="quannu-anno-giusto">${annoBreve(f)}</span> <span class="quannu-giudizio">${giudizio(s)}</span></p>
       <p>Hai detto <strong>${risposta}</strong>: ${s === 0 ? "proprio così" : `${s} ${s === 1 ? "anno" : "anni"} di differenza`}. <strong>${numero(punti(s))} punti.</strong></p>
       ${lineaDelTempo(f, risposta)}
@@ -278,6 +294,7 @@ function schermoRisposta(indice) {
     </section>`;
   collegaIngrandimento(f);
   preparaSuccessiva(indice);
+  annuncia(`${annoScritto(f).replace(/^nel /, "")}. ${giudizio(s)} ${numero(punti(s))} punti.`);
   radice.querySelector("[data-avanti]").addEventListener("click", () => {
     partita.viste = indice + 1;
     salva();
@@ -364,16 +381,7 @@ async function schermoFine() {
     nomeFile: `quannu-${giorno}.png`,
   }));
   const contatore = radice.querySelector("[data-contatore]");
-  if (contatore) {
-    const scorri = () => {
-      const ms = msAMezzanotteRoma();
-      if (ms < 1000 || oggiRoma() !== giorno) return location.reload();
-      const sec = Math.floor(ms / 1000);
-      contatore.textContent = [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60].map((v) => String(v).padStart(2, "0")).join(":");
-    };
-    scorri();
-    timerContatore = setInterval(scorri, 1000);
-  }
+  if (contatore) fermaContatore = contoAllaRovescia(contatore, giorno);
   const conLuogo = righe.map((r, i) => ({ ...r, i })).filter((r) => r.f.comune);
   if (conLuogo.length) {
     const contenitore = radice.querySelector("[data-mappa-luoghi]");

@@ -241,7 +241,9 @@ export function collegaCartolina(bottone, posto, dati) {
       const d = dati();
       const nomeFile = d.nomeFile || "maddiri.png";
       const canvas = await disegnaCartolina(d);
-      const blob = await new Promise((ok) => canvas.toBlob(ok, "image/png"));
+      const blob = await new Promise((ok) => {
+        canvas.toBlob(ok, "image/png");
+      });
       const file = new File([blob], nomeFile, { type: "image/png" });
       const condivisibile = Boolean(navigator.canShare?.({ files: [file] }));
       if (link) URL.revokeObjectURL(link);

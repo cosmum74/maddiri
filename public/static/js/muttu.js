@@ -1,8 +1,8 @@
 // Comu si dicìa 'na vota: cinque proverbi al giorno, per ognuno si sceglie il finale giusto tra tre.
 // Una partita al giorno uguale per tutti, più partite libere (?libera nell'indirizzo).
 import {
-  archivio, carica, casuale, condividi, escape, indirizzo, indirizzoPubblico, linkWhatsApp, mescola,
-  msAMezzanotteRoma, oggiRoma,
+  archivio, carica, casuale, condividi, contoAllaRovescia, escape, indirizzo, indirizzoPubblico, linkWhatsApp, mescola,
+  oggiRoma,
 } from "./base.js";
 import { dataScritta, delGiorno } from "./delgiorno.js";
 import { collegaCartolina } from "./cartolina.js";
@@ -24,7 +24,19 @@ let oggi; // { numero, ids }
 let modo = "giorno";
 let partita; // { ids: [id], opzioni: { id: [finale, …] }, scelte: [finale], viste: risposte già lette }
 let chiave;
-let timerContatore = null;
+let fermaContatore = null;
+
+// le risposte si annunciano da qui (vedi quannu.js): il riquadro della risposta è nuovo ogni volta
+const annuncio = document.createElement("p");
+annuncio.className = "visivamente-nascosto";
+annuncio.setAttribute("role", "status");
+radice?.after(annuncio);
+function annuncia(testo) {
+  annuncio.textContent = "";
+  setTimeout(() => {
+    annuncio.textContent = testo;
+  }, 50);
+}
 
 // ------------------------------------------------------------------ scelta dei proverbi
 
@@ -108,7 +120,8 @@ function salva() {
 const giusta = (i) => partita.scelte[i] === perId.get(partita.ids[i]).fine;
 
 function disegna() {
-  clearInterval(timerContatore);
+  fermaContatore?.();
+  fermaContatore = null;
   if (partita.viste < partita.scelte.length) return schermoRisposta(partita.viste);
   if (partita.scelte.length < PER_PARTITA) return schermoDomanda(partita.scelte.length);
   return schermoFine();
@@ -140,7 +153,7 @@ function carta(p, indice, scelta) {
         <span class="muttu-tasto" aria-hidden="true">${n + 1}</span><span lang="scn">${escape(fine)}</span></button>`;
   }).join("");
   return `
-    <div class="muttu-carta">
+    <div class="muttu-carta" tabindex="-1">
       <p class="muttu-domanda">Come finisce il proverbio ${indice + 1}?</p>
       <p class="muttu-inizio" lang="scn">${escape(p.inizio)}<span class="muttu-puntini" aria-hidden="true"> …</span></p>
       <div class="muttu-opzioni" role="group" aria-label="I tre finali possibili">${bottoni}</div>
@@ -177,17 +190,20 @@ function schermoRisposta(indice) {
   const ultima = indice + 1 === PER_PARTITA;
   radice.dataset.schermo = "risposta";
   radice.innerHTML = `${testata(indice)}${carta(p, indice, partita.scelte[indice])}
-    <section class="muttu-esito ${ok ? "giusta" : "sbagliata"}" aria-live="polite">
+    <section class="muttu-esito ${ok ? "giusta" : "sbagliata"}">
       <p class="muttu-giudizio">${ok ? "Esatto!" : "Non era questo."}</p>
       <p class="muttu-intero" lang="scn">${escape(p.inizio)} ${escape(p.fine)}</p>
       <p>${escape(p.significato)}</p>
       <p><button type="button" class="bottone" data-avanti>${ultima ? "Vedi il risultato" : "Prossimo muttu"}</button></p>
     </section>`;
+  annuncia(`${ok ? "Esatto!" : "Non era questo."} ${p.inizio} ${p.fine}`);
   radice.querySelector("[data-avanti]").addEventListener("click", () => {
     partita.viste = indice + 1;
     salva();
     disegna();
     radice.scrollIntoView({ block: "start" });
+    // si riparte dal proverbio nuovo, anche con la tastiera o con un lettore di schermo
+    radice.querySelector(".muttu-carta")?.focus({ preventScroll: true });
   });
 }
 
@@ -246,16 +262,7 @@ async function schermoFine() {
     nomeFile: `muttu-${giorno}.png`,
   }));
   const contatore = radice.querySelector("[data-contatore]");
-  if (contatore) {
-    const scorri = () => {
-      const ms = msAMezzanotteRoma();
-      if (ms < 1000 || oggiRoma() !== giorno) return location.reload();
-      const sec = Math.floor(ms / 1000);
-      contatore.textContent = [Math.floor(sec / 3600), Math.floor((sec % 3600) / 60), sec % 60].map((v) => String(v).padStart(2, "0")).join(":");
-    };
-    scorri();
-    timerContatore = setInterval(scorri, 1000);
-  }
+  if (contatore) fermaContatore = contoAllaRovescia(contatore, giorno);
 }
 
 function commento(giuste) {

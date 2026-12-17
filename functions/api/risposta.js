@@ -11,7 +11,7 @@ const recenti = new Map(); // indirizzo -> istanti degli ultimi invii (solo in m
 function json(dati, stato = 200) {
   return new Response(JSON.stringify(dati), {
     status: stato,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" },
   });
 }
 

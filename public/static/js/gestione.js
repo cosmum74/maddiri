@@ -34,7 +34,8 @@ function salvaSegreto(valore) {
 async function chiama(percorso, opzioni = {}) {
   const r = await fetch(indirizzo(percorso), {
     ...opzioni,
-    headers: { accept: "application/json", authorization: `Bearer ${segreto}`, ...(opzioni.body ? { "content-type": "application/json" } : {}) },
+    // codificata: nelle intestazioni HTTP accenti, apostrofi «curvi» e simili non sono ammessi
+    headers: { accept: "application/json", authorization: `Bearer ${encodeURIComponent(segreto)}`, ...(opzioni.body ? { "content-type": "application/json" } : {}) },
   });
   const corpo = await r.json().catch(() => ({}));
   if (!r.ok) {
@@ -60,8 +61,11 @@ async function mostra() {
   try {
     elenco = (await chiama(`api/gestione?stato=${stato}`)).contributi;
   } catch (errore) {
-    if (errore.stato === 401) return esci(errore.message);
-    posto.innerHTML = `<p class="avviso">${escape(errore.message)}</p>`;
+    // parola sbagliata, troppi tentativi o parola non ancora impostata: si torna al modulo, con il motivo
+    if ([401, 429, 503].includes(errore.stato)) return esci(errore.message);
+    posto.innerHTML = `<p class="avviso">${escape(errore.message || "Non riesco a collegarmi: riprova tra poco.")}</p>
+      <p><button type="button" class="link-bottone" data-esci>Esci</button></p>`;
+    posto.querySelector("[data-esci]").addEventListener("click", () => esci(""));
     return;
   }
   const voce = (c) => `

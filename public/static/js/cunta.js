@@ -40,6 +40,8 @@ function collegaModulo(comuni) {
   modulo.addEventListener("submit", async (e) => {
     e.preventDefault();
     esito.className = "messaggio";
+    // anche il nome scritto per intero, senza toccare l'elenco, va bene
+    if (!comune && campo.value.trim()) comune = ricerca.esatto()?.id || null;
     const dati = {
       tipo: modulo.querySelector('input[name="tipo"]:checked').value,
       testo: modulo.testo.value.trim(),

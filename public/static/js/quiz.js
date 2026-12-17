@@ -1,7 +1,7 @@
 // Il quiz «Comu parri?»: domande, stima del paese, invio anonimo delle risposte.
 import {
   ANTEPRIMA, accoda, archivio, carica, caricaConteggi, condividi, escape, inCoda, indirizzo, indirizzoPubblico,
-  inviaInSospeso, linkWhatsApp, mescola, nuovoId, percentuale,
+  inviaInSospeso, linkWhatsApp, mescola, nuovoId, percentuale, preposizioneA,
 } from "./base.js";
 import { CALORE, collegaCartolina } from "./cartolina.js";
 import { collegaRicerca } from "./cerca-comune.js";
@@ -296,7 +296,7 @@ function testoCondivisione(nome, sigla) {
     righe.push(base.slice(i, i + 5).map((d) => emojiRisposta(d, stato.risposte[d.id])).join(""));
   }
   const intestazione = nome
-    ? `${nomeQuiz()} Parlo come a ${nome} (${sigla})`
+    ? `${nomeQuiz()} Parlo come ${preposizioneA(nome)} ${nome} (${sigla})`
     : sigla && sigla.length > 2
       ? `${nomeQuiz()} Parlo come in provincia di ${sigla}`
       : `${nomeQuiz()} Il mio pavimento di riggiole`;
@@ -347,7 +347,7 @@ async function schermoEsito() {
     ? `<h1>Troppi «non lo so» per piazzarti sulla mappa</h1>
        <p>Hai dato meno di cinque risposte in siciliano. Forse sei cresciuto fuori dalla Sicilia? Puoi comunque dircelo qui sotto.</p>`
     : modoComune
-      ? `<p class="esito-etichetta">Parli come a</p>
+      ? `<p class="esito-etichetta">Parli come ${preposizioneA(top.nome)}</p>
        <h1 class="targa"><span class="targa-nome">${escape(top.nome)}</span>
          <span class="targa-sotto">provincia di ${PROVINCE[top.prov]}${top.scn ? `, in siciliano ${escape(top.scn)}` : ""}</span></h1>
        <p class="esito-altri">Subito dopo vengono ${escape(secondo.nome)} e ${escape(terzo.nome)}. Con una probabilità del ${percentuale(provQuota)} sei della provincia di ${PROVINCE[provTop]}.</p>`
@@ -402,7 +402,7 @@ async function schermoEsito() {
   const indice = modello.indice;
   collegaCartolina(radice.querySelector("[data-cartolina]"), radice.querySelector("[data-cartolina-posto]"), () => ({
     gioco: nomeQuiz(),
-    sottotitolo: modoComune ? "Parlo come a" : "Parlo come in provincia di",
+    sottotitolo: modoComune ? `Parlo come ${preposizioneA(top.nome)}` : "Parlo come in provincia di",
     risultato: modoComune ? top.nome : PROVINCE[provTop],
     isola: {
       comuni: comuni
@@ -476,7 +476,7 @@ function disegnaDona(contenitore, stima, comuni) {
     <h2>${top ? "Ci abbiamo preso?" : "Di dove sei, esattamente?"}</h2>
     <p>Dicci dove sei cresciuto: le tue risposte entrano nella mappa e la rendono più precisa per tutti.</p>
     ${top ? `<div class="bottoni" data-domanda-conferma>
-      <button type="button" class="bottone" data-conferma>Sì, sono cresciuto a ${escape(top.nome)}</button>
+      <button type="button" class="bottone" data-conferma>Sì, sono cresciuto ${preposizioneA(top.nome)} ${escape(top.nome)}</button>
       <button type="button" class="bottone secondario" data-altrove>No, sono di un altro posto</button>
     </div>` : ""}
     <form data-modulo ${top ? "hidden" : ""} novalidate>
