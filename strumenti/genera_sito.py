@@ -314,6 +314,7 @@ def carica_foto(sito: dict) -> list[dict]:
 # Valori che non stanno in contenuti/sito.toml (quel file non si aggiorna con i pacchetti):
 # se un giorno si vogliono cambiare, basta aggiungere la stessa voce in sito.toml.
 PREDEFINITI = {
+    "motto_sito": "A Sicilia, paisi pi paisi",
     "muttu_nome": "Comu si dicìa 'na vota",
     "muttu_motto": "Iu accuminciu u muttu, tu u finisci",
     "lancio_muttu": "2026-12-17",
@@ -490,14 +491,14 @@ class Pagine:
 <body class="{classe}">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
-  <a class="marchio" href="{l('')}">{e(s['nome'])}</a>
+  <p class="testata-firma"><a class="marchio" href="{l('')}">{e(s['nome'])}</a> <span class="testata-motto" lang="scn">{e(impostazione(s, 'motto_sito'))}</span></p>
   <nav class="menu" aria-label="Sezioni">{voci}</nav>
 </header>
 <main id="contenuto">
 {corpo}
 </main>
 <footer class="piede">
-  <p class="piede-firma"><a class="marchio" href="{l('')}">{e(s['nome'])}</a> <span lang="scn">Fattu 'n Sicilia, cu cori.</span></p>
+  <p class="piede-firma"><a class="marchio" href="{l('')}">{e(s['nome'])}</a> <span lang="scn">{e(impostazione(s, 'motto_sito'))}.</span></p>
   <p class="piede-link"><a href="{l('info/')}">Come funziona</a> <a href="{l('sapivi/')}">U sapivi?</a> <a href="{l('numeri/')}">I numeri</a> <a href="{l('cunta/')}">Cunta puru tu</a> <a href="{l('info/')}#privacy">Privacy</a> <a href="{l('info/')}#dati">Dati e fonti</a></p>
   <p class="nota">Senza pubblicità e senza raccogliere dati personali.</p>
 </footer>
@@ -573,7 +574,6 @@ class Pagine:
         corpo = f"""
 <section class="home-eroe">
   <div class="home-eroe-testo">
-    <p class="home-occhiello" lang="scn">A Sicilia, paisi pi paisi</p>
     <h1 class="home-titolo" lang="scn">A Sicilia, comu a canusci tu.</h1>
     <p class="home-eroe-frase">Parole, luoghi, ricordi e proverbi: giochi e mappe sul siciliano di tutti i giorni. Si comincia da {e(s['quiz_nome'])}, il quiz che indovina il tuo paese da come parli.</p>
     <p class="bottoni"><a class="bottone grande" href="#giochi">Jucamu?</a> <a class="bottone secondario grande" href="{l('mappe/')}">Le mappe</a></p>
