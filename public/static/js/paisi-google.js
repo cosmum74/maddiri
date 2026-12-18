@@ -121,7 +121,7 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
       path: [da, a],
       clickable: false,
       strokeOpacity: 0,
-      icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 0.9, strokeColor: "#292b27", strokeWeight: 3, scale: 3 }, offset: "0", repeat: "12px" }],
+      icons: [{ icon: { path: "M 0,-1 0,1", strokeOpacity: 0.9, strokeColor: "#2a2420", strokeWeight: 3, scale: 3 }, offset: "0", repeat: "12px" }],
     });
   }
 

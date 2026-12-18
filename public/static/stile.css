@@ -1,6 +1,6 @@
 /* Maddiri: foglio di stile
-   Idea guida: le riggiole, le mattonelle di maiolica siciliana, con una palette mediterranea un po'
-   rétro: fondo avorio, testo carbone, blu mare per titoli e pulsanti, terracotta e ocra come accenti.
+   Idea guida: le riggiole, le mattonelle di maiolica siciliana, con una palette mediterranea calda
+   e accesa: fondo sabbia, testo carbone, blu mare per titoli e pulsanti, terracotta e ocra come accenti.
    Un solo elemento audace: il «pavimento» di riggiole che si colora mentre rispondi.
    (Nel codice il blu principale si chiama ancora --cobalto.) */
 
@@ -23,54 +23,54 @@
 :root {
   color-scheme: light;
   /* la palette: avorio, carbone, blu mare, terracotta e ocra */
-  --carta: #f6f0e4;
-  --smalto: #eee5d2;
-  --smalto-2: #e4d7be;
-  --linea: #d3c3a4;
-  --inchiostro: #292b27;
-  --inchiostro-2: #5c584f;
-  --cobalto: #294d65;
-  --cobalto-forte: #1b3649;
-  --su-cobalto: #fbf8f2;
-  --terracotta: #b94f35;
-  --ocra: #ddb354;
+  --carta: #fbefda;
+  --smalto: #f6dfbd;
+  --smalto-2: #eecfa2;
+  --linea: #dfbb88;
+  --inchiostro: #2a2420;
+  --inchiostro-2: #5e5043;
+  --cobalto: #16609a;
+  --cobalto-forte: #0f4a78;
+  --su-cobalto: #fffaf2;
+  --terracotta: #d4532a;
+  --ocra: #f0b22a;
   --errore: #9e2b25;
   --ok: #2d6a45;
   --arancio: #a15a16;
 
   /* quadratini dei punti (verde, giallo, arancio, rosso): distinti anche per chi è daltonico */
   --voto-verde: #3aa273;
-  --voto-giallo: #ddb354;
+  --voto-giallo: #f0b22a;
   --voto-arancio: #a15a16;
   --voto-rosso: #651818;
-  --voto-bordo: rgb(41 43 39 / 0.16);
-  --voto-vuoto: #eee5d2;
+  --voto-bordo: rgb(42 36 32 / 0.16);
+  --voto-vuoto: #f6dfbd;
 
   /* colori delle mappe (validati per daltonismo, tutti contro tutti) */
-  --serie-1: #235176;
+  --serie-1: #16609a;
   --serie-2: #d98b09;
   --serie-3: #4b8876;
   --serie-altre: #c2bdb3;
-  --senza-dati: #fdfaf3;
-  --bordo-comune: #fdfaf3;
+  --senza-dati: #fffaf2;
+  --bordo-comune: #fffaf2;
   --costa: #9dafb8;
-  --terra: #fdfaf3;
+  --terra: #fffaf2;
   --mare: #dce6e8;
-  --calore-1: #c5d5e0;
-  --calore-2: #9db9cc;
-  --calore-3: #7499b3;
-  --calore-4: #4f7b98;
-  --calore-5: #325c78;
-  --calore-6: #1b3b51;
+  --calore-1: #cee2f6;
+  --calore-2: #a4c7e8;
+  --calore-3: #78a8d6;
+  --calore-4: #5089be;
+  --calore-5: #2d6a9f;
+  --calore-6: #174b75;
 
   /* riggiole: un colore per posizione della risposta */
-  --rg-1: #294d65;
-  --rg-2: #ddb354;
-  --rg-3: #569c85;
-  --rg-4: #b94f35;
+  --rg-1: #16609a;
+  --rg-2: #f0b22a;
+  --rg-3: #23996f;
+  --rg-4: #d4532a;
   --rg-5: #b395d7;
   --rg-6: #6e1a26;
-  --rg-vuota: #e4d7be;
+  --rg-vuota: #eecfa2;
 
   --display: "Young Serif", "Iowan Old Style", Georgia, serif;
   --testo: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -89,17 +89,17 @@
     --linea: #2f4a5b;
     --inchiostro: #f3ecdf;
     --inchiostro-2: #b9beb8;
-    --cobalto: #93bbd6;
-    --cobalto-forte: #b8d4e7;
+    --cobalto: #8fc4ef;
+    --cobalto-forte: #bfdcf4;
     --su-cobalto: #0f1d26;
-    --terracotta: #e58d70;
-    --ocra: #e2bf66;
+    --terracotta: #f08c64;
+    --ocra: #f4c450;
     --errore: #ff9d8f;
     --ok: #8ed6a8;
     --arancio: #f0a066;
 
     --voto-verde: #60ba8d;
-    --voto-giallo: #e2bf66;
+    --voto-giallo: #f4c450;
     --voto-arancio: #d47d0d;
     --voto-rosso: #b73f4e;
     --voto-bordo: transparent;
@@ -121,10 +121,10 @@
     --calore-5: #9abdd5;
     --calore-6: #c6dcea;
 
-    --rg-1: #508cbf;
-    --rg-2: #eec469;
-    --rg-3: #5bc8aa;
-    --rg-4: #cf6b5a;
+    --rg-1: #4f96d6;
+    --rg-2: #f4c450;
+    --rg-3: #40c497;
+    --rg-4: #e2704f;
     --rg-5: #cdb7f6;
     --rg-6: #b73f6e;
     --rg-vuota: #203746;
@@ -140,17 +140,17 @@
   --linea: #2f4a5b;
   --inchiostro: #f3ecdf;
   --inchiostro-2: #b9beb8;
-  --cobalto: #93bbd6;
-  --cobalto-forte: #b8d4e7;
+  --cobalto: #8fc4ef;
+  --cobalto-forte: #bfdcf4;
   --su-cobalto: #0f1d26;
-  --terracotta: #e58d70;
-  --ocra: #e2bf66;
+  --terracotta: #f08c64;
+  --ocra: #f4c450;
   --errore: #ff9d8f;
   --ok: #8ed6a8;
   --arancio: #f0a066;
 
   --voto-verde: #60ba8d;
-  --voto-giallo: #e2bf66;
+  --voto-giallo: #f4c450;
   --voto-arancio: #d47d0d;
   --voto-rosso: #b73f4e;
   --voto-bordo: transparent;
@@ -172,10 +172,10 @@
   --calore-5: #9abdd5;
   --calore-6: #c6dcea;
 
-  --rg-1: #508cbf;
-  --rg-2: #eec469;
-  --rg-3: #5bc8aa;
-  --rg-4: #cf6b5a;
+  --rg-1: #4f96d6;
+  --rg-2: #f4c450;
+  --rg-3: #40c497;
+  --rg-4: #e2704f;
   --rg-5: #cdb7f6;
   --rg-6: #b73f6e;
   --rg-vuota: #203746;
@@ -374,6 +374,12 @@ main > * {
   border-color: var(--cobalto-forte);
 }
 
+.bottone.grande {
+  min-height: 3.35rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+}
+
 .bottone.secondario {
   background: transparent;
   color: var(--cobalto);
@@ -568,10 +574,11 @@ main > * {
 }
 
 .home-eroe-frase {
-  max-width: 31rem;
-  margin: 1rem 0 1.4rem;
+  max-width: 30rem;
+  margin: 1rem 0 1.5rem;
   font-size: clamp(1.08rem, 3.4vw, 1.25rem);
-  line-height: 1.5;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .home-isola {
@@ -642,14 +649,36 @@ main > * {
 }
 
 .home-parola .parola-voce {
-  font-size: clamp(2.2rem, 8vw, 3rem);
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+}
+
+.home-parola .parola-categoria {
+  margin-bottom: 0.6rem;
+}
+
+.home-parola .parola-significato {
+  margin-bottom: 0.75rem;
+}
+
+.home-parola .parola-esempio {
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.85rem;
+}
+
+.home-parola .parola-esempio blockquote {
+  font-size: 1.15rem;
 }
 
 .home-sapivi-titolo {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.6rem;
   font-family: var(--display);
-  font-size: 1.35rem;
-  line-height: 1.25;
+  font-size: clamp(1.45rem, 4vw, 1.75rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.home-sapivi [data-contenuto] > p:not(.home-sapivi-titolo) {
+  text-wrap: pretty;
 }
 
 .freccia {
@@ -658,7 +687,7 @@ main > * {
 
 /* Jucamu?: quattro giochi, ognuno col suo colore di riggiola */
 .home-giochi {
-  margin-top: 3.25rem;
+  margin-top: 4rem;
   scroll-margin-top: 1rem;
 }
 
@@ -739,7 +768,7 @@ main > * {
   align-items: center;
   gap: 0.5rem;
   margin-top: 0;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.55rem;
   font-weight: 650;
   font-size: 0.95rem;
   color: var(--inchiostro-2);
@@ -752,8 +781,9 @@ main > * {
 
 .home-gioco h3 {
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 0.1rem;
   font-size: clamp(1.7rem, 4.5vw, 2.05rem);
+  line-height: 1.15;
 }
 
 .home-gioco p:last-child {
@@ -817,8 +847,8 @@ main > * {
   width: 50%;
   height: auto;
   padding: 0.3rem;
-  background: #fdfaf3;
-  box-shadow: 0 2px 10px rgb(41 43 39 / 0.28);
+  background: #fffaf2;
+  box-shadow: 0 2px 10px rgb(42 36 32 / 0.28);
 }
 
 .home-pila img:nth-child(1) {
@@ -854,12 +884,65 @@ main > * {
   }
 }
 
+/* Sull'immagine di ogni gioco, al passaggio del mouse (o sul suo pulsante), un movimento suo:
+   il segno di Unni si? che misura la distanza, il fumetto dei proverbi che trova il finale giusto.
+   Le foto di Quannu fu? si allargano già. Niente per chi chiede meno movimento. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .paisi-anteprima .vero,
+  .muttu-anteprima .finale.giusto,
+  .muttu-anteprima .segno,
+  .muttu-anteprima .fumetto,
+  .muttu-anteprima .inizio {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s ease;
+  }
+
+  @keyframes misura {
+    to {
+      stroke-dashoffset: -288;
+    }
+  }
+
+  .gioco-unni .home-gioco-figura a:hover .distanza,
+  .gioco-unni:has(.bottone:hover) .distanza {
+    animation: misura 1.4s linear infinite;
+  }
+
+  .gioco-unni .home-gioco-figura a:hover .vero,
+  .gioco-unni:has(.bottone:hover) .vero {
+    transform: scale(1.18);
+  }
+
+  .gioco-muttu .home-gioco-figura a:hover .fumetto,
+  .gioco-muttu .home-gioco-figura a:hover .inizio,
+  .gioco-muttu:has(.bottone:hover) .fumetto,
+  .gioco-muttu:has(.bottone:hover) .inizio {
+    transform: rotate(-2deg);
+  }
+
+  .gioco-muttu .home-gioco-figura a:hover .finale.giusto,
+  .gioco-muttu .home-gioco-figura a:hover .segno,
+  .gioco-muttu:has(.bottone:hover) .finale.giusto,
+  .gioco-muttu:has(.bottone:hover) .segno {
+    transform: translateY(-7px);
+  }
+
+  .gioco-quannu:has(.bottone:hover) .home-pila img:nth-child(1) {
+    transform: rotate(-10deg) translateX(-4%);
+  }
+
+  .gioco-quannu:has(.bottone:hover) .home-pila img:nth-child(3) {
+    transform: rotate(1deg) translateX(4%);
+  }
+}
+
 /* Un'isola, mille parole: le mappe, con la trottola e i suoi cinque nomi */
 .home-mappe {
   display: grid;
   gap: 1.5rem;
   align-items: center;
-  margin-top: 3.5rem;
+  margin-top: 4.5rem;
 }
 
 .home-parole {
@@ -878,15 +961,29 @@ main > * {
 }
 
 .home-parole .segni circle {
-  fill: var(--ocra);
+  fill: var(--terracotta);
   stroke: var(--carta);
-  stroke-width: 14;
+  stroke-width: 16;
 }
 
 .home-parole .parole text {
   font-family: var(--display);
-  font-size: 132px;
+  font-size: 158px;
   fill: var(--cobalto);
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-width: 30px;
+  stroke-linejoin: round;
+}
+
+.home-mappe-numeri {
+  margin-top: -0.25rem;
+  color: var(--inchiostro-2);
+  text-wrap: pretty;
+}
+
+.home-mappe-numeri b {
+  color: var(--inchiostro);
 }
 
 .home-parole figcaption {
@@ -936,20 +1033,64 @@ main > * {
   max-width: none;
   /* il riquadro colorato si allinea al testo delle altre sezioni, non al loro margine */
   margin-inline: max(1.25rem, (100% - var(--larghezza-larga)) / 2 + 1.25rem);
-  margin-top: 3.5rem;
+  margin-top: 4.5rem;
   padding: 1.75rem 1.5rem 1.5rem;
   border-radius: var(--raggio);
   background: var(--smalto);
 }
 
-.home-cunta-testo p:last-child,
-.home-numeri p:last-child {
+.home-cunta-testo p:last-child {
   margin-bottom: 0;
 }
 
-.home-numeri h2 {
-  font-size: 1.3rem;
-  color: var(--inchiostro);
+.home-vetrina {
+  margin: 0;
+  padding: 1.4rem 1.5rem 1.25rem;
+  border-left: 4px solid var(--terracotta);
+  border-radius: 0 var(--raggio) var(--raggio) 0;
+  background: var(--carta);
+}
+
+.home-vetrina-etichetta {
+  margin: 0 0 0.6rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--inchiostro-2);
+}
+
+.home-vetrina blockquote {
+  margin: 0 0 0.75rem;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 3.6vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--cobalto);
+}
+
+.home-vetrina blockquote p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.home-vetrina blockquote p::before,
+.home-vetrina blockquote p::after {
+  color: var(--terracotta);
+}
+
+.home-vetrina blockquote p::before {
+  content: "«";
+}
+
+.home-vetrina blockquote p::after {
+  content: "»";
+}
+
+.home-vetrina-senso {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.home-vetrina .nota {
+  margin: 0.75rem 0 0;
 }
 
 @media (min-width: 46rem) {
@@ -960,19 +1101,30 @@ main > * {
 }
 
 @media (min-width: 56rem) {
+  /* la Sicilia di maioliche un po' più grande del testo */
   .home-eroe {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 3rem;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: 2.5rem;
     padding-top: 2.25rem;
   }
 
   .home-oggi {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
   }
 
+  .home-giochi {
+    margin-top: 5rem;
+  }
+
+  /* la mappa della trottola più grande dell'elenco */
   .home-mappe {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
     gap: 3rem;
+    margin-top: 5.5rem;
+  }
+
+  .pagina-home .home-cunta {
+    margin-top: 5.5rem;
   }
 
   .pagina-home .home-cunta {
@@ -1125,7 +1277,7 @@ fieldset.campo {
   list-style: none;
   border-radius: var(--raggio);
   background: var(--carta);
-  box-shadow: 0 0 0 1px var(--linea), 0 10px 24px rgb(41 43 39 / 0.14);
+  box-shadow: 0 0 0 1px var(--linea), 0 10px 24px rgb(42 36 32 / 0.14);
 }
 
 .suggerimenti li {
@@ -1359,7 +1511,7 @@ main > .quiz.largo {
   color: var(--inchiostro);
   font-size: 0.85rem;
   line-height: 1.35;
-  box-shadow: 0 0 0 1px var(--linea), 0 8px 20px rgb(41 43 39 / 0.16);
+  box-shadow: 0 0 0 1px var(--linea), 0 8px 20px rgb(42 36 32 / 0.16);
 }
 
 .suggerimento-mappa strong {
@@ -1674,7 +1826,7 @@ details.vista-tabella summary {
   border-radius: 50%;
   background: rgb(255 255 255 / 0.88);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
-  color: #292b27;
+  color: #2a2420;
 }
 
 .quannu-lente svg {
@@ -2447,13 +2599,13 @@ html.in-scena body {
 
 .pallino.segno,
 .segnaposto.segno {
-  background: #294d65;
+  background: #16609a;
 }
 
 .pallino.vero,
 .segnaposto.vero {
-  background: #ddb354;
-  border-color: #292b27;
+  background: #f0b22a;
+  border-color: #2a2420;
 }
 
 /* segnaposti sulla mappa di Google (disegnati da noi) */
@@ -2759,19 +2911,19 @@ html.in-scena body {
 }
 
 .prova-punto.segno {
-  fill: #294d65;
+  fill: #16609a;
   stroke: #ffffff;
   stroke-width: 7;
 }
 
 .prova-punto.vero {
-  fill: #ddb354;
-  stroke: #292b27;
+  fill: #f0b22a;
+  stroke: #2a2420;
   stroke-width: 7;
 }
 
 .prova-linea {
-  stroke: #292b27;
+  stroke: #2a2420;
   stroke-width: 6;
   stroke-dasharray: 18 14;
 }
@@ -3434,7 +3586,7 @@ html.in-scena body {
   width: min(100%, 22rem);
   height: auto;
   border-radius: var(--raggio);
-  box-shadow: 0 4px 18px rgb(41 43 39 / 0.22);
+  box-shadow: 0 4px 18px rgb(42 36 32 / 0.22);
 }
 
 .cartolina figcaption {
@@ -3545,6 +3697,523 @@ html.in-scena body {
     grid-template-columns: minmax(0, 1fr) 15rem;
     gap: 2rem;
     align-items: start;
+  }
+}
+
+/* ------------------------------------------------------------ la mappa dei dialetti */
+
+main > .dl-pagina,
+.pagina-dialetti .testata {
+  max-width: 76rem;
+}
+
+.dl-pagina h1 {
+  max-width: 40rem;
+}
+
+.dl-attacco {
+  max-width: 40rem;
+  font-size: 1.1rem;
+  text-wrap: pretty;
+}
+
+.dl-vista {
+  display: grid;
+  grid-template-areas: "mappa" "pannello" "legenda";
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.dl-mappa {
+  grid-area: mappa;
+  position: relative;
+  margin: 0;
+}
+
+.dl-pannello {
+  grid-area: pannello;
+  min-width: 0;
+}
+
+.dl-legenda {
+  grid-area: legenda;
+}
+
+.dl-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* colori delle aree: ognuna porta il suo, per il tema chiaro e per lo scuro */
+.dl-area,
+.dl-campione {
+  --colore: var(--chiaro);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) :is(.dl-area, .dl-campione) {
+    --colore: var(--scuro);
+  }
+}
+
+:root[data-theme="dark"] :is(.dl-area, .dl-campione) {
+  --colore: var(--scuro);
+}
+
+.dl-area {
+  fill: var(--colore);
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.dl-svg:not([data-scelta=""]) .dl-area:not(.scelta),
+.dl-svg:not([data-scelta=""]) .dl-minoranza:not(.scelta) {
+  opacity: 0.38;
+}
+
+.dl-svg[data-scelta="galloitalico"] .dl-area,
+.dl-svg[data-scelta="arberesh"] .dl-area {
+  opacity: 0.6;
+}
+
+.dl-confini {
+  fill: none;
+  stroke: var(--carta);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.dl-metafonesi {
+  fill: none;
+  stroke: var(--inchiostro);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.dl-costa {
+  fill: none;
+  stroke: var(--inchiostro);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.dl-minoranza {
+  fill: url(#dl-puntini);
+  stroke: var(--inchiostro);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.dl-minoranza.tracce {
+  fill: url(#dl-puntini-radi);
+  stroke-opacity: 0.45;
+}
+
+.dl-minoranza.dl-arberesh {
+  fill: url(#dl-righe);
+}
+
+.dl-motivo circle,
+.dl-motivo rect {
+  fill: var(--inchiostro);
+  fill-opacity: 0.6;
+}
+
+.dl-comune {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.dl-comune:hover {
+  stroke: var(--inchiostro);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.dl-comune.evidenziato {
+  stroke: var(--inchiostro);
+  stroke-opacity: 1;
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.dl-ombra {
+  fill: var(--smalto-2);
+  pointer-events: none;
+}
+
+.dl-terra {
+  fill: var(--carta);
+  pointer-events: none;
+}
+
+/* l'invito alla mappa dei dialetti, nella home e nell'elenco delle mappe */
+.dl-invito {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 1.1rem 0 1.25rem;
+  padding: 0.8rem 1rem 0.8rem 0.8rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  color: var(--inchiostro-2);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.dl-invito:hover {
+  border-color: var(--cobalto);
+  background: var(--smalto);
+}
+
+.dl-invito-titolo {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--cobalto);
+}
+
+.dl-invito:hover .dl-invito-titolo {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.dl-piccola {
+  width: 100%;
+  height: auto;
+}
+
+.dl-piccola .dl-area {
+  cursor: inherit;
+}
+
+.dl-piccola-costa {
+  fill: none;
+  stroke: var(--inchiostro);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dl-citta {
+  pointer-events: none;
+}
+
+.dl-citta circle {
+  fill: var(--inchiostro);
+  stroke: var(--carta);
+  stroke-width: 5;
+}
+
+.dl-citta text {
+  font: 600 44px var(--testo);
+  fill: var(--inchiostro);
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}
+
+.dl-etichette {
+  pointer-events: none;
+}
+
+.dl-etichetta {
+  font: 400 62px var(--display);
+  fill: var(--inchiostro);
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-opacity: 0.75;
+  stroke-width: 12px;
+  stroke-linejoin: round;
+  transition: opacity 0.25s ease;
+}
+
+.dl-svg:not([data-scelta=""]) .dl-etichetta:not(.scelta) {
+  opacity: 0.45;
+}
+
+/* sul telefono la mappa è piccola: nomi delle aree più grandi, niente città */
+@media (max-width: 40rem) {
+  .dl-etichetta {
+    font-size: 86px;
+    stroke-width: 15px;
+  }
+
+  .dl-citta {
+    display: none;
+  }
+}
+
+.dl-fumetto {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--raggio);
+  background: var(--inchiostro);
+  color: var(--carta);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* il pannello: ricerca e scheda dell'area */
+.dl-cerca {
+  margin-bottom: 0.75rem;
+}
+
+.dl-cerca label {
+  font-weight: 650;
+}
+
+.dl-esito {
+  margin: 0 0 0.75rem;
+  font-weight: 650;
+}
+
+.dl-esito:empty {
+  display: none;
+}
+
+.dl-schede {
+  display: grid;
+  gap: 1rem;
+}
+
+.dl-scheda {
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-radius: var(--raggio);
+  background: var(--smalto);
+  scroll-margin-top: 1rem;
+}
+
+.dl-scheda:focus {
+  outline: none;
+}
+
+.dl-scheda:focus-visible {
+  outline: 3px solid var(--cobalto-forte);
+  outline-offset: 2px;
+}
+
+.dl-scheda h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 4.6vw, 1.85rem);
+  color: var(--cobalto);
+}
+
+.dl-scheda h3 {
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--testo);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.dl-sopra {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--inchiostro-2);
+}
+
+.dl-dove {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.dl-tratti,
+.dl-famiglie {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.dl-tratti li,
+.dl-famiglie li {
+  margin: 0.4rem 0;
+  text-wrap: pretty;
+}
+
+.dl-tratti i,
+.dl-parole i,
+.dl-spiegazione i {
+  font-family: var(--display);
+  font-style: normal;
+  color: var(--cobalto);
+}
+
+.dl-parole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.dl-benvenuto h2 {
+  color: var(--cobalto);
+}
+
+/* la legenda */
+.dl-legenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.dl-gruppo-nome {
+  margin: 0;
+  font-weight: 700;
+}
+
+.dl-gruppo-testo {
+  margin: 0.1rem 0 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--inchiostro-2);
+  text-wrap: pretty;
+}
+
+.dl-gruppo-testo i {
+  font-style: italic;
+}
+
+.dl-gruppo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl-voce {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  margin-left: -0.45rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--raggio);
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+
+.dl-voce:hover {
+  background: var(--smalto);
+}
+
+.dl-voce[aria-current] {
+  background: var(--smalto-2);
+  font-weight: 650;
+}
+
+.dl-campione {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 3px;
+  background: var(--colore);
+  box-shadow: inset 0 0 0 1px rgb(42 36 32 / 0.2);
+}
+
+.dl-campione-puntini,
+.dl-campione-righe {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--inchiostro);
+}
+
+.dl-campione-puntini {
+  background: radial-gradient(circle, var(--inchiostro) 1.3px, transparent 1.6px) 0 0 / 5px 5px, var(--carta);
+}
+
+.dl-campione-righe {
+  background: repeating-linear-gradient(45deg, var(--inchiostro) 0 1.6px, var(--carta) 1.6px 4.5px);
+}
+
+.dl-linea {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--inchiostro-2);
+}
+
+.dl-campione-linea {
+  flex: none;
+  width: 1.6rem;
+  border-top: 2px dashed var(--inchiostro);
+}
+
+.dl-spiegazione,
+.dl-fonti {
+  max-width: 40rem;
+}
+
+.dl-spiegazione {
+  margin-top: 3rem;
+}
+
+.dl-spiegazione p {
+  text-wrap: pretty;
+}
+
+.dl-fonti {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+  color: var(--inchiostro-2);
+}
+
+.dl-fonti h2 {
+  font-size: 1.25rem;
+  color: var(--inchiostro);
+}
+
+@media (min-width: 56rem) {
+  .dl-vista {
+    grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr);
+    grid-template-areas: "mappa pannello" "legenda pannello";
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+  }
+
+  .dl-pannello {
+    position: sticky;
+    top: 1rem;
   }
 }
 

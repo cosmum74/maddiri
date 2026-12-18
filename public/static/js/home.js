@@ -1,7 +1,8 @@
 // Pagina iniziale: la parola e la storia del giorno, i numeri delle partite di oggi, qualche numero
 // del sito quando ce ne sono abbastanza, e l'invio delle risposte rimaste in sospeso.
-import { caricaConteggi, carica, escape, giorniTra, indirizzo, inviaInSospeso, numero, oggiRoma, percentuale } from "./base.js";
+import { ANTEPRIMA, caricaConteggi, carica, escape, giorniTra, indirizzo, inviaInSospeso, numero, oggiRoma, percentuale } from "./base.js";
 import { delGiorno } from "./delgiorno.js";
+import { proverbiDelGiorno } from "./muttu.js";
 import { parolaDelGiorno, riquadroParola } from "./parola.js";
 
 const SEME_SAPIVI = 13121646;
@@ -31,16 +32,75 @@ async function sapivi() {
   if (!s) return;
   posto.innerHTML = `
     <p class="home-sapivi-titolo">${escape(s.titolo)}</p>
-    <p>${escape(s.testo)}</p>
-    <p><a class="freccia" href="${indirizzo("sapivi/")}#${escape(s.id)}">Le fonti, e altre storie</a></p>`;
+    <p>${escape(inizioDellaStoria(s.testo))}</p>
+    <p><a class="freccia" href="${indirizzo("sapivi/")}#${escape(s.id)}">Leggi la storia</a></p>`;
 }
 
-/** Tre numeri del sito, solo quando ci sono abbastanza quiz perché dicano qualcosa. */
+/** Le prime frasi della storia, quanto basta per incuriosire: il resto è nella pagina delle storie. */
+function inizioDellaStoria(testo, minimo = 90) {
+  const frasi = testo.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ý«"])/);
+  let inizio = "";
+  for (const frase of frasi) {
+    inizio = inizio ? `${inizio} ${frase}` : frase;
+    if (inizio.length >= minimo) break;
+  }
+  return inizio;
+}
+
+const SEME_VETRINA = 30111982;
+
+/** Le virgolette le mette la pagina: quelle scritte da chi racconta si tolgono (gli apostrofi restano). */
+function senzaVirgolette(testo) {
+  return String(testo).trim().replace(/^[«"“]+\s*|\s*[»"”]+$/g, "");
+}
+
+/**
+ * Accanto a «Cunta puru tu», un proverbio in vetrina: l'ultimo racconto pubblicato, oppure un proverbio
+ * del gioco (mai uno di quelli di oggi, per non svelare le risposte).
+ */
+async function vetrina() {
+  const posto = document.querySelector("[data-vetrina]");
+  if (!posto) return;
+  let racconto = null;
+  if (!ANTEPRIMA) {
+    try {
+      const r = await fetch(indirizzo("api/contributi"), { headers: { accept: "application/json" } });
+      if (r.ok) racconto = (await r.json()).contributi?.[0] || null;
+    } catch {
+      /* senza rete si mostra un proverbio del gioco */
+    }
+  }
+  if (racconto) {
+    const parola = racconto.tipo === "parola";
+    const da = racconto.nome_comune ? ` di ${escape(racconto.nome_comune)}` : "";
+    posto.innerHTML = `
+      <figcaption class="home-vetrina-etichetta">${parola ? "L'ultima parola raccontata" : "L'ultimo modo di dire raccontato"}</figcaption>
+      <blockquote lang="scn"><p>${escape(senzaVirgolette(racconto.testo))}</p></blockquote>
+      <p class="home-vetrina-senso">${escape(racconto.significato)}</p>
+      <p class="nota">${parola ? `Una parola${da}, raccontata` : `Un modo di dire${da}, raccontato`} da chi gioca su Maddiri.</p>`;
+  } else {
+    const dati = await carica("dati/proverbi.json");
+    const oggi = oggiRoma();
+    const giaInGioco = new Set(proverbiDelGiorno(dati, oggi));
+    const liberi = dati.proverbi.filter((p) => !giaInGioco.has(p.id));
+    const { ids } = delGiorno(liberi, dati.lancio, oggi, SEME_VETRINA);
+    const p = liberi.find((x) => x.id === ids[0]);
+    if (!p) return;
+    posto.innerHTML = `
+      <figcaption class="home-vetrina-etichetta">Un proverbio da conservare</figcaption>
+      <blockquote lang="scn"><p>${escape(p.inizio)} ${escape(p.fine)}</p></blockquote>
+      <p class="home-vetrina-senso">${escape(p.significato)}</p>`;
+  }
+  posto.hidden = false;
+}
+
+/** Sotto le mappe, quante risposte le hanno disegnate: solo quando ci sono abbastanza quiz perché dicano qualcosa. */
 async function numeri() {
   const posto = document.querySelector("[data-numeri-home]");
   if (!posto) return;
   const conteggi = await caricaConteggi();
   if (!conteggi.online || conteggi.totale < 30) return;
+  // «cresciuto fuori dalla Sicilia» e «all'estero» non sono comuni
   const comuni = Object.entries(conteggi.comuni).filter(([id, c]) => c.n > 0 && !id.startsWith("fuori")).length;
   let ina = 0;
   let ino = 0;
@@ -48,17 +108,15 @@ async function numeri() {
     ina += c.r?.arancina?.arancina || 0;
     ino += c.r?.arancina?.arancino || 0;
   }
-  const disputa = ina + ino >= 10 ? `<div><b>${percentuale(ina / (ina + ino))}</b><span>dice «arancina»</span></div>` : "";
-  posto.innerHTML = `
-    <h2>Maddiri in numeri</h2>
-    <div class="statistiche">
-      <div><b>${numero(conteggi.totale)}</b><span>quiz completati</span></div>
-      <div><b>${numero(comuni)}</b><span>comuni</span></div>
-      ${disputa}
-    </div>
-    <p><a class="freccia" href="${indirizzo("numeri/")}">Tutti i numeri</a></p>`;
+  let disputa = "";
+  if (ina + ino >= 10 && ina !== ino) {
+    const [vince, quota] = ina > ino ? ["arancina", ina] : ["arancino", ino];
+    disputa = ` Per ora vince <span lang="scn">${vince}</span>, con il ${percentuale(quota / (ina + ino))}.`;
+  }
+  posto.innerHTML = `Finora <b>${numero(conteggi.totale)}</b> quiz completati, da <b>${numero(comuni)}</b> comuni.${disputa}
+    <a href="${indirizzo("numeri/")}">Tutti i numeri</a>`;
   posto.hidden = false;
 }
 
 inviaInSospeso();
-for (const compito of [numeriDelleSfide, parola, sapivi, numeri]) compito().catch((errore) => console.error(errore));
+for (const compito of [numeriDelleSfide, parola, sapivi, numeri, vetrina]) compito().catch((errore) => console.error(errore));

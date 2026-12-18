@@ -18,9 +18,9 @@ DISEGNI = [
     lambda a, b: f'<rect width="40" height="40" fill="{a}"/><path fill="{b}" d="M16 0h8v16h16v8H24v16h-8V24H0v-8h16z"/><rect x="17" y="17" width="6" height="6" fill="{a}"/>',
     lambda a, b: f'<rect width="40" height="40" fill="{a}"/><path fill="{b}" d="M20 3l17 17-17 17L3 20z"/><path fill="{a}" d="M20 12l8 8-8 8-8-8z"/>',
 ]
-# blu mare, ocra, verde ramina e terracotta, con il disegno color avorio
-COLORI = ["#294d65", "#ddb354", "#569c85", "#b94f35"]
-AVORIO = "#f6f0e4"
+# blu mare, ocra, verde ramina e terracotta, con il disegno color sabbia
+COLORI = ["#16609a", "#f0b22a", "#23996f", "#d4532a"]
+AVORIO = "#fbefda"
 SCHEMA = [0, 1, 0, 2, 1, 0, 2, 0, 1, 0, 1, 0, 3, 0, 2, 0, 2, 1, 0, 1]
 
 
@@ -40,10 +40,10 @@ def main():
 @font-face {{ font-family: H; src: url("{(STATICO / 'font/hanken-grotesk.woff2').as_uri()}"); font-weight: 100 900; }}
 html, body {{ margin: 0; width: 1200px; height: 630px; background: {AVORIO}; }}
 .tela {{ display: grid; grid-template-columns: 1fr 470px; align-items: center; gap: 40px; height: 630px; padding: 0 64px; box-sizing: border-box; }}
-h1 {{ font: 400 92px/0.95 Y; white-space: nowrap; color: #294d65; margin: 0 0 18px; letter-spacing: -1px; }}
-p {{ margin: 0; color: #292b27; }}
+h1 {{ font: 400 92px/0.95 Y; white-space: nowrap; color: #16609a; margin: 0 0 18px; letter-spacing: -1px; }}
+p {{ margin: 0; color: #2a2420; }}
 .motto {{ font: 400 36px/1.25 Y; margin-bottom: 26px; }}
-.sotto {{ font: 500 25px/1.4 H; color: #5c584f; }}
+.sotto {{ font: 500 25px/1.4 H; color: #5e5043; }}
 .pavimento {{ display: grid; grid-template-columns: repeat(5, 88px); gap: 6px; }}
 .pavimento svg {{ display: block; border-radius: 3px; }}
 </style></head><body><div class="tela"><div>
@@ -77,7 +77,7 @@ def icone() -> None:
     cartella = STATICO / "icone"
     cartella.mkdir(exist_ok=True)
     for nome, lato in (("apple-touch-icon.png", 180), ("icona-192.png", 192), ("icona-512.png", 512)):
-        pagina = (f'<!doctype html><html><head><style>html,body{{margin:0;background:#294d65}}'
+        pagina = (f'<!doctype html><html><head><style>html,body{{margin:0;background:#16609a}}'
                   f'svg{{display:block;width:{lato}px;height:{lato}px}}</style></head><body>{svg}</body></html>')
         fotografa(pagina, lato, lato, cartella / nome)
         print("Scritto", cartella / nome)

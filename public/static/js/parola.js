@@ -14,12 +14,26 @@ export async function parolaDelGiorno(data = oggiRoma()) {
 }
 
 /** Riquadro breve per la pagina iniziale. */
+/** «sostantivo maschile, dal catalano» */
+function categoria(p) {
+  return [p.categoria, p.provenienza].filter(Boolean).join(", ");
+}
+
+function esempio(p) {
+  return `
+      <figure class="parola-esempio">
+        <blockquote lang="scn"><p>${escape(p.esempio)}</p></blockquote>
+        <figcaption>${escape(p.traduzione)}</figcaption>
+      </figure>`;
+}
+
 export function riquadroParola(p) {
   return `
     <p class="parola-voce" lang="scn">${escape(p.parola)}</p>
-    <p class="parola-categoria">${escape(p.categoria)}</p>
+    <p class="parola-categoria">${escape(categoria(p))}</p>
     <p class="parola-significato">${escape(p.significato)}</p>
-    <p><a class="freccia" href="${indirizzo("parola/")}">Da dove viene, e come si usa</a></p>`;
+    ${esempio(p)}
+    <p><a class="freccia" href="${indirizzo("parola/")}">Tutta la scheda della parola</a></p>`;
 }
 
 function schedaCompleta(p, quando) {
@@ -27,12 +41,9 @@ function schedaCompleta(p, quando) {
     <article class="parola-carta">
       <p class="parola-quando">${escape(quando)}</p>
       <p class="parola-voce" lang="scn">${escape(p.parola)}</p>
-      <p class="parola-categoria">${escape(p.categoria)}</p>
+      <p class="parola-categoria">${escape(categoria(p))}</p>
       <p class="parola-significato">${escape(p.significato)}</p>
-      <figure class="parola-esempio">
-        <blockquote lang="scn"><p>${escape(p.esempio)}</p></blockquote>
-        <figcaption>${escape(p.traduzione)}</figcaption>
-      </figure>
+      ${esempio(p)}
       <h2>Da dove viene</h2>
       <p>${escape(p.origine)}</p>
       ${p.varianti ? `<h2>In altre zone</h2><p>${escape(p.varianti)}</p>` : ""}

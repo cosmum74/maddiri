@@ -8,7 +8,7 @@ Giochi e mappe sul siciliano: **Comu parri?**, il quiz che indovina il tuo paese
 - **Unni si?** (pagina `unnisi/`): ogni giorno cinque posti a caso della Sicilia, dentro Google Street View. In ogni posto si hanno 60 secondi per guardarsi intorno (e camminare), poi si mette un segno sulla mappa: più è vicino, più punti (fino a 1000 a posto). Classifica del giorno e della settimana con un nome scelto dal giocatore, senza registrazione. Dopo la partita del giorno ci sono le partite libere, con posti sempre nuovi.
 - **Quannu fu?**: cinque foto storiche al giorno; per ognuna si indovina l'anno. Anche qui, partite libere a volontà.
 - **Comu si dicìa 'na vota** (pagina `muttu/`): cinque proverbi al giorno; il gioco mostra l'inizio e tra tre finali si sceglie quello giusto. I finali sbagliati sono finali di altri proverbi veri.
-- **Le mappe**: una per domanda, comune per comune, costruita con le risposte dei giocatori.
+- **Le mappe**: una per domanda, comune per comune, costruita con le risposte dei giocatori, più la **mappa dei dialetti** (pagina `mappe/dialetti/`) con le aree delle parlate siciliane secondo gli studi.
 - **A parola dû jornu** (`parola/`), **U sapivi?** (`sapivi/`, piccole storie sulla Sicilia, una al giorno nella pagina iniziale), **Maddiri in numeri** (`numeri/`) e **Cunta puru tu** (`cunta/`), dove i visitatori propongono parole e proverbi che compaiono sul sito solo dopo che li hai approvati.
 - Alla fine di ogni gioco si può creare una **cartolina** del risultato, un'immagine da mandare su WhatsApp, disegnata nel browser.
 
@@ -129,6 +129,7 @@ Tutti i testi modificabili stanno in `contenuti/`:
 - `contenuti/parole.toml`: le parole del giorno (significato, esempio, origine). Le nuove si aggiungono in fondo; gli `id` non si cambiano.
 - `contenuti/proverbi.toml`: i proverbi di Comu si dicìa 'na vota, divisi in inizio e fine. Due proverbi non possono avere lo stesso finale (il generatore lo controlla), perché i finali sbagliati del gioco sono i finali degli altri proverbi.
 - `contenuti/sapivi.toml`: le storie di U sapivi?, ognuna con almeno una fonte (un link `https`).
+- `contenuti/dialetti.toml`: le aree della mappa dei dialetti, con i loro testi e colori. Ogni comune sta nell'area della sua provincia, salvo quelli elencati in un'area: per spostare un paese basta scriverlo nell'elenco giusto. Il generatore unisce da solo i confini dei comuni (con `strumenti/mappa_dialetti.py`) e si ferma se un nome non corrisponde a un comune.
 - `contenuti/foto.toml`: le foto di Quannu fu?. Per aggiungerne una basta il nome del file su Wikimedia Commons, l'anno e i testi; poi `python3 strumenti/prepara_foto.py` la scarica e la ridimensiona (serve Pillow: `pip install pillow`). Vanno bene solo foto in pubblico dominio o con licenza libera, e senza persone famose.
 
 Su GitHub basta salvare il file: Cloudflare rigenera le pagine (vedi «Aggiornare il sito»). Sul computer invece, dopo una modifica, si rigenerano con Python 3.11 o più recente:
@@ -209,6 +210,7 @@ python3 strumenti/immagine_condivisione.py   # anteprima dei link e icone (serve
 - Immagini e mappe di Unni si?: Google Street View e Google Maps, tramite le API ufficiali e secondo i loro termini.
 - Dati dei comuni (popolazione, altitudine, abitanti, patroni, nomi in siciliano): Wikidata, CC0.
 - Zone dialettali della stima iniziale: classificazione di Giorgio Piccitto e studi successivi; varianti da lavori di dialettologia e dai cataloghi dei beni etnografici della Regione Siciliana.
+- Mappa dei dialetti: aree secondo G. Piccitto (1950), nella sintesi di G. Ruffino, *Introduzione allo studio della Sicilia linguistica* (Centro di studi filologici e linguistici siciliani, 2018); paesi galloitalici dal progetto Galloitalici di Sicilia dell'Università di Catania; le altre fonti degli esempi sono in fondo alla pagina `mappe/dialetti/`.
 - Origini delle parole del giorno: G. Ruffino e R. Sottile, *Parole migranti tra Oriente e Occidente* (Centro di studi filologici e linguistici siciliani, 2015) e le sezioni sul lessico della voce «Sicilian language» di Wikipedia.
 - Proverbi: R. Sidoti, «The popular Sicilian proverbs in use today» (*Paremia* 29, 2019) e la tradizione raccolta da Giuseppe Pitrè.
 - Storie di U sapivi?: le fonti di ciascuna sono nel file `contenuti/sapivi.toml` e sotto ogni storia nella pagina `sapivi/`.

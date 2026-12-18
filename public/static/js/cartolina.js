@@ -5,25 +5,25 @@ import { carica, escape } from "./base.js";
 const L = 1080;
 const A = 1350;
 const FASCIA = 72;
-// gli stessi colori del sito, tema chiaro: avorio, carbone, blu mare, terracotta, ocra
+// gli stessi colori del sito, tema chiaro: sabbia, carbone, blu mare, terracotta, ocra
 const C = {
-  carta: "#f6f0e4",
-  smalto2: "#e4d7be",
-  inchiostro: "#292b27",
-  inchiostro2: "#5c584f",
-  cobalto: "#294d65",
-  ocra: "#ddb354",
-  verdeRiggiola: "#569c85",
-  terracotta: "#b94f35",
+  carta: "#fbefda",
+  smalto2: "#eecfa2",
+  inchiostro: "#2a2420",
+  inchiostro2: "#5e5043",
+  cobalto: "#16609a",
+  ocra: "#f0b22a",
+  verdeRiggiola: "#23996f",
+  terracotta: "#d4532a",
   costa: "#9dafb8",
   verde: "#3aa273",
-  giallo: "#ddb354",
+  giallo: "#f0b22a",
   arancio: "#a15a16",
   rosso: "#651818",
-  vuoto: "#e4d7be",
+  vuoto: "#f6dfbd",
 };
 /** I sei passi della mappa di calore del quiz. */
-export const CALORE = ["#c5d5e0", "#9db9cc", "#7499b3", "#4f7b98", "#325c78", "#1b3b51"];
+export const CALORE = ["#cee2f6", "#a4c7e8", "#78a8d6", "#5089be", "#2d6a9f", "#174b75"];
 const RIGGIOLE = [
   "M0 0h12A12 12 0 0 1 0 12zM40 0v12A12 12 0 0 1 28 0zM40 40H28a12 12 0 0 1 12-12zM0 40V28a12 12 0 0 1 12 12zM20 9l11 11-11 11L9 20z",
   "M0 0h10L0 10zM40 0v10L30 0zM40 40H30l10-10zM0 40V30l10 10zM30 20a10 10 0 1 1-20 0a10 10 0 1 1 20 0z",

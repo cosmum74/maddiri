@@ -1,0 +1,275 @@
+# La mappa dei dialetti siciliani (pagina mappe/dialetti/)
+#
+# Le aree seguono la classificazione di Giorgio Piccitto (1950), come la riassume Giovanni Ruffino
+# in «Introduzione allo studio della Sicilia linguistica» (CSFLS, 2018): tre famiglie, occidentale,
+# centrale e orientale, ognuna con tre gruppi, più le parlate delle Eolie e di Pantelleria.
+# I confini delle aree con la metafonesi seguono le linee di Piccitto (riportate da Lupini 2003).
+# Le colonie galloitaliche sono quelle del progetto «Galloitalici di Sicilia» dell'Università di Catania.
+#
+# Come si decide l'area di un comune:
+# - se il comune compare nell'elenco "comuni" di un'area, vale quell'area;
+# - altrimenti vale l'area della sua provincia, scritta in [province].
+# I nomi dei comuni vanno scritti come nell'elenco ISTAT (per esempio «Motta d'Affermo»):
+# se un nome è sbagliato, la generazione del sito si ferma e dice quale.
+#
+# Le minoranze (galloitalico e arbëresh) si disegnano sopra le aree, con un motivo a puntini o a righe.
+#
+# Campi di un'area: "colore" e "colore_scuro" (tema chiaro e scuro: scelti perché le aree vicine si
+# distinguano anche per chi è daltonico e il nome scritto sopra si legga bene), "metafonesi = true"
+# se l'area sta dentro la linea tratteggiata della metafonesi, "etichetta" (dove scrivere il nome,
+# in coordinate della mappa) e "righe" (il nome spezzato su più righe), poi i testi della scheda.
+# Nei testi, le parole tra asterischi vanno in corsivo: *càinni*.
+#
+# Dopo una modifica: python3 strumenti/genera_sito.py
+
+[province]
+TP = "trapanese"
+PA = "palermitano"
+AG = "agrigentino"
+CL = "nisseno-ennese"
+EN = "nisseno-ennese"
+CT = "catanese-siracusano"
+SR = "catanese-siracusano"
+RG = "sud-orientale"
+ME = "messinese"
+
+[[famiglia]]
+id = "occidentale"
+nome = "Sicilia occidentale"
+testo = "Niente metafonesi: le vocali non cambiano con la fine della parola."
+
+[[famiglia]]
+id = "centrale"
+nome = "Sicilia centrale"
+testo = "C'è la metafonesi: *bonu* diventa *buonu*, ma al femminile resta *bona*."
+
+[[famiglia]]
+id = "orientale"
+nome = "Sicilia orientale"
+testo = "Il sud-est ha la metafonesi, Catania, Siracusa e Messina no, ma hanno altri tratti tutti loro."
+
+[[famiglia]]
+id = "isole"
+nome = "Le isole minori"
+testo = "Lontane dalla Sicilia, le Eolie e Pantelleria hanno parlate a sé."
+
+[[area]]
+id = "trapanese"
+etichetta = [720, 1075]
+colore = "#85c4ef"
+colore_scuro = "#3e89af"
+nome = "Trapanese"
+famiglia = "occidentale"
+dove = "Trapani e la sua provincia, da Erice a Mazara del Vallo, con le Egadi."
+tratti = [
+  "Come a Palermo, la r davanti a consonante diventa quasi una i: *càinni*, la carne.",
+  "Ma le vocali restano ferme, senza dittonghi: *beddu* e *bonu*.",
+]
+parole = ["*còcula*, la trottola a Erice", "*attu*, il gatto, con la g che sparisce"]
+mappe = ["carne", "trottola", "gatto"]
+
+[[area]]
+id = "palermitano"
+etichetta = [1160, 905]
+colore = "#6e96c3"
+colore_scuro = "#3a5b7f"
+nome = "Palermitano"
+famiglia = "occidentale"
+dove = "Palermo e quasi tutta la sua provincia, da Partinico a Termini Imerese, da Corleone a Ustica."
+tratti = [
+  "La e e la o accentate si aprono sempre, al maschile e al femminile: *bieddu* e anche *biedda*.",
+  "La r davanti a consonante diventa quasi una i: *càinni*.",
+]
+parole = ["*picciuli*, i soldi", "*talè!*, guarda!", "*strummula*, la trottola", "*arancina*"]
+mappe = ["arancina", "carne", "bello", "soldi", "guarda"]
+comuni = ["Castronovo di Sicilia", "Scillato", "Sclafani Bagni", "Alia", "Valledolmo"]
+
+[[area]]
+id = "agrigentino"
+etichetta = [1150, 1395]
+colore = "#d1e5fd"
+colore_scuro = "#98a9c1"
+nome = "Agrigentino"
+famiglia = "occidentale"
+dove = "Agrigento e la parte centrale e occidentale della provincia, da Sciacca a Favara, da Cammarata al mare."
+tratti = [
+  "Vocali senza dittonghi, come nel Trapanese.",
+  "Il suono *gghi* diventa *gli*: *figliu* per figlio, *gliòmmaru* per gomitolo.",
+  "Dove altrove si dice *ciuri* qui c'è una h aspirata: *hiuri*, il fiore, e *hiumi*, il fiume.",
+]
+parole = ["*trottula*, la trottola"]
+mappe = ["fiore", "figlio", "trottola"]
+
+[[area]]
+id = "madonita"
+etichetta = [1795, 975]
+colore = "#f6f0c0"
+colore_scuro = "#b3b17e"
+metafonesi = true
+nome = "Madonita"
+famiglia = "centrale"
+dove = "Le Madonie e i Nebrodi occidentali: Gangi, le Petralie, Castelbuono, Polizzi, fino a Mistretta e Tusa."
+tratti = [
+  "Le consonanti somigliano a quelle di Palermo, le vocali a quelle del centro dell'isola.",
+  "C'è la metafonesi: *buonu*, ma *bona*.",
+]
+mappe = ["buono", "piedi", "bello"]
+comuni = [
+  "Pollina", "Castelbuono", "San Mauro Castelverde", "Geraci Siculo", "Gangi", "Petralia Soprana", "Petralia Sottana",
+  "Castellana Sicula", "Polizzi Generosa", "Caltavuturo", "Blufi", "Bompietro", "Alimena",
+  "Tusa", "Castel di Lucio", "Pettineo", "Motta d'Affermo", "Reitano", "Santo Stefano di Camastra", "Mistretta", "Capizzi",
+]
+
+[[area]]
+id = "nisseno-ennese"
+etichetta = [1845, 1575]
+righe = ["Nisseno-", "ennese"]
+colore = "#fbc74d"
+colore_scuro = "#a98201"
+metafonesi = true
+nome = "Nisseno-ennese"
+famiglia = "centrale"
+dove = "Caltanissetta ed Enna con i loro paesi, dal Vallone a Riesi e Mazzarino, fino a Leonforte e Agira."
+tratti = [
+  "È il cuore della metafonesi: *buonu* ma *bona*, *bieddu* ma *bedda*.",
+  "In molti paesi il dittongo si stringe in una vocale sola: a Caltanissetta e a Enna si dice *biddu* e *bunu*.",
+  "Altrove si allarga: a Villalba il ferro e il fuoco sono *fìarru* e *fùacu*.",
+]
+parole = ["*carusu*, il ragazzo", "*rummulu*, la trottola a Riesi e a Pietraperzia", "*figliu*, il figlio"]
+mappe = ["buono", "bello", "ragazzo", "trottola", "figlio"]
+comuni = ["San Cono", "Mirabella Imbaccari", "San Michele di Ganzaria"]
+
+[[area]]
+id = "agrigentino-orientale"
+etichetta = [1560, 1865]
+righe = ["Agrigentino", "orientale"]
+colore = "#df9337"
+colore_scuro = "#915224"
+metafonesi = true
+nome = "Agrigentino orientale"
+famiglia = "centrale"
+dove = "Canicattì, Licata, Palma di Montechiaro, Naro, Ravanusa e Campobello di Licata, al confine con il Nisseno."
+tratti = [
+  "Metafonesi come nel Nisseno, a cui queste parlate somigliano molto.",
+  "A Canicattì il dittongo è tutto speciale: *buenu*, *uecchiu*, *uevu* (buono, occhio, uovo).",
+  "Per questo, dicono nei paesi vicini, i canicattinesi parlano «alla spagnola».",
+]
+mappe = ["buono", "piedi"]
+comuni = [
+  "Racalmuto", "Grotte", "Castrofilippo", "Canicattì", "Naro", "Camastra", "Campobello di Licata", "Ravanusa",
+  "Licata", "Palma di Montechiaro",
+]
+
+[[area]]
+id = "sud-orientale"
+etichetta = [2300, 2060]
+righe = ["Sud-", "orientale"]
+colore = "#fdd4c0"
+colore_scuro = "#d09788"
+metafonesi = true
+nome = "Sud-orientale"
+famiglia = "orientale"
+dove = "Ragusa e la sua provincia, Noto, Rosolini, Pachino e Palazzolo Acreide, fino a Vizzini e Licodia Eubea."
+tratti = [
+  "Il *chi* diventa *ci*: *ciavi* per chiave, *ciummu* per piombo.",
+  "C'è la metafonesi, come al centro: *buonu*, e *pieri* per i piedi, ma *peri* per il piede.",
+  "Tra Ragusa e Siracusa resiste *sartània*, la padella: una parola latina che nel resto dell'isola si è persa.",
+]
+parole = ["*tanticcia*, un po'", "*ciavi*, la chiave"]
+mappe = ["chiave", "piedi", "poco", "buono"]
+comuni = [
+  "Licodia Eubea", "Vizzini", "Mazzarrone", "Noto", "Rosolini", "Pachino", "Portopalo di Capo Passero",
+  "Palazzolo Acreide", "Buscemi", "Canicattini Bagni",
+]
+
+[[area]]
+id = "catanese-siracusano"
+etichetta = [2330, 1185]
+righe = ["Catanese-", "siracusano"]
+colore = "#fe9c7f"
+colore_scuro = "#b8584c"
+nome = "Catanese-siracusano"
+famiglia = "orientale"
+dove = "Catania, Siracusa e i loro paesi, dall'Etna alla Piana di Catania, fino a Caltagirone e Niscemi."
+tratti = [
+  "La r davanti a consonante sparisce e raddoppia quella che segue: *canni* (carne), *soddi* (soldi), *fucchetta*.",
+  "Niente metafonesi: *bonu* resta *bonu*.",
+  "*Vadda!* per dire guarda!, da *vaddari*, con la r fusa nella d.",
+]
+parole = ["*arancinu*, l'arancino", "*carusu*, il ragazzo", "*avaia!*, ma dai!", "*tuppettu*, la trottola"]
+mappe = ["carne", "forchetta", "guarda", "arancina", "avaia"]
+comuni = ["Gela", "Niscemi", "Troina", "Regalbuto", "Centuripe", "Catenanuova"]
+
+[[area]]
+id = "messinese"
+etichetta = [2470, 805]
+colore = "#cf7785"
+colore_scuro = "#823b4f"
+nome = "Messinese"
+famiglia = "orientale"
+dove = "Messina e la sua provincia, dai Peloritani ai Nebrodi, da Milazzo a Taormina."
+tratti = [
+  "Resistono *nd* e *mb*: *quandu* e *palumba*, dove il resto dell'isola dice *quannu* e *palumma*.",
+  "La bocca è *bucca*, con la b, e non *vucca*.",
+  "Al posto di «che» davanti a un verbo spesso si usa *mi*, come in Calabria: *voli mi veni*, vuole che venga.",
+]
+parole = ["*figghiolu*, il ragazzo", "la pasta *'ncasciata*", "*tuppettu*, la trottola"]
+mappe = ["quando", "ragazzo", "pastaforno"]
+comuni = ["Caronia"]
+
+[[area]]
+id = "eoliano"
+etichetta = [2195, 240]
+colore = "#85bda0"
+colore_scuro = "#3c886d"
+nome = "Eoliano"
+famiglia = "isole"
+dove = "Le isole Eolie: Lipari, Salina, Vulcano, Stromboli, Panarea, Filicudi e Alicudi."
+tratti = [
+  "Una parlata siciliana con tratti che ricordano i dialetti della Calabria e della Campania.",
+  "Per dire «che» ci sono due parole diverse, come in quei dialetti: a Salina si sente *vwoj chə vvaju jo?*, vuoi che vada io?",
+]
+comuni = ["Lipari", "Leni", "Malfa", "Santa Marina Salina"]
+
+[[area]]
+id = "pantesco"
+etichetta = [165, 2040]
+ancora = "start"
+colore = "#87bc9f"
+colore_scuro = "#598e7a"
+nome = "Pantesco"
+famiglia = "isole"
+dove = "L'isola di Pantelleria, più vicina all'Africa che alla Sicilia."
+tratti = [
+  "È il siciliano con più arabo dentro: *hurrìhi* è l'ortica, *vartàsa* la capra senza corna, *hèddi* il vento calmo.",
+  "Delle parole arabe conserva la h aspirata, rara nelle lingue romanze.",
+  "Anche molti luoghi dell'isola hanno nomi arabi.",
+]
+comuni = ["Pantelleria"]
+
+[[minoranza]]
+id = "galloitalico"
+nome = "Galloitalico"
+dove = "San Fratello e Acquedolci, Novara di Sicilia e Fondachelli-Fantina, Nicosia e Sperlinga, Piazza Armerina e Aidone."
+tratti = [
+  "Nel Medioevo, al tempo dei Normanni, arrivarono coloni dal Nord-ovest d'Italia, tra la Liguria e il Piemonte: in questi paesi si parla ancora una lingua venuta da lì, parente dei dialetti liguri e piemontesi.",
+  "A Nicosia *rresegösö* vuol dire rischioso: a Sassello, in Liguria, si dice *risigusu*.",
+  "Accanto al galloitalico si parla anche il siciliano del posto.",
+]
+comuni = [
+  "San Fratello", "Acquedolci", "Novara di Sicilia", "Fondachelli-Fantina", "Nicosia", "Sperlinga",
+  "Piazza Armerina", "Aidone",
+]
+tracce = ["San Piero Patti", "Montalbano Elicona", "Randazzo", "Ferla", "Buccheri", "Cassaro"]
+nota_tracce = "Tracce di galloitalico anche a San Piero Patti, Montalbano Elicona, Randazzo, Ferla, Buccheri e Cassaro."
+
+[[minoranza]]
+id = "arberesh"
+nome = "Arbëresh"
+dove = "Piana degli Albanesi, Santa Cristina Gela e Contessa Entellina, in provincia di Palermo."
+tratti = [
+  "Discendono dagli albanesi arrivati nel Quattrocento, e parlano ancora la loro lingua, l'arbëresh, insieme al siciliano.",
+  "I paesi hanno due nomi: Piana è *Hora e Arbëreshëvet*, Santa Cristina *Sëndahstina*, Contessa *Kuntisa*.",
+  "A Mezzojuso e a Palazzo Adriano la lingua si è persa, ma resta il rito bizantino.",
+]
+comuni = ["Piana degli Albanesi", "Santa Cristina Gela", "Contessa Entellina"]

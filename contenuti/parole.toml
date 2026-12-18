@@ -7,6 +7,9 @@
 #   significato  in italiano
 #   esempio      una frase in siciliano, e traduzione: la stessa frase in italiano
 #   origine      da dove viene la parola
+#   provenienza  facoltativo: la stessa cosa in tre o quattro parole, per la pagina iniziale
+#                (per esempio "dal catalano", "di origine incerta"); va d'accordo con la categoria:
+#                «verbo, dal catalano», «avverbio, legato all'arabo»
 #   varianti     facoltativo: altre forme o altre parole usate in qualche zona
 #
 # Le origini seguono: G. Ruffino e R. Sottile, «Parole migranti tra Oriente e Occidente»
@@ -22,6 +25,7 @@ significato = "Seccatura, fastidio; cosa o persona che dà noia."
 esempio = "Chi camurrìa, stu trafficu!"
 traduzione = "Che seccatura, questo traffico!"
 origine = "Di origine incerta. È una delle parole siciliane più conosciute anche fuori dall'isola, grazie ai romanzi di Andrea Camilleri."
+provenienza = "di origine incerta"
 
 [[parola]]
 id = "taliari"
@@ -31,6 +35,7 @@ significato = "Guardare."
 esempio = "Talìa cu c'è!"
 traduzione = "Guarda chi c'è!"
 origine = "Si sente dire che viene dall'arabo, ma per gli studiosi è arrivata probabilmente attraverso il catalano talaiar, «osservare, fare la guardia», che a sua volta l'aveva presa dall'arabo."
+provenienza = "probabilmente dal catalano"
 
 [[parola]]
 id = "ammucciari"
@@ -40,6 +45,7 @@ significato = "Nascondere."
 esempio = "Unni ammucciasti i chiavi?"
 traduzione = "Dove hai nascosto le chiavi?"
 origine = "Dall'antico francese dei Normanni muchier, «nascondere»."
+provenienza = "dal francese dei Normanni"
 
 [[parola]]
 id = "accattari"
@@ -49,6 +55,7 @@ significato = "Comprare."
 esempio = "Vaju a accattari u pani."
 traduzione = "Vado a comprare il pane."
 origine = "Dal francese dei Normanni acater; in francese di oggi si dice acheter."
+provenienza = "dal francese dei Normanni"
 
 [[parola]]
 id = "carusu"
@@ -58,6 +65,7 @@ significato = "Ragazzo."
 esempio = "Ddu carusu è spertu assai."
 traduzione = "Quel ragazzo è molto sveglio."
 origine = "Forse dal greco antico koûros, «ragazzo». Carusi si chiamavano anche i ragazzi che lavoravano nelle zolfare."
+provenienza = "forse dal greco antico"
 
 [[parola]]
 id = "babbiari"
@@ -67,6 +75,7 @@ significato = "Scherzare, prendere in giro."
 esempio = "Nun babbiari, dicu daveru!"
 traduzione = "Non scherzare, dico sul serio!"
 origine = "Dal greco antico babázō, «chiacchierare a vuoto»."
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "pistiari"
@@ -76,6 +85,7 @@ significato = "Mangiare, detto per scherzo."
 esempio = "Doppu u travagghiu, tutti a pistiari!"
 traduzione = "Dopo il lavoro, tutti a mangiare!"
 origine = "Dal greco antico esthíō, «mangiare»."
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "naca"
@@ -85,6 +95,7 @@ significato = "Culla."
 esempio = "U picciriddu dormi ntâ naca."
 traduzione = "Il bambino dorme nella culla."
 origine = "Dal greco antico nákē. Da naca vengono annacàri, «cullare», e annacàrisi, «dondolarsi», che a Palermo vuol dire anche «sbrigarsi»: annàcati!"
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "cirasa"
@@ -94,6 +105,7 @@ significato = "Ciliegia."
 esempio = "Na cirasa tira l'àutra."
 traduzione = "Una ciliegia tira l'altra."
 origine = "Dal greco antico kerasós, «ciliegio»."
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "grasta"
@@ -103,6 +115,7 @@ significato = "Vaso da fiori."
 esempio = "Annacqua i grasti ô balcuni."
 traduzione = "Annaffia i vasi sul balcone."
 origine = "Dal greco antico gástra, il vaso panciuto."
+provenienza = "dal greco antico"
 varianti = "Nel Trapanese si dice anche casirìa, una parola di origine araba."
 
 [[parola]]
@@ -113,6 +126,7 @@ significato = "Pane o dolce a forma di ciambella, come la cuddura cu l'ova di Pa
 esempio = "A Pasqua a nonna fa a cuddura cu l'ova."
 traduzione = "A Pasqua la nonna fa la cuddura con le uova."
 origine = "Dal greco antico kollýra, una piccola pagnotta."
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "tuppiari"
@@ -122,6 +136,7 @@ significato = "Bussare."
 esempio = "Cu è ca tuppìa a st'ura?"
 traduzione = "Chi bussa a quest'ora?"
 origine = "Dal greco antico týptō, «colpire»."
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "casentaru"
@@ -131,6 +146,7 @@ significato = "Lombrico."
 esempio = "Quannu chiovi, nèscinu i casèntari."
 traduzione = "Quando piove escono i lombrichi."
 origine = "Dal greco antico gês énteron: «l'intestino della terra»."
+provenienza = "dal greco antico"
 
 [[parola]]
 id = "gebbia"
@@ -140,6 +156,7 @@ significato = "Vasca di campagna dove si raccoglie l'acqua per irrigare."
 esempio = "D'estati i carusi si jittavanu ntâ gebbia."
 traduzione = "D'estate i ragazzi si tuffavano nella vasca."
 origine = "Dall'arabo ǵābiya, «vasca, cisterna»."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "giuggiulena"
@@ -149,6 +166,7 @@ significato = "Sesamo, e il torrone di sesamo."
 esempio = "U pani câ giuggiulena è u megghiu."
 traduzione = "Il pane col sesamo è il migliore."
 origine = "Dall'arabo ǵulǵulān, «sesamo»."
+provenienza = "dall'arabo"
 varianti = "Si dice anche juriulèna."
 
 [[parola]]
@@ -159,6 +177,7 @@ significato = "Il fiore degli agrumi: arancio, limone, mandarino."
 esempio = "A primavera si senti u ciauru dâ zàgara."
 traduzione = "In primavera si sente il profumo della zagara."
 origine = "Dall'arabo zahra, «fiore»."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "zibbibbu"
@@ -168,6 +187,7 @@ significato = "Il moscato d'Alessandria, un'uva dolce che si fa anche appassire.
 esempio = "A Pantelleria cu u zibbibbu si fa u passitu."
 traduzione = "A Pantelleria con lo zibibbo si fa il passito."
 origine = "Dall'arabo zabīb, «uva passa»."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "tabbutu"
@@ -177,6 +197,7 @@ significato = "Bara, cassa da morto."
 esempio = "Nun parrari di tabbuti a tavula!"
 traduzione = "Non parlare di bare a tavola!"
 origine = "Dall'arabo tābūt, «cassa». In italiano antico c'era anche ataùto."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "giarra"
@@ -186,6 +207,7 @@ significato = "Grande vaso di terracotta per l'olio."
 esempio = "L'ogghiu novu u misi ntâ giarra."
 traduzione = "L'olio nuovo l'ho messo nella giara."
 origine = "Dall'arabo ǧarra. È la giara della novella di Pirandello."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "burnia"
@@ -195,6 +217,7 @@ significato = "Vaso di terracotta smaltata per le conserve."
 esempio = "L'alivi cunzati stannu ntâ burnìa."
 traduzione = "Le olive condite stanno nel vaso."
 origine = "Dall'arabo burnīya."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "coffa"
@@ -204,6 +227,7 @@ significato = "Cesta, sporta intrecciata con le foglie della palma nana."
 esempio = "Pigghia a coffa e va' accatta a frutta."
 traduzione = "Prendi la cesta e vai a comprare la frutta."
 origine = "Dall'arabo quffa, «cesta»."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "sfincia"
@@ -213,6 +237,7 @@ significato = "Frittella morbida; a Palermo è anche il dolce di San Giuseppe, i
 esempio = "Pi San Giuseppi si mancianu i sfinci."
 traduzione = "Per San Giuseppe si mangiano le sfince."
 origine = "Dall'arabo isfanǧ."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "fastuca"
@@ -222,6 +247,7 @@ significato = "Pistacchio."
 esempio = "A fastuca di Bronti è canusciuta in tuttu u munnu."
 traduzione = "Il pistacchio di Bronte è conosciuto in tutto il mondo."
 origine = "Dall'arabo fustuq, «pistacchio»."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "custureri"
@@ -231,6 +257,7 @@ significato = "Sarto."
 esempio = "Purtai a giacca nô custureri."
 traduzione = "Ho portato la giacca dal sarto."
 origine = "Dall'antico francese cousturier, «sarto»."
+provenienza = "dall'antico francese"
 
 [[parola]]
 id = "racina"
@@ -240,6 +267,7 @@ significato = "Uva."
 esempio = "Â vinnigna si cogghi a racina."
 traduzione = "Alla vendemmia si raccoglie l'uva."
 origine = "Dal francese raisin, «uva»."
+provenienza = "dal francese"
 
 [[parola]]
 id = "muccaturi"
@@ -249,6 +277,7 @@ significato = "Fazzoletto."
 esempio = "Ti cadìu u muccaturi."
 traduzione = "Ti è caduto il fazzoletto."
 origine = "Dal catalano mocador, «fazzoletto»."
+provenienza = "dal catalano"
 
 [[parola]]
 id = "addunarisi"
@@ -258,6 +287,7 @@ significato = "Accorgersi."
 esempio = "Nun mi nn'addunai ca era tardu."
 traduzione = "Non mi sono accorto che era tardi."
 origine = "Dal catalano adonar-se, «accorgersi»."
+provenienza = "dal catalano"
 
 [[parola]]
 id = "affruntarisi"
@@ -267,6 +297,7 @@ significato = "Vergognarsi, provare imbarazzo."
 esempio = "M'affruntu a cantari davanti a tutti."
 traduzione = "Mi vergogno a cantare davanti a tutti."
 origine = "Dal catalano afrontar-se."
+provenienza = "dal catalano"
 
 [[parola]]
 id = "sparagnari"
@@ -276,6 +307,7 @@ significato = "Risparmiare."
 esempio = "Sparagnamu pi l'estati."
 traduzione = "Risparmiamo per l'estate."
 origine = "Da una parola germanica: l'antico alto tedesco sparen, come il tedesco di oggi."
+provenienza = "da una lingua germanica"
 
 [[parola]]
 id = "abbanniari"
@@ -285,6 +317,7 @@ significato = "Gridare la merce per venderla, come i venditori dei mercati."
 esempio = "Ô mercatu u pisciaru abbannìa u pisci friscu."
 traduzione = "Al mercato il pescivendolo grida il pesce fresco."
 origine = "Dal gotico bandwjan, «fare segnali, annunciare». Le grida dei venditori si chiamano abbanniàti."
+provenienza = "dal gotico"
 
 [[parola]]
 id = "vucceri"
@@ -294,6 +327,7 @@ significato = "Macellaio."
 esempio = "Va' nô vucceri e pigghia a carni."
 traduzione = "Vai dal macellaio e prendi la carne."
 origine = "Dall'antico francese bouchier. Dalla stessa famiglia di parole viene il nome della Vucciria, il mercato di Palermo che in origine era il mercato della carne."
+provenienza = "dall'antico francese"
 varianti = "Si dice anche buccèri."
 
 [[parola]]
@@ -304,6 +338,7 @@ significato = "Luglio."
 esempio = "A giugnettu fa un caudu ca nun si campa."
 traduzione = "A luglio fa un caldo che non si vive."
 origine = "Dall'antico francese juignet, cioè «piccolo giugno»: il mese che viene dopo giugno."
+provenienza = "dall'antico francese"
 
 [[parola]]
 id = "ammatula"
@@ -313,6 +348,7 @@ significato = "Invano, inutilmente."
 esempio = "Ammàtula ci parri, tantu nun t'ascuta."
 traduzione = "È inutile che gli parli, tanto non ti ascolta."
 origine = "Si collega all'arabo baṭṭāl, «inutile, fuori uso»."
+provenienza = "legato all'arabo"
 
 [[parola]]
 id = "mischinu"
@@ -322,6 +358,7 @@ significato = "Poverino, detto con compassione."
 esempio = "Mischinu, si fici mali!"
 traduzione = "Poverino, si è fatto male!"
 origine = "Dall'arabo miskīn, «povero». Viene da lì anche l'italiano meschino."
+provenienza = "dall'arabo"
 
 [[parola]]
 id = "babbaluciu"
@@ -331,3 +368,4 @@ significato = "Lumaca, chiocciola."
 esempio = "Pi Santa Rusulìa a Palermu si mancianu i babbaluci."
 traduzione = "Per Santa Rosalia a Palermo si mangiano le lumache."
 origine = "Probabilmente dall'arabo del Maghreb babūš, «lumaca»."
+provenienza = "probabilmente dall'arabo"

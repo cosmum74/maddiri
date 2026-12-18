@@ -297,6 +297,11 @@ function statisticheHtml() {
     </div>`;
 }
 
+/** Gli id dei proverbi del gioco di oggi: la pagina iniziale non li mostra, per non svelarli. */
+export function proverbiDelGiorno(dati, data) {
+  return delGiorno(dati.proverbi, dati.lancio, data, SEME, PER_PARTITA).ids;
+}
+
 if (radice) {
   avvia().catch((errore) => {
     console.error(errore);

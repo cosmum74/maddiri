@@ -19,6 +19,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+import mappa_dialetti
+
 RADICE = Path(__file__).resolve().parent.parent
 PUBBLICO = RADICE / "public"
 ID_VALIDO = re.compile(r"^[a-z0-9]{1,24}$")
@@ -349,7 +351,8 @@ def _elenco(nome_file: str, chiave: str, campi: tuple[str, ...], facoltativi: tu
 
 def carica_parole(sito: dict) -> list[dict]:
     parole = [p for p, _ in _elenco("parole.toml", "parola",
-                                    ("parola", "categoria", "significato", "esempio", "traduzione", "origine"), ("varianti",))]
+                                    ("parola", "categoria", "significato", "esempio", "traduzione", "origine"),
+                                    ("varianti", "provenienza"))]
     if not parole:
         errore("contenuti/parole.toml non contiene parole")
     (PUBBLICO / "dati" / "parole.json").write_text(json.dumps(
@@ -474,7 +477,7 @@ class Pagine:
 <meta property="og:description" content="{e(descrizione)}">
 <meta property="og:image" content="{e(s['url'].rstrip('/'))}/static/condivisione.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fbefda" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1d26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{l('static/icona.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{l('static/icone/apple-touch-icon.png')}">
@@ -573,7 +576,7 @@ class Pagine:
     <p class="home-occhiello" lang="scn">A Sicilia, paisi pi paisi</p>
     <h1 class="home-titolo" lang="scn">A Sicilia, comu a canusci tu.</h1>
     <p class="home-eroe-frase">Parole, luoghi, ricordi e proverbi: giochi e mappe sul siciliano di tutti i giorni. Si comincia da {e(s['quiz_nome'])}, il quiz che indovina il tuo paese da come parli.</p>
-    <p class="bottoni"><a class="bottone" href="#giochi">Jucamu?</a> <a class="bottone secondario" href="{l('mappe/')}">Le mappe</a></p>
+    <p class="bottoni"><a class="bottone grande" href="#giochi">Jucamu?</a> <a class="bottone secondario grande" href="{l('mappe/')}">Le mappe</a></p>
   </div>
   {self.isola_maioliche()}
 </section>
@@ -602,6 +605,12 @@ class Pagine:
   <div class="home-mappe-testo">
     <h2 id="titolo-mappe" lang="scn">Un'isola, mille parole</h2>
     <p>Ogni risposta al quiz finisce su una mappa, comune per comune. Più si gioca, più la mappa diventa precisa.</p>
+    <p class="home-mappe-numeri" data-numeri-home hidden></p>
+    <a class="dl-invito" href="{l('mappe/dialetti/')}">
+      {self.mappa_dialetti_piccola()}
+      <span class="dl-invito-testo"><span class="dl-invito-titolo">La mappa dei dialetti</span>
+      Dove si parla palermitano, catanese, messinese… e come si riconoscono.</span>
+    </a>
     <ul class="home-tessere">{mappe}</ul>
     <p><a class="freccia" href="{l('mappe/')}">Tutte le mappe</a></p>
   </div>
@@ -614,7 +623,7 @@ class Pagine:
     <p>Conosci una parola, un proverbio o un modo di dire che rischia di andare perduto? Aiutaci a conservarlo: dopo una lettura compare sul sito, e i più belli diventano la parola del giorno o entrano nel gioco dei proverbi.</p>
     <p><a class="bottone secondario" href="{l('cunta/')}">Racconta una parola</a></p>
   </div>
-  <div class="home-numeri" data-numeri-home hidden></div>
+  <figure class="home-vetrina" data-vetrina hidden></figure>
 </section>
 """
         self.pagina("", f"{s['nome']}: giochi e mappe sul siciliano",
@@ -683,7 +692,7 @@ class Pagine:
                 continue
             citta, dx, dy, ancora = posti[zona]
             c = perno[citta]
-            segni.append(f'<circle cx="{c["x"]}" cy="{c["y"]}" r="34"/>')
+            segni.append(f'<circle cx="{c["x"]}" cy="{c["y"]}" r="40"/>')
             parole.append(f'<text x="{c["x"] + dx}" y="{c["y"] + dy}" text-anchor="{ancora}">{html.escape(o["testo"])}</text>')
             etichette.append(f'{html.escape(o["testo"])} ({html.escape(citta)})')
         descrizione = "Mappa della Sicilia con i nomi siciliani della trottola: " + ", ".join(etichette) + "."
@@ -905,7 +914,12 @@ class Pagine:
         corpo = f"""
 <section class="sezione">
   <h1>Le mappe del siciliano</h1>
-  <p>Ogni domanda del quiz ha la sua mappa: per ogni comune mostriamo la risposta più data da chi ci è cresciuto. Le mappe si aggiornano da sole a ogni partita.</p>
+  <a class="dl-invito" href="{self.link("mappe/", "mappe/dialetti/")}">
+    {self.mappa_dialetti_piccola()}
+    <span class="dl-invito-testo"><span class="dl-invito-titolo">La mappa dei dialetti</span>
+    Palermitano, catanese, messinese, nisseno-ennese e le altre parlate: dove si parlano e come si riconoscono.</span>
+  </a>
+  <p>Ogni domanda del quiz ha poi la sua mappa: per ogni comune mostriamo la risposta più data da chi ci è cresciuto. Le mappe si aggiornano da sole a ogni partita.</p>
   <h2>Le venti domande del quiz</h2>
   <ul class="elenco-mappe">{elenco('base')}</ul>
   <h2>Le domande extra</h2>
@@ -935,6 +949,223 @@ class Pagine:
             self.pagina(percorso, d["titolo"],
                         f"{d['spiegazione']} La mappa comune per comune, costruita con le risposte dei siciliani.",
                         corpo, "mappe", "pagina-mappa")
+
+    def geometria_dialetti(self) -> dict:
+        """Aree di contenuti/dialetti.toml con i loro contorni (calcolati una volta sola)."""
+        if hasattr(self, "_dialetti"):
+            return self._dialetti
+        comuni = self.dati_paisi["comuni"]
+        geo = json.loads((PUBBLICO / "dati" / "mappa.json").read_text(encoding="utf-8"))
+        dati, area_di = mappa_dialetti.leggi(RADICE / "contenuti" / "dialetti.toml", comuni)
+        # le Pelagie stanno spostate in un riquadro e la classificazione non le considera
+        fuori = {c["id"] for c in comuni if c["nome"] == "Lampedusa e Linosa"}
+        area_di = {k: v for k, v in area_di.items() if k not in fuori}
+        mappa = mappa_dialetti.Mappa({k: v for k, v in geo["comuni"].items() if k not in fuori})
+        contorni = {}
+        for a in dati["area"]:
+            gruppo = {k for k, v in area_di.items() if v == a["id"]}
+            if gruppo:
+                contorni[a["id"]] = mappa.unisci(gruppo)
+        self._dialetti = {"dati": dati, "area_di": area_di, "mappa": mappa, "contorni": contorni, "geo": geo}
+        return self._dialetti
+
+    def mappa_dialetti_piccola(self) -> str:
+        """La mappa dei dialetti in miniatura (solo colori, isola maggiore), per i link alla pagina."""
+        g = self.geometria_dialetti()
+        pezzi = []
+        for a in g["dati"]["area"]:
+            percorso_area = ""
+            for anello in g["contorni"].get(a["id"], []):
+                if abs(mappa_dialetti.superficie(anello)) < 40_000:
+                    continue  # isole e pezzetti: in miniatura non si vedono
+                x0, y0 = anello[0]
+                k = max(range(len(anello)), key=lambda i: (anello[i][0] - x0) ** 2 + (anello[i][1] - y0) ** 2)
+                semplice = _rdp(anello[:k + 1], 9)[:-1] + _rdp(anello[k:] + [anello[0]], 9)[:-1]
+                if len(semplice) >= 3:
+                    percorso_area += "M" + " ".join(f"{x} {y}" for x, y in semplice) + "z"
+            if percorso_area:
+                pezzi.append(f'<path class="dl-area" style="--chiaro:{a["colore"]};--scuro:{a["colore_scuro"]}" '
+                             f'd="{percorso_area}"/>')
+        numeri = [int(n) for n in re.findall(r"\d+", self.dati_paisi["sagoma"])]
+        xs, ys = numeri[0::2], numeri[1::2]
+        x0, y0 = min(xs) - 20, min(ys) - 20
+        return (f'<svg class="dl-piccola" viewBox="{x0} {y0} {max(xs) - x0 + 20} {max(ys) - y0 + 20}" '
+                f'aria-hidden="true" focusable="false">{"".join(pezzi)}'
+                f'<path class="dl-piccola-costa" d="{self.dati_paisi["sagoma"]}"/></svg>')
+
+    def dialetti(self) -> None:
+        """La mappa dei dialetti: aree da contenuti/dialetti.toml, disegnate unendo i confini dei comuni."""
+        e = html.escape
+        percorso = "mappe/dialetti/"
+        l = lambda a: self.link(percorso, a)  # noqa: E731
+        comuni = self.dati_paisi["comuni"]
+        g = self.geometria_dialetti()
+        dati, area_di, mappa, geo = g["dati"], g["area_di"], g["mappa"], g["geo"]
+        per_nome = {c["nome"]: c for c in comuni}
+        aree = dati["area"]
+        famiglie = dati["famiglia"]
+        per_famiglia = {f["id"]: [a for a in aree if a["famiglia"] == f["id"]] for f in famiglie}
+        metafonetiche = {a["id"] for a in aree if a.get("metafonesi")}
+        scrivi = mappa_dialetti.scrivi_percorso
+
+        def corsivo(testo: str, lingua: str | None = "scn") -> str:
+            attributo = f' lang="{lingua}"' if lingua else ""
+            return re.sub(r"\*([^*]+)\*", rf"<i{attributo}>\1</i>", e(testo))
+
+        def colori(a: dict) -> str:
+            return f'style="--chiaro:{a["colore"]};--scuro:{a["colore_scuro"]}"'
+
+        # le aree, i confini tra le aree, la linea della metafonesi e la costa
+        disegno = []
+        for a in aree:
+            anelli = g["contorni"].get(a["id"])
+            if not anelli:
+                continue
+            if "etichetta" not in a:
+                a["etichetta"] = [round(v) for v in mappa_dialetti.centro_visivo(anelli)]
+            disegno.append(f'<path class="dl-area" data-area="{e(a["id"])}" {colori(a)} d="{scrivi(anelli, True)}"/>')
+        confini = scrivi(mappa.confini(area_di, lambda x, y: x != y), False)
+        metafonesi = scrivi(mappa.confini(area_di, lambda x, y: (x in metafonetiche) != (y in metafonetiche)), False)
+        costa = scrivi(mappa.unisci(set(area_di)), True)
+        minoranze = []
+        for m in dati.get("minoranza", []):
+            for chiave, classe in (("comuni", ""), ("tracce", " tracce")):
+                gruppo = {per_nome[n]["id"] for n in m.get(chiave, [])}
+                if gruppo:
+                    minoranze.append(f'<path class="dl-minoranza dl-{e(m["id"])}{classe}" data-minoranza="{e(m["id"])}" '
+                                     f'd="{scrivi(mappa.unisci(gruppo), True)}"/>')
+        capoluoghi = ["Palermo", "Trapani", "Agrigento", "Caltanissetta", "Enna", "Catania", "Messina", "Siracusa", "Ragusa"]
+        citta = "".join(
+            f'<circle cx="{per_nome[n]["x"]}" cy="{per_nome[n]["y"]}" r="11"/>'
+            f'<text x="{per_nome[n]["x"] + 22}" y="{per_nome[n]["y"] + 14}">{e(n)}</text>' for n in capoluoghi)
+        etichette = []
+        for a in aree:
+            if "etichetta" not in a:
+                continue
+            x, y = a["etichetta"]
+            righe = a.get("righe", [a["nome"]])
+            primo = -0.5 * (len(righe) - 1) * 1.05
+            pezzi = "".join(f'<tspan x="{x}" dy="{primo if i == 0 else 1.05:.2f}em">{e(r)}</tspan>' for i, r in enumerate(righe))
+            ancora = a.get("ancora", "middle")
+            etichette.append(f'<text class="dl-etichetta" data-area="{e(a["id"])}" x="{x}" y="{y}" '
+                             f'text-anchor="{e(ancora)}" dominant-baseline="middle">{pezzi}</text>')
+        x0, y0, larghezza, altezza = geo["viewBox"]
+        svg = f"""<svg class="dl-svg" data-scelta="" viewBox="{x0} {y0} {larghezza} {altezza}" role="img" aria-labelledby="dl-svg-titolo">
+      <title id="dl-svg-titolo">Mappa delle aree dialettali della Sicilia: {e(", ".join(a["nome"] for a in aree))}. A puntini i paesi galloitalici, a righe quelli arbëreshë.</title>
+      <defs>
+        <pattern id="dl-puntini" class="dl-motivo" patternUnits="userSpaceOnUse" width="18" height="18"><circle cx="9" cy="9" r="4"/></pattern>
+        <pattern id="dl-puntini-radi" class="dl-motivo" patternUnits="userSpaceOnUse" width="26" height="26"><circle cx="13" cy="13" r="3.4"/></pattern>
+        <pattern id="dl-righe" class="dl-motivo" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(45)"><rect width="6" height="16"/></pattern>
+      </defs>
+      <path class="dl-ombra" d="{costa}" transform="translate(18 18)"/>
+      <path class="dl-terra" d="{costa}"/>
+      <g class="dl-aree">{"".join(disegno)}</g>
+      <path class="dl-confini" d="{confini}"/>
+      <path class="dl-metafonesi" d="{metafonesi}"/>
+      <g class="dl-minoranze">{"".join(minoranze)}</g>
+      <path class="dl-costa" d="{costa}"/>
+      <g class="dl-citta" aria-hidden="true">{citta}</g>
+      <g class="dl-etichette" aria-hidden="true">{"".join(etichette)}</g>
+    </svg>"""
+
+        # la legenda, divisa per famiglie
+        def voce(a: dict, classe: str = "dl-campione") -> str:
+            return (f'<li><a class="dl-voce" href="#{e(a["id"])}" data-area="{e(a["id"])}">'
+                    f'<span class="{classe}" {colori(a)}></span>{e(a["nome"])}</a></li>')
+
+        gruppi = "".join(
+            f'<div class="dl-gruppo"><p class="dl-gruppo-nome">{e(f["nome"])}</p><p class="dl-gruppo-testo">{corsivo(f["testo"])}</p><ul>'
+            + "".join(voce(a) for a in per_famiglia[f["id"]]) + "</ul></div>"
+            for f in famiglie if per_famiglia[f["id"]])
+        motivi = {"galloitalico": "dl-campione dl-campione-puntini", "arberesh": "dl-campione dl-campione-righe"}
+        if dati.get("minoranza"):
+            gruppi += ('<div class="dl-gruppo"><p class="dl-gruppo-nome">Le minoranze</p>'
+                       '<p class="dl-gruppo-testo">Paesi dove, accanto al siciliano, si parla un\'altra lingua.</p><ul>' + "".join(
+                f'<li><a class="dl-voce" href="#{e(m["id"])}" data-area="{e(m["id"])}">'
+                f'<span class="{motivi.get(m["id"], "dl-campione dl-campione-puntini")}"></span>{e(m["nome"])}</a></li>'
+                for m in dati["minoranza"]) + "</ul></div>")
+        legenda = f'<nav class="dl-legenda" aria-label="Le aree della mappa">{gruppi}<p class="dl-linea"><span class="dl-campione-linea"></span>Dentro la linea tratteggiata c\'è la metafonesi</p></nav>'
+
+        # le schede: tutte visibili senza JavaScript, una alla volta con JavaScript
+        titoli = {d["id"]: d["titolo"] for d in self.domande}
+        per_id_famiglia = {f["id"]: f for f in famiglie}
+
+        def scheda(voce_: dict, sopra: str, minoranza: bool = False) -> str:
+            lingua = None if minoranza else "scn"
+            tratti = "".join(f"<li>{corsivo(t_, lingua)}</li>" for t_ in voce_.get("tratti", []))
+            parole = voce_.get("parole", [])
+            mappe_ = [m for m in voce_.get("mappe", []) if m in titoli]
+            altro = (f'<h3>Parole da qui</h3><ul class="dl-parole">{"".join(f"<li>{corsivo(p_)}</li>" for p_ in parole)}</ul>'
+                     if parole else "")
+            if mappe_:
+                altro += ('<h3>Sulle mappe del quiz</h3><ul class="dl-link">' + "".join(
+                    f'<li><a href="{l("mappe/" + m + "/")}">{e(titoli[m])}</a></li>' for m in mappe_) + "</ul>")
+            if voce_.get("nota_tracce"):
+                altro += f'<p class="nota">{e(voce_["nota_tracce"])}</p>'
+            return (f'<article class="dl-scheda" id="{e(voce_["id"])}" data-area="{e(voce_["id"])}" tabindex="-1" '
+                    f'aria-labelledby="dl-t-{e(voce_["id"])}">'
+                    f'<p class="dl-sopra">{sopra}</p>'
+                    f'<h2 id="dl-t-{e(voce_["id"])}">{e(voce_["nome"])}</h2>'
+                    f'<p class="dl-dove">{e(voce_["dove"])}</p>'
+                    f'<h3>Come si riconosce</h3><ul class="dl-tratti">{tratti}</ul>{altro}</article>')
+
+        schede = "".join(
+            scheda(a, f'<span class="dl-campione" {colori(a)}></span>{e(per_id_famiglia[a["famiglia"]]["nome"])}')
+            for a in aree)
+        schede += "".join(
+            scheda(m, f'<span class="{motivi.get(m["id"], "dl-campione dl-campione-puntini")}"></span>Minoranza linguistica',
+                   minoranza=True) for m in dati.get("minoranza", []))
+
+        corpo = f"""
+<article class="dl-pagina">
+  <p class="briciole"><a href="{l('mappe/')}">Le mappe</a></p>
+  <h1>La mappa dei dialetti siciliani</h1>
+  <p class="dl-attacco">Il siciliano cambia da un paese all'altro, ma non a caso: i linguisti lo dividono in tre grandi famiglie, occidentale, centrale e orientale, a seconda di come si comportano le vocali. Tocca un'area per scoprire come si riconosce, o cerca il tuo paese.</p>
+  <div class="dl-vista">
+    <figure class="dl-mappa">
+      {svg}
+      <p class="dl-fumetto" data-fumetto hidden></p>
+    </figure>
+    <div class="dl-pannello">
+      <div class="campo cerca dl-cerca" data-cerca hidden>
+        <label for="dl-comune">Trova il tuo paese</label>
+        <input id="dl-comune" type="text" autocomplete="off" spellcheck="false" role="combobox"
+          aria-autocomplete="list" aria-expanded="false" aria-controls="dl-lista" placeholder="Scrivi il nome del comune">
+        <ul id="dl-lista" class="suggerimenti" role="listbox" hidden></ul>
+      </div>
+      <p class="dl-esito" data-esito aria-live="polite"></p>
+      <div class="dl-schede" data-schede>
+        <section class="dl-scheda dl-benvenuto" data-area="" aria-labelledby="dl-t-inizio">
+          <h2 id="dl-t-inizio" lang="scn">Di unni si?</h2>
+          <p>Scegli un'area sulla mappa o nella legenda per vedere dove si parla e come si riconosce.</p>
+          <p class="nota">Ogni colore è un'area; i colori simili stanno nella stessa famiglia.</p>
+        </section>
+        {schede}
+      </div>
+    </div>
+  </div>
+  {legenda}
+  <section class="dl-spiegazione" aria-labelledby="dl-t-perche">
+    <h2 id="dl-t-perche">Perché tre famiglie</h2>
+    <p>Tutto si vede in una parola: <i lang="scn">bonu</i>. Al centro dell'isola e nel sud-est, se la parola finisce in <i>-u</i> o in <i>-i</i>, la vocale accentata si apre: <i lang="scn">buonu</i> e <i lang="scn">buoni</i>, ma al femminile resta <i lang="scn">bona</i>. Lo stesso succede a <i lang="scn">beddu</i>, che diventa <i lang="scn">bieddu</i>. I linguisti la chiamano metafonesi, e nel 1950 Giorgio Piccitto la usò per dividere il siciliano: c'è al centro e nel sud-est, manca a ovest e sulla costa orientale, da Messina a Siracusa. Sulla mappa la linea tratteggiata racchiude le aree dove c'è.</p>
+    <p>Palermo fa storia a sé: lì le vocali si aprono sempre, anche al femminile, e si dice <i lang="scn">bieddu</i> ma anche <i lang="scn">biedda</i>.</p>
+    <p>Poi ci sono due isole linguistiche: i paesi galloitalici, dove si parla una lingua arrivata dal Nord nel Medioevo, e quelli arbëreshë, dove si parla albanese. Sulla mappa sono a puntini e a righe.</p>
+    <p>I confini però sono sfumati: tra un'area e l'altra le parlate si mescolano, e ogni paese ha i suoi modi di dire. La mappa mostra le grandi linee, comune per comune; mancano Lampedusa e Linosa, che questa classificazione non considera.</p>
+    <p><a class="bottone" href="{l(PERCORSO_QUIZ)}">E tu comu parri? Fai il quiz</a></p>
+  </section>
+  <section class="dl-fonti" aria-labelledby="dl-t-fonti">
+    <h2 id="dl-t-fonti">Fonti</h2>
+    <p>La divisione in aree è quella di Giorgio Piccitto (1950), come la riassume Giovanni Ruffino in <a href="https://www.csfls.it/res/wp-content/uploads/2020/03/Ruffino-PBS-5-2018-Introduzione-allo-studio-della-Sicilia-linguistica.pdf"><i>Introduzione allo studio della Sicilia linguistica</i></a> (Centro di studi filologici e linguistici siciliani, 2018); i confini delle aree con la metafonesi seguono le linee tracciate da Piccitto. I paesi galloitalici sono quelli del progetto <a href="https://gallosiciliani.unict.it/">Galloitalici di Sicilia</a> dell'Università di Catania. Gli esempi vengono da questi lavori e da altri studi sulle parlate dell'isola, tra cui quelli di Silvio Cruschina sulla classificazione dei dialetti e di Giuseppe Brincat sul pantesco. Confini dei comuni: ISTAT 2025.</p>
+  </section>
+</article>
+"""
+        self.pagina(percorso, "La mappa dei dialetti siciliani",
+                    "Palermitano, catanese, messinese, nisseno-ennese e le altre parlate della Sicilia su una mappa, "
+                    "comune per comune: dove si parlano e come si riconoscono.", corpo, "dialetti", "pagina-dialetti")
+        (PUBBLICO / "dati" / "dialetti.json").write_text(json.dumps(
+            {"aree": area_di, "nomi": {a["id"]: a["nome"] for a in aree},
+             "minoranze": {per_nome[n]["id"]: m["id"] for m in dati.get("minoranza", []) for n in m.get("comuni", [])}},
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     def info(self) -> None:
         e = html.escape
@@ -979,6 +1210,7 @@ class Pagine:
     <li>Immagini e mappe di {e(self.sito['paisi_nome'])}: Google Maps e Google Street View, mostrate con gli strumenti ufficiali di Google.</li>
     <li>Popolazione, altitudine, abitanti, patroni e nomi in siciliano dei comuni: Wikidata, licenza CC0.</li>
     <li>Le zone usate per la stima iniziale seguono la classificazione dei dialetti siciliani di Giorgio Piccitto, ripresa negli studi successivi; le singole varianti vengono da lavori di dialettologia e da cataloghi dei beni etnografici della Regione.</li>
+    <li>La <a href="{self.link('info/', 'mappe/dialetti/')}">mappa dei dialetti</a> segue la classificazione di Giorgio Piccitto come la riassume Giovanni Ruffino (<i>Introduzione allo studio della Sicilia linguistica</i>, Centro di studi filologici e linguistici siciliani, 2018); le fonti degli esempi sono in fondo alla pagina.</li>
     <li>I conteggi delle risposte, anonimi e aggregati per comune, sono pubblici: chiunque può usarli citando la fonte.</li>
     <li>Origini delle parole del giorno: Giovanni Ruffino e Roberto Sottile, <i>Parole migranti tra Oriente e Occidente</i>, Centro di studi filologici e linguistici siciliani, 2015, per le parole venute dall'arabo; per le altre, le sezioni sul lessico della voce «Sicilian language» di Wikipedia.</li>
     <li>Proverbi: molti vengono dall'indagine di Rossana Sidoti sui proverbi siciliani ancora in uso («The popular Sicilian proverbs in use today», <i>Paremia</i> 29, 2019), gli altri sono tra i più conosciuti della tradizione raccolta da Giuseppe Pitrè.</li>
@@ -1018,8 +1250,8 @@ class Pagine:
             "start_url": "./",
             "scope": "./",
             "display": "standalone",
-            "background_color": "#f6f0e4",
-            "theme_color": "#294d65",
+            "background_color": "#fbefda",
+            "theme_color": "#16609a",
             "icons": [
                 {"src": "static/icone/icona-192.png", "sizes": "192x192", "type": "image/png"},
                 {"src": "static/icone/icona-512.png", "sizes": "512x512", "type": "image/png"},
@@ -1031,7 +1263,7 @@ class Pagine:
     def sitemap(self) -> None:
         base = self.sito["url"].rstrip("/")
         percorsi = (["", PERCORSO_QUIZ, PERCORSO_PAISI, "quannu/", PERCORSO_MUTTU, "parola/", "sapivi/", "numeri/", "cunta/",
-                     "mappe/", "info/"] + [f"mappe/{d['id']}/" for d in self.domande])
+                     "mappe/", "mappe/dialetti/", "info/"] + [f"mappe/{d['id']}/" for d in self.domande])
         voci = "".join(f"<url><loc>{base}/{p}</loc></url>" for p in percorsi)
         (PUBBLICO / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -1061,6 +1293,7 @@ def main() -> None:
     pagine.cunta()
     pagine.gestione()
     pagine.mappe()
+    pagine.dialetti()
     pagine.info()
     pagine.non_trovata()
     pagine.manifest()
