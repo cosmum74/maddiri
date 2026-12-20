@@ -3,7 +3,6 @@
 - public/static/icone/*.png        icone per chi aggiunge il sito alla schermata Home
 Uso: python3 strumenti/immagine_condivisione.py   (con --senza-icone rifà solo l'anteprima dei link)
 """
-import json
 import subprocess
 import sys
 import tempfile

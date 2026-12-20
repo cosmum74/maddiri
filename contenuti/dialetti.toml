@@ -20,6 +20,10 @@
 # in coordinate della mappa) e "righe" (il nome spezzato su più righe), poi i testi della scheda.
 # Nei testi, le parole tra asterischi vanno in corsivo: *càinni*.
 #
+# Le parlate locali ([[parlata]] in fondo) sono i nomi scritti in piccolo accanto ai paesi: ogni paese ha
+# la sua parlata, qui ci sono quelle con tratti propri o più conosciute. "lato" dice dove scrivere il nome
+# rispetto al punto (destra, sinistra, sopra, sotto); "nota" (facoltativa) compare nella scheda dell'area.
+#
 # Dopo una modifica: python3 strumenti/genera_sito.py
 
 [province]
@@ -202,7 +206,7 @@ comuni = ["Gela", "Niscemi", "Troina", "Regalbuto", "Centuripe", "Catenanuova"]
 
 [[area]]
 id = "messinese"
-etichetta = [2470, 805]
+etichetta = [2735, 778]
 colore = "#cf7785"
 colore_scuro = "#823b4f"
 nome = "Messinese"
@@ -273,3 +277,85 @@ tratti = [
   "A Mezzojuso e a Palazzo Adriano la lingua si è persa, ma resta il rito bizantino.",
 ]
 comuni = ["Piana degli Albanesi", "Santa Cristina Gela", "Contessa Entellina"]
+
+[[parlata]]
+nome = "mazarese"
+comune = "Mazara del Vallo"
+
+[[parlata]]
+nome = "egadino"
+comune = "Favignana"
+lato = "sotto"
+
+[[parlata]]
+nome = "partinicese"
+comune = "Partinico"
+
+[[parlata]]
+nome = "corleonese"
+comune = "Corleone"
+
+[[parlata]]
+nome = "canicattinese"
+comune = "Canicattì"
+lato = "sopra"
+
+[[parlata]]
+nome = "palmese"
+comune = "Palma di Montechiaro"
+lato = "sinistra"
+
+[[parlata]]
+nome = "licatese"
+comune = "Licata"
+
+[[parlata]]
+nome = "gelese"
+comune = "Gela"
+
+[[parlata]]
+nome = "caltagironese"
+comune = "Caltagirone"
+nota = "a Caltagirone la metafonesi è più debole e si sentono tracce di ligure"
+
+[[parlata]]
+nome = "brontese"
+comune = "Bronte"
+nota = "a Bronte resiste *bellu*, con la l, dove quasi ovunque si dice *beddu*"
+
+[[parlata]]
+nome = "lentinese"
+comune = "Lentini"
+lato = "sopra"
+
+[[parlata]]
+nome = "ferlese"
+comune = "Ferla"
+
+[[parlata]]
+nome = "modicano"
+comune = "Modica"
+lato = "sinistra"
+
+[[parlata]]
+nome = "sanfratellano"
+comune = "San Fratello"
+lato = "sopra"
+
+[[parlata]]
+nome = "novarese"
+comune = "Novara di Sicilia"
+lato = "sotto"
+
+[[parlata]]
+nome = "nicosiano"
+comune = "Nicosia"
+
+[[parlata]]
+nome = "piazzese"
+comune = "Piazza Armerina"
+lato = "sinistra"
+
+[[parlata]]
+nome = "aidonese"
+comune = "Aidone"

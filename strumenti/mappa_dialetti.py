@@ -175,12 +175,50 @@ def punto_dentro(punto: Punto, anello: list[Punto]) -> bool:
     return dentro
 
 
+COLORE = re.compile(r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?")
+
+
+def campi_mancanti(dati: dict) -> list[str]:
+    """Controlla che ogni voce di dialetti.toml abbia i campi che servono, con un messaggio chiaro."""
+    errori = [f"manca la sezione [{s}]" if s == "province" else f"manca almeno un [[{s}]]"
+              for s in ("famiglia", "area", "province") if s not in dati]
+
+    def manca(sezione: str, voce: dict, campi: tuple[str, ...]) -> None:
+        chi = voce.get("id") or voce.get("nome") or "senza nome"
+        errori.extend(f"{sezione} {chi}: manca «{c}»" for c in campi if c not in voce)
+
+    for f in dati.get("famiglia", []):
+        manca("famiglia", f, ("id", "nome"))
+    famiglie = {f.get("id") for f in dati.get("famiglia", [])}
+    visti: set[str] = set()
+    for a in dati.get("area", []):
+        manca("area", a, ("id", "nome", "famiglia", "colore", "colore_scuro", "etichetta"))
+        if a.get("id") in visti:
+            errori.append(f"area {a['id']}: c'è due volte")
+        visti.add(a.get("id"))
+        if "famiglia" in a and a["famiglia"] not in famiglie:
+            errori.append(f"area {a.get('id')}: famiglia «{a['famiglia']}» sconosciuta")
+        for campo in ("colore", "colore_scuro"):
+            if campo in a and not COLORE.fullmatch(str(a[campo])):
+                errori.append(f"area {a.get('id')}: {campo} «{a[campo]}» non è un colore come \"#85c4ef\"")
+        posto = a.get("etichetta", [0, 0])
+        if not (isinstance(posto, list) and len(posto) == 2 and all(isinstance(n, (int, float)) for n in posto)):
+            errori.append(f"area {a.get('id')}: etichetta deve essere [x, y], per esempio [720, 1075]")
+    for m in dati.get("minoranza", []):
+        manca("minoranza", m, ("id", "nome"))
+    for p in dati.get("parlata", []):
+        manca("parlata", p, ("nome", "comune"))
+    return errori
+
+
 def leggi(file: Path, comuni: list[dict]) -> tuple[dict, dict[str, str]]:
     """Legge il file delle aree e restituisce (dati, area di ogni comune per codice ISTAT)."""
     dati = tomllib.loads(file.read_text(encoding="utf-8"))
     per_nome = {c["nome"]: c for c in comuni}
+    errori = campi_mancanti(dati)
+    if errori:
+        raise SystemExit("Errori in contenuti/dialetti.toml:\n  " + "\n  ".join(errori))
     aree = {a["id"] for a in dati["area"]}
-    errori = []
     for prov, area in dati["province"].items():
         if area not in aree:
             errori.append(f"[province] {prov}: area «{area}» sconosciuta")
@@ -197,6 +235,11 @@ def leggi(file: Path, comuni: list[dict]) -> tuple[dict, dict[str, str]]:
         for nome in m.get("comuni", []) + m.get("tracce", []):
             if nome not in per_nome:
                 errori.append(f"minoranza {m['id']}: comune «{nome}» sconosciuto")
+    for p in dati.get("parlata", []):
+        if p.get("comune") not in per_nome:
+            errori.append(f"parlata {p.get('nome')}: comune «{p.get('comune')}» sconosciuto")
+        if p.get("lato", "destra") not in ("destra", "sinistra", "sopra", "sotto"):
+            errori.append(f"parlata {p.get('nome')}: lato «{p.get('lato')}» (vale destra, sinistra, sopra o sotto)")
     if errori:
         raise SystemExit("Errori in contenuti/dialetti.toml:\n  " + "\n  ".join(errori))
     area_di = {c["id"]: assegnate.get(c["nome"], dati["province"][c["prov"]]) for c in comuni}

@@ -3788,6 +3788,9 @@ main > .dl-pagina,
 
 .dl-area {
   fill: var(--colore);
+  stroke: transparent; /* come per i comuni, più sotto */
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
   cursor: pointer;
   transition: opacity 0.25s ease;
 }
@@ -3857,6 +3860,11 @@ main > .dl-pagina,
 
 .dl-comune {
   fill: transparent;
+  /* un bordo invisibile chiude le fessure tra un comune e l'altro: un tocco proprio sul confine
+     finirebbe sulla mappa intera e non sceglierebbe niente */
+  stroke: transparent;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
   cursor: pointer;
 }
 
@@ -3956,6 +3964,35 @@ main > .dl-pagina,
   stroke-linejoin: round;
 }
 
+/* le parlate locali: punto vuoto e nome in minuscolo, per non confonderle con le città */
+.dl-locali {
+  pointer-events: none;
+}
+
+.dl-locale {
+  transition: opacity 0.25s ease;
+}
+
+.dl-locale circle {
+  fill: var(--carta);
+  stroke: var(--inchiostro);
+  stroke-width: 4;
+}
+
+.dl-locale text {
+  font: 650 44px var(--testo);
+  fill: var(--inchiostro);
+  paint-order: stroke;
+  stroke: var(--carta);
+  stroke-opacity: 0.85;
+  stroke-width: 10px;
+  stroke-linejoin: round;
+}
+
+.dl-svg:not([data-scelta=""]) .dl-locale:not(.scelta) {
+  opacity: 0.35;
+}
+
 .dl-etichette {
   pointer-events: none;
 }
@@ -3984,6 +4021,25 @@ main > .dl-pagina,
 
   .dl-citta {
     display: none;
+  }
+
+  /* sul telefono le parlate locali compaiono solo nell'area scelta */
+  .dl-locale {
+    display: none;
+  }
+
+  .dl-locale.scelta {
+    display: inline;
+  }
+
+  .dl-locale text {
+    font-size: 56px;
+    stroke-width: 12px;
+  }
+
+  .dl-locale circle {
+    r: 11px;
+    stroke-width: 5;
   }
 }
 
@@ -4095,6 +4151,20 @@ main > .dl-pagina,
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.dl-locali-elenco {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.dl-locali-elenco li {
+  margin: 0.3rem 0;
+  text-wrap: pretty;
+}
+
+.dl-locali-elenco b {
+  font-weight: 650;
 }
 
 .dl-link {

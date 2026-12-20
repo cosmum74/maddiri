@@ -273,7 +273,10 @@ async function preparaMotore() {
       segno = punto;
       aggiornaBottone();
     },
-    alProblema: () => guasto(new ErroreApi("Google Maps non accetta la chiave di questo sito: il gioco per ora non funziona.", 0, "google")),
+    alProblema: () => {
+      console.warn("Google Maps ha rifiutato la richiesta: chiave non valida per questo indirizzo o limite del giorno raggiunto (vedi Google Cloud).");
+      guasto(new ErroreApi("Google Maps per ora non risponde a questo sito. Riprova più tardi; se ancora non va, domani.", 0, "google"));
+    },
   });
   el.scena.classList.toggle("anteprima", motore.nome === "prova");
   return motore;
@@ -346,17 +349,27 @@ function mostraErroreAvvio(errore) {
   });
 }
 
+let inAttesaDiGoogle = null; // partita creata, ma Google non si è caricato
+
 async function nuovaPartita(evento) {
   const bottone = evento.currentTarget;
   bottone.disabled = true;
   bottone.textContent = "Un momento…";
   try {
-    await preparaMotore();
+    // prima la partita, poi Google: se per oggi le partite sono finite, Google non si carica nemmeno
     const giocatore = modo === "giorno" ? archivio.leggi(CHIAVE_GIOCATORE, null) : null;
-    const s = await api.crea(modo, giocatore);
+    // se prima Google non si era caricato, si riprova con la stessa partita invece di crearne un'altra
+    const s = inAttesaDiGoogle?.modo === modo ? inAttesaDiGoogle : await api.crea(modo, giocatore);
+    inAttesaDiGoogle = null;
     partita = s;
     salva(s);
     if (s.finita) return mostraFine(s, { appena: false });
+    try {
+      await preparaMotore();
+    } catch (errore) {
+      inAttesaDiGoogle = s;
+      throw errore;
+    }
     await giocaTurno();
   } catch (errore) {
     bottone.textContent = modo === "libera" ? "Gioca una partita libera" : "Gioca";
@@ -655,6 +668,7 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
       const nuova = await api.crea("libera", null);
       partita = nuova;
       salva(nuova);
+      await preparaMotore();
       await giocaTurno();
     } catch (errore) {
       bottone.disabled = false;

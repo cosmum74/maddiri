@@ -234,7 +234,10 @@ def scrivi_paisi(sito: dict) -> dict:
     chiave = sito.get("google_chiave", "").strip()
     if chiave and not re.fullmatch(r"[A-Za-z0-9_\-]{20,60}", chiave):
         errore("google_chiave non sembra una chiave di Google Maps (comincia di solito con AIza)")
-    impostazioni = {"turni": turni, "secondi": secondi, "lancio": sito["lancio_paisi"]}
+    partite = impostazione(sito, "paisi_partite_al_giorno")
+    if not partite.isdigit():
+        errore("paisi_partite_al_giorno deve essere un numero intero (0 = nessun limite)")
+    impostazioni = {"turni": turni, "secondi": secondi, "lancio": sito["lancio_paisi"], "partite_al_giorno": int(partite)}
     (PUBBLICO / "dati" / "paisi.json").write_text(json.dumps(
         {**impostazioni, "nome": sito["paisi_nome"], "motto": sito.get("paisi_motto", ""), "chiave": chiave,
          "proiezione": proiezione,
@@ -315,6 +318,10 @@ def carica_foto(sito: dict) -> list[dict]:
 # se un giorno si vogliono cambiare, basta aggiungere la stessa voce in sito.toml.
 PREDEFINITI = {
     "motto_sito": "A Sicilia, paisi pi paisi",
+    # Partite di Unni si? al giorno (giorno di Google: si azzera alle 9 circa, ora italiana). Un po' sotto
+    # il limite giornaliero consigliato nel README per Google (160): oltre, chi arriva legge un messaggio
+    # chiaro invece di un errore di Google. 0 = nessun limite.
+    "paisi_partite_al_giorno": 150,
     "muttu_nome": "Comu si dicìa 'na vota",
     "muttu_motto": "Iu accuminciu u muttu, tu u finisci",
     "lancio_muttu": "2026-12-17",
@@ -847,7 +854,7 @@ class Pagine:
                     "dalle risposte anonime dei giocatori.", corpo, "numeri", "pagina-numeri")
 
     def cunta(self) -> None:
-        corpo = f"""
+        corpo = """
 <section class="cunta" data-cunta>
   <h1 lang="scn">Cunta puru tu</h1>
   <p class="cunta-intro">Conosci una parola, un modo di dire o un proverbio che rischia di andare perduto? Scrivilo qui. Ogni proposta viene letta prima di comparire sul sito, e le più belle possono diventare una parola del giorno o un proverbio del gioco.</p>
@@ -1034,6 +1041,18 @@ class Pagine:
                 if gruppo:
                     minoranze.append(f'<path class="dl-minoranza dl-{e(m["id"])}{classe}" data-minoranza="{e(m["id"])}" '
                                      f'd="{scrivi(mappa.unisci(gruppo), True)}"/>')
+        minoranza_di = {per_nome[n]["id"]: m["id"] for m in dati.get("minoranza", []) for n in m.get("comuni", [])}
+        parlate = dati.get("parlata", [])
+        locali = []
+        for p_ in parlate:
+            c = per_nome[p_["comune"]]
+            x, y = c["x"], c["y"]
+            tx, ty, ancora = {"destra": (x + 28, y, "start"), "sinistra": (x - 28, y, "end"),
+                              "sopra": (x, y - 42, "middle"), "sotto": (x, y + 46, "middle")}[p_.get("lato", "destra")]
+            gruppo_ = f' data-minoranza="{e(minoranza_di[c["id"]])}"' if c["id"] in minoranza_di else ""
+            locali.append(f'<g class="dl-locale" data-area="{e(area_di.get(c["id"], ""))}"{gruppo_}>'
+                          f'<circle cx="{x}" cy="{y}" r="9"/>'
+                          f'<text x="{tx}" y="{ty}" text-anchor="{ancora}" dominant-baseline="middle">{e(p_["nome"])}</text></g>')
         capoluoghi = ["Palermo", "Trapani", "Agrigento", "Caltanissetta", "Enna", "Catania", "Messina", "Siracusa", "Ragusa"]
         citta = "".join(
             f'<circle cx="{per_nome[n]["x"]}" cy="{per_nome[n]["y"]}" r="11"/>'
@@ -1065,6 +1084,7 @@ class Pagine:
       <g class="dl-minoranze">{"".join(minoranze)}</g>
       <path class="dl-costa" d="{costa}"/>
       <g class="dl-citta" aria-hidden="true">{citta}</g>
+      <g class="dl-locali" aria-hidden="true">{"".join(locali)}</g>
       <g class="dl-etichette" aria-hidden="true">{"".join(etichette)}</g>
     </svg>"""
 
@@ -1090,19 +1110,34 @@ class Pagine:
         titoli = {d["id"]: d["titolo"] for d in self.domande}
         per_id_famiglia = {f["id"]: f for f in famiglie}
 
+        def parlate_di(id_: str, minoranza: bool) -> list[dict]:
+            risultato = []
+            for p_ in parlate:
+                cid = per_nome[p_["comune"]]["id"]
+                if (minoranza_di.get(cid) == id_) if minoranza else (area_di.get(cid) == id_ and cid not in minoranza_di):
+                    risultato.append(p_)
+            return risultato
+
         def scheda(voce_: dict, sopra: str, minoranza: bool = False) -> str:
             lingua = None if minoranza else "scn"
             tratti = "".join(f"<li>{corsivo(t_, lingua)}</li>" for t_ in voce_.get("tratti", []))
+            locali_ = parlate_di(voce_["id"], minoranza)
+            if locali_:
+                tratti_locali = "".join(
+                    f'<li><b>{e(p_["nome"])}</b> ({e(p_["comune"])}){": " + corsivo(p_["nota"]) if p_.get("nota") else ""}</li>'
+                    for p_ in locali_)
             parole = voce_.get("parole", [])
             mappe_ = [m for m in voce_.get("mappe", []) if m in titoli]
             altro = (f'<h3>Parole da qui</h3><ul class="dl-parole">{"".join(f"<li>{corsivo(p_)}</li>" for p_ in parole)}</ul>'
                      if parole else "")
+            if locali_:
+                altro += f'<h3>Parlate locali sulla mappa</h3><ul class="dl-locali-elenco">{tratti_locali}</ul>'
             if mappe_:
                 altro += ('<h3>Sulle mappe del quiz</h3><ul class="dl-link">' + "".join(
                     f'<li><a href="{l("mappe/" + m + "/")}">{e(titoli[m])}</a></li>' for m in mappe_) + "</ul>")
             if voce_.get("nota_tracce"):
                 altro += f'<p class="nota">{e(voce_["nota_tracce"])}</p>'
-            return (f'<article class="dl-scheda" id="{e(voce_["id"])}" data-area="{e(voce_["id"])}" tabindex="-1" '
+            return (f'<article class="dl-scheda" id="{e(voce_["id"])}" data-area="{e(voce_["id"])}" '
                     f'aria-labelledby="dl-t-{e(voce_["id"])}">'
                     f'<p class="dl-sopra">{sopra}</p>'
                     f'<h2 id="dl-t-{e(voce_["id"])}">{e(voce_["nome"])}</h2>'
@@ -1164,7 +1199,8 @@ class Pagine:
                     "comune per comune: dove si parlano e come si riconoscono.", corpo, "dialetti", "pagina-dialetti")
         (PUBBLICO / "dati" / "dialetti.json").write_text(json.dumps(
             {"aree": area_di, "nomi": {a["id"]: a["nome"] for a in aree},
-             "minoranze": {per_nome[n]["id"]: m["id"] for m in dati.get("minoranza", []) for n in m.get("comuni", [])}},
+             "minoranze": minoranza_di,
+             "parlate": {per_nome[p_["comune"]]["id"]: p_["nome"] for p_ in parlate}},
             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     def info(self) -> None:

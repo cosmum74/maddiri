@@ -28,12 +28,17 @@ function mostra(id, { scorri = false, fuoco = false, aggiornaIndirizzo = true } 
   }
   svg.dataset.scelta = scelta;
   for (const el of svg.querySelectorAll("[data-area], [data-minoranza]")) {
-    el.classList.toggle("scelta", (el.dataset.area || el.dataset.minoranza) === scelta);
+    el.classList.toggle("scelta", Boolean(scelta) && (el.dataset.area === scelta || el.dataset.minoranza === scelta));
   }
   if (aggiornaIndirizzo) {
     history.replaceState(null, "", scelta ? `#${scelta}` : location.pathname + location.search);
   }
-  if (fuoco) scheda.focus({ preventScroll: true });
+  if (fuoco) {
+    // la scheda diventa raggiungibile dal fuoco solo quando la si sceglie dalla legenda: aprendo un
+    // link con #area il browser non le mette il bordo del fuoco
+    scheda.tabIndex = -1;
+    scheda.focus({ preventScroll: true });
+  }
   if (scorri) {
     // sul telefono la scheda sta sotto la mappa: la si porta in vista se non si vede
     const r = scheda.getBoundingClientRect();
@@ -51,7 +56,10 @@ function daIndirizzo() {
   } catch {
     id = "";
   }
-  mostra(schede.some((s) => s.dataset.area === id) ? id : "", { aggiornaIndirizzo: false });
+  // la scheda iniziale ha l'area vuota: senza # non è un link a un'area
+  const valido = id !== "" && schede.some((s) => s.dataset.area === id);
+  mostra(valido ? id : "", { aggiornaIndirizzo: false });
+  return valido;
 }
 
 for (const v of voci) {
@@ -70,7 +78,13 @@ svg.querySelector(".dl-aree").addEventListener("click", (e) => {
 });
 
 window.addEventListener("hashchange", daIndirizzo);
-daIndirizzo();
+if (daIndirizzo()) {
+  // aperta con un link a un'area: senza JavaScript il browser scenderebbe alla scheda, ma ora le schede
+  // nascoste hanno spostato tutto; meglio partire dalla mappa, con l'area accesa e la scheda subito sotto
+  const allaMappa = () => cornice.scrollIntoView({ block: "start" });
+  if (document.readyState === "complete") allaMappa();
+  else window.addEventListener("load", allaMappa, { once: true });
+}
 
 // ------------------------------------------------------------ comuni: nome al passaggio e ricerca
 
@@ -84,7 +98,8 @@ function frase(comune, dati) {
   const area = dati.aree[comune.id];
   const minoranza = dati.minoranze[comune.id];
   if (!area) return `${comune.nome} non è sulla mappa: questa classificazione non considera le Pelagie.`;
-  const base = `${comune.nome}: ${(nomeDi[area] || dati.nomi[area] || "").toLowerCase()}`;
+  const parlata = dati.parlate?.[comune.id];
+  const base = `${comune.nome}: ${(nomeDi[area] || dati.nomi[area] || "").toLowerCase()}${parlata ? ` (${parlata})` : ""}`;
   if (minoranza === "galloitalico") return `${base}, e qui si parla anche il galloitalico.`;
   if (minoranza === "arberesh") return `${base}, e qui si parla anche l'arbëresh.`;
   return `${base}.`;
