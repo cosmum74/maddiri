@@ -150,6 +150,8 @@ Finché le partite sono poche (meno di 300, regolabile in `sito.toml`), la stima
 ## Come funziona Unni si?
 
 - Il server sceglie i posti: un comune a caso, un punto dove ci sono case e il panorama di Google più vicino (solo foto di Google, niente foto di privati), almeno 20 km tra un posto e l'altro. I punti con le case vengono dalle sezioni di censimento dell'Istat (`lib/paisi-abitati.js`, preparato da `strumenti/prepara_abitati.py`): circa 9 posti su 10 cadono in un paese o in una città, 1 su 10 in una frazione o in una borgata, mai in piena campagna. La quota delle frazioni si cambia in `lib/paisi.js` (`QUOTA_FRAZIONI`; con `0` solo paesi e città).
+- Niente posti a meno di 150 metri da un altro comune (`LONTANO_DAL_CONFINE_M`): i confini usati dal gioco sono arrotondati a circa 100 metri, e così il comune mostrato alla fine del turno è sempre quello giusto.
+- Se il posto non è nel paese principale del comune, alla fine del turno il gioco dice anche la frazione o la borgata, con il nome dell'Istat: «Eri dalle parti di Castanea delle Furie, nel comune di Messina». Succede in circa un posto su sei; a Messina, che ha decine di villaggi, in quattro su dieci.
 - I posti del giorno sono uguali per tutti e si preparano alla prima partita; quelli di domani si preparano in anticipo. Se cambia il modo di scegliere i posti (`VERSIONE_POSTI` in `lib/paisi.js`), i giorni già preparati ma non ancora giocati da nessuno si rifanno da soli.
 - Il server tiene anche il tempo (i secondi di `paisi_secondi` in `contenuti/sito.toml`, oggi 60, più 10 di margine per il caricamento) e calcola i punti: 1000 entro 100 metri, poi `1000 × e^(−km/35)`, cioè circa 870 a 5 km, 750 a 10 km, 420 a 30 km, 240 a 50 km.
 - Classifica: chi vuole sceglie un nome (da 3 a 18 caratteri, i nomi offensivi sono rifiutati). Il server dà al browser un codice segreto e conserva solo la sua impronta: nessun altro può usare quel nome. Con lo stesso nome si gioca una sola partita del giorno. Il link «Copia il link del tuo nome» porta nome e codice su un altro dispositivo.
@@ -207,7 +209,7 @@ python3 strumenti/immagine_condivisione.py   # anteprima dei link e icone (serve
 ## Fonti e licenze
 
 - Confini dei comuni (mappe e scelta dei posti di Unni si?): ISTAT, confini amministrativi al 1° gennaio 2025, CC BY 4.0.
-- Centri abitati, frazioni e numero di edifici (posti di Unni si? dove ci sono case): ISTAT, basi territoriali 2021 (sezioni di censimento della Sicilia), CC BY 4.0.
+- Centri abitati, frazioni, numero di edifici e nomi delle località (posti di Unni si? dove ci sono case, e la frazione mostrata alla fine del turno): ISTAT, basi territoriali 2021 (sezioni di censimento e tabella delle località della Sicilia), CC BY 4.0.
 - Immagini e mappe di Unni si?: Google Street View e Google Maps, tramite le API ufficiali e secondo i loro termini.
 - Dati dei comuni (popolazione, altitudine, abitanti, patroni, nomi in siciliano): Wikidata, CC0.
 - Zone dialettali della stima iniziale: classificazione di Giorgio Piccitto e studi successivi; varianti da lavori di dialettologia e dai cataloghi dei beni etnografici della Regione Siciliana.

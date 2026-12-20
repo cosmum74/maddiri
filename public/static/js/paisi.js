@@ -111,8 +111,8 @@ function distanza(km) {
 function nomeComune(id) {
   const c = comuni.get(id);
   return c
-    ? { nome: c.nome, provincia: PROVINCE[c.prov] || c.prov, a: preposizioneA(c.nome) }
-    : { nome: "un posto della Sicilia", provincia: "", a: "in" };
+    ? { nome: c.nome, provincia: PROVINCE[c.prov] || c.prov, a: preposizioneA(c.nome), noto: true }
+    : { nome: "un posto della Sicilia", provincia: "", a: "in", noto: false };
 }
 
 function quadratino(t) {
@@ -380,7 +380,9 @@ async function nuovaPartita(evento) {
 function salva(s) {
   const riassunto = {
     id: s.id, giorno: s.giorno, modo: s.modo, numero: s.numero, turni: s.turni, punti: s.punti, finita: s.finita,
-    tentativi: s.tentativi.map((t) => ({ turno: t.turno, km: t.km, punti: t.punti, vero: t.vero && { comune: t.vero.comune } })),
+    tentativi: s.tentativi.map((t) => ({
+      turno: t.turno, km: t.km, punti: t.punti, vero: t.vero && { comune: t.vero.comune, localita: t.vero.localita ?? null },
+    })),
   };
   const precedente = archivio.leggi(s.modo === "giorno" ? chiaveGiorno(s.giorno) : CHIAVE_LIBERA, null);
   if (precedente?.id === s.id && precedente.classifica) riassunto.classifica = precedente.classifica;
@@ -480,7 +482,9 @@ function mostraRisposta(t, { scaduto = false, via = false } = {}) {
   scena("risposta");
   const segnoTuo = t.lat !== null && t.lat !== undefined ? { lat: t.lat, lng: t.lng } : null;
   motore.mostraRisposta({ segno: segnoTuo, vero: t.vero });
-  const { nome, provincia, a } = nomeComune(t.vero.comune);
+  const { nome, provincia, a, noto } = nomeComune(t.vero.comune);
+  // la frazione o la borgata, se il posto non è nel paese principale del comune
+  const localita = noto ? t.vero.localita : null;
   const ultimo = t.turno >= partita.turni || partita.finita;
   const commento = segnoTuo
     ? `Il tuo segno era a <b>${distanza(t.km)}</b>.`
@@ -488,7 +492,9 @@ function mostraRisposta(t, { scaduto = false, via = false } = {}) {
   el.risposta.innerHTML = `
     <div class="risposta-testo">
       <p class="risposta-turno">Posto ${t.turno} di ${partita.turni}, totale ${numero(partita.punti)} punti</p>
-      <p class="risposta-luogo">Eri ${a} <b>${escape(nome)}</b>${provincia ? ` <span class="nota">(${escape(provincia)})</span>` : ""}</p>
+      <p class="risposta-luogo">${localita
+        ? `Eri dalle parti di <b>${escape(localita)}</b>, nel comune di <b>${escape(nome)}</b>`
+        : `Eri ${a} <b>${escape(nome)}</b>`}${provincia ? ` <span class="nota">(${escape(provincia)})</span>` : ""}</p>
       <p class="risposta-distanza">${commento}</p>
       <p class="risposta-punti"><b>${numero(t.punti)}</b> punti</p>
       <div class="risposta-barra" aria-hidden="true"><span style="width:${(100 * t.punti) / 1000}%"></span></div>
@@ -594,7 +600,7 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
       : `<p>Hai fatto meglio del ${Math.round((100 * meglio) / n)}% di chi ha giocato oggi (${numero(n)} partite).</p>`;
   el.sopra.innerHTML = `
     <div class="paisi-fine">
-      <p class="paisi-avvio-titolo"><b>${escape(titolo(s))}</b> <span class="nota">${libera ? "partita libera" : escape(dataLeggibile(s.giorno))}</span></p>
+      <h1 class="paisi-avvio-titolo"><b>${escape(titolo(s))}</b> <span class="nota">${libera ? "posti a caso, fuori classifica" : escape(dataLeggibile(s.giorno))}</span></h1>
       <p class="paisi-totale" tabindex="-1"><span class="paisi-totale-numero">${numero(s.punti)}</span> punti su ${numero(s.turni * 1000)}</p>
       ${confronto}
       ${libera ? "" : `<div class="bottoni">
@@ -629,8 +635,10 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
     scena(null);
   }
   const righe = s.tentativi.map((t) => {
-    const { nome, provincia } = t.vero ? nomeComune(t.vero.comune) : { nome: "?", provincia: "" };
-    return `<li><span class="riepilogo-luogo">${escape(nome)}${provincia ? ` <span class="nota">${escape(provincia)}</span>` : ""}</span>
+    const { nome, provincia, noto } = t.vero ? nomeComune(t.vero.comune) : { nome: "?", provincia: "", noto: false };
+    const localita = noto ? t.vero.localita : null;
+    return `<li><span class="riepilogo-luogo"><span class="riepilogo-comune">${escape(nome)}${provincia ? ` <span class="nota">${escape(provincia)}</span>` : ""}</span>${
+      localita ? `<span class="riepilogo-localita">${escape(localita)}</span>` : ""}</span>
       <span class="riepilogo-km">${t.km === null || t.km === undefined ? "senza segno" : distanza(t.km)}</span>
       <span class="riepilogo-punti">${numero(t.punti)}</span></li>`;
   }).join("");

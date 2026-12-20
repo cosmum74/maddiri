@@ -1040,6 +1040,8 @@ main > * {
 /* Cunta puru tu, e qualche numero quando ce ne sono abbastanza */
 .pagina-home .home-cunta {
   display: grid;
+  /* una colonna che non si allarga oltre lo schermo, anche con una parola lunghissima in vetrina */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   max-width: none;
   /* il riquadro colorato si allinea al testo delle altre sezioni, non al loro margine */
@@ -1080,6 +1082,25 @@ main > * {
 .home-vetrina blockquote p {
   margin: 0;
   text-wrap: balance;
+  /* «s'arrassumigghianu» non entra in un telefono stretto: piuttosto va a capo dentro la parola */
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 26rem) {
+  .pagina-home .home-cunta {
+    padding-inline: 1rem;
+  }
+
+  .home-vetrina {
+    padding-inline: 1rem;
+  }
+}
+
+/* sui telefoni più stretti il proverbio rimpicciolisce un po', così le parole lunghe restano intere */
+@media (max-width: 22rem) {
+  .home-vetrina blockquote {
+    font-size: 1.2rem;
+  }
 }
 
 .home-vetrina blockquote p::before,
@@ -2278,6 +2299,11 @@ details.vista-tabella summary {
   align-items: baseline;
   gap: 0.2rem 0.75rem;
   margin: 0 0 1rem;
+  /* alla fine della partita è il titolo della pagina (h1), ma si vede come negli altri momenti */
+  font-family: var(--testo);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: normal;
 }
 
 .paisi-avvio-titolo b {
@@ -2731,8 +2757,21 @@ html.in-scena body {
 .riepilogo-luogo {
   overflow: hidden;
   font-weight: 650;
+}
+
+.riepilogo-comune {
+  display: block;
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* la frazione o la borgata, sotto il comune: va a capo invece di tagliarsi */
+.riepilogo-localita {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--inchiostro-2);
 }
 
 .riepilogo-km {

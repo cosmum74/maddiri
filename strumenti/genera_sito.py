@@ -1242,7 +1242,7 @@ class Pagine:
   <h2 id="dati">Dati e fonti</h2>
   <ul>
     <li>Confini dei comuni: ISTAT, confini amministrativi al 1° gennaio 2025, licenza CC BY 4.0, semplificati per il web.</li>
-    <li>Centri abitati, frazioni e numero di edifici (per scegliere i posti di Unni si? dove ci sono case): ISTAT, basi territoriali 2021, licenza CC BY 4.0.</li>
+    <li>Centri abitati, frazioni, numero di edifici e nomi delle località (per scegliere i posti di Unni si? dove ci sono case e dire, alla fine del turno, dalle parti di quale frazione eri): ISTAT, basi territoriali 2021, licenza CC BY 4.0.</li>
     <li>Immagini e mappe di {e(self.sito['paisi_nome'])}: Google Maps e Google Street View, mostrate con gli strumenti ufficiali di Google.</li>
     <li>Popolazione, altitudine, abitanti, patroni e nomi in siciliano dei comuni: Wikidata, licenza CC0.</li>
     <li>Le zone usate per la stima iniziale seguono la classificazione dei dialetti siciliani di Giorgio Piccitto, ripresa negli studi successivi; le singole varianti vengono da lavori di dialettologia e da cataloghi dei beni etnografici della Regione.</li>

@@ -14,10 +14,11 @@ curl -sSL -o istat/Limiti01012025.zip \
 unzip -o -q istat/Limiti01012025.zip "Com01012025/*" -d istat
 
 # Sezioni di censimento della Sicilia (Basi territoriali 2021, CC BY 4.0): centri e nuclei abitati
-# con il numero di edifici, per scegliere i posti di Unni si? dove ci sono case. Circa 60 MB.
+# con il numero di edifici, per scegliere i posti di Unni si? dove ci sono case, e i nomi delle
+# località (frazioni e borgate) da mostrare alla fine di ogni turno. Circa 60 MB.
 curl -sSL -o istat/R19_21.zip \
   "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R19_21.zip"
-unzip -o -q istat/R19_21.zip "SHP/*" -d istat/R19_21
+unzip -o -q istat/R19_21.zip "SHP/*" "TAB/LOC_R19_21.csv" -d istat/R19_21
 
 UA="Maddiri/1.0 (sito amatoriale)"
 ENDPOINT="https://query.wikidata.org/sparql"
