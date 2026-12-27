@@ -4,7 +4,8 @@ import {
   Errore, controllaOrigine, json, leggiCorpo, leggiPubblicati, limitatore, oggiRoma, salvaProposta, validaProposta,
 } from "../../lib/contributi.js";
 
-const troppi = limitatore(6, 60 * 60 * 1000); // al massimo sei proposte all'ora dallo stesso indirizzo
+// venti proposte all'ora dallo stesso indirizzo: con la rete del telefono molte persone hanno lo stesso
+const troppi = limitatore(20, 60 * 60 * 1000);
 const DURATA_CACHE_S = 60;
 
 export async function onRequestPost({ request, env }) {
@@ -13,7 +14,7 @@ export async function onRequestPost({ request, env }) {
     controllaOrigine(request);
     const proposta = validaProposta(await leggiCorpo(request));
     if (troppi(request.headers.get("cf-connecting-ip") || "sconosciuto")) {
-      throw new Errore("Hai già mandato diverse proposte: riprova tra un'ora.", 429);
+      throw new Errore("Sono arrivate troppe proposte in poco tempo: riprova tra un'ora.", 429);
     }
     if (proposta) await salvaProposta(env.DB, proposta, oggiRoma());
     return json({ ok: true });

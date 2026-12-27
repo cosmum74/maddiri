@@ -1,29 +1,18 @@
 // POST /api/risposta — riceve le risposte anonime del quiz.
+import { limitatore } from "../../lib/contributi.js";
 import { preparaDatabase, salvaInvio } from "../../lib/database.js";
 import { REGOLE } from "../../lib/regole.js";
 import { valida } from "../../lib/valida.js";
 
 const DIMENSIONE_MASSIMA = 8 * 1024;
-const FINESTRA_MS = 10 * 60 * 1000;
-const MASSIMO_PER_FINESTRA = 15;
-const recenti = new Map(); // indirizzo -> istanti degli ultimi invii (solo in memoria, mai salvati)
+// 80 ogni dieci minuti: largo apposta, con la rete del telefono o a scuola molte persone hanno lo stesso indirizzo
+const troppiInvii = limitatore(80, 10 * 60 * 1000);
 
 function json(dati, stato = 200) {
   return new Response(JSON.stringify(dati), {
     status: stato,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" },
   });
-}
-
-function troppiInvii(indirizzo) {
-  const adesso = Date.now();
-  const lista = (recenti.get(indirizzo) || []).filter((t) => adesso - t < FINESTRA_MS);
-  lista.push(adesso);
-  recenti.set(indirizzo, lista);
-  if (recenti.size > 5000) {
-    for (const [k, v] of recenti) if (adesso - v[v.length - 1] > FINESTRA_MS) recenti.delete(k);
-  }
-  return lista.length > MASSIMO_PER_FINESTRA;
 }
 
 function oggiRoma() {

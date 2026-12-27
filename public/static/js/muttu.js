@@ -1,7 +1,7 @@
 // Comu si dicìa 'na vota: cinque proverbi al giorno, per ognuno si sceglie il finale giusto tra tre.
 // Una partita al giorno uguale per tutti, più partite libere (?libera nell'indirizzo).
 import {
-  archivio, carica, casuale, condividi, contoAllaRovescia, escape, indirizzo, indirizzoPubblico, linkWhatsApp, mescola,
+  archivio, carica, casuale, condividi, contoAllaRovescia, escape, ESITO_CONDIVISIONE, ilGiorno, indirizzo, indirizzoPubblico, linkWhatsApp, mescola,
   oggiRoma,
 } from "./base.js";
 import { dataScritta, delGiorno } from "./delgiorno.js";
@@ -135,7 +135,7 @@ function testata(indice) {
     return `<li class="${stato}"><span class="visivamente-nascosto">Proverbio ${i + 1}${testo}</span></li>`;
   }).join("");
   const data = dataScritta(giorno, true);
-  const sottotitolo = libera ? "Partita libera, con proverbi a caso." : oggi.numero < 1 ? `Partita di prova del ${data}.` : `Partita n. ${oggi.numero} del ${data}.`;
+  const sottotitolo = libera ? "Partita libera, con proverbi a caso." : oggi.numero < 1 ? `Partita di prova ${ilGiorno(data, "del")}.` : `Partita n. ${oggi.numero} ${ilGiorno(data, "del")}.`;
   return `
     <div class="muttu-testa">
       <h1>${escape(NOME)}</h1>
@@ -250,7 +250,7 @@ async function schermoFine() {
   radice.querySelector("[data-altra]").addEventListener("click", () => partitaLibera(true));
   radice.querySelector("[data-copia]")?.addEventListener("click", async () => {
     const esito = await condividi(testo, url);
-    radice.querySelector("[data-copiato]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
+    radice.querySelector("[data-copiato]").textContent = ESITO_CONDIVISIONE[esito];
   });
   collegaCartolina(radice.querySelector("[data-cartolina]"), radice.querySelector("[data-cartolina-posto]"), () => ({
     gioco: NOME,

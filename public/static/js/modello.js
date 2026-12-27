@@ -15,6 +15,8 @@ const SPINTA_ZONA = 6;
 const TETTO = 20;
 const TEMPERA = 0.8;
 const ESPONENTE_POPOLAZIONE = 0.35; // a parità di indizi, è più probabile che chi gioca venga da un comune grande
+const VICINO_KM = 25; // «dalle parti di» un comune
+const TRADISCE = 0.2; // sotto questo punteggio una risposta è comune a tutta l'isola: non tradisce nessuno
 export const SPECIALI = ["nessuna", "nonso"];
 
 function creaVicini(D, n, sigma) {
@@ -129,13 +131,13 @@ export function creaModello({ comuni, domande, conteggi }) {
 
   function stima(risposte) {
     const L = new Float64Array(n);
-    const usate = [];
+    let usate = 0;
     for (const [qid, oid] of Object.entries(risposte)) {
       const m = modelli.get(qid);
       if (!m) continue;
       const k = m.opz.indexOf(oid);
       if (k < 0) continue;
-      usate.push({ m, k, qid, oid });
+      usate += 1;
       for (let i = 0; i < n; i++) L[i] += Math.log(m.P[i * m.K + k]);
     }
     let massimo = -Infinity;
@@ -159,32 +161,44 @@ export function creaModello({ comuni, domande, conteggi }) {
     for (let i = 0; i < n; i++) province[comuni[i].prov] = (province[comuni[i].prov] || 0) + post[i];
     const provinceOrdinate = Object.entries(province).sort((a, b) => b[1] - a[1]);
 
-    // la risposta che distingue di più il comune stimato dal resto dell'isola
+    // quanto è concentrata la stima: probabilità dalle parti del comune stimato
     const top = ordine[0];
-    let rivelatrice = null;
-    for (const u of usate) {
-      const qui = u.m.P[top * u.m.K + u.k];
-      let mediaLog = 0;
-      let media = 0;
-      for (let i = 0; i < n; i++) {
-        const p = u.m.P[i * u.m.K + u.k];
-        mediaLog += Math.log(p);
-        media += p;
-      }
-      mediaLog /= n;
-      media /= n;
-      const punteggio = Math.log(qui) - mediaLog;
-      if (qui >= 0.35 && (!rivelatrice || punteggio > rivelatrice.punteggio)) {
-        rivelatrice = { punteggio, qid: u.qid, oid: u.oid, qui, altrove: media };
-      }
-    }
-
-    // quanto è concentrata la stima: probabilità entro 25 km dal comune stimato
     let vicino = 0;
-    for (let i = 0; i < n; i++) if (D[top * n + i] <= 25) vicino += post[i];
+    for (let i = 0; i < n; i++) if (D[top * n + i] <= VICINO_KM) vicino += post[i];
 
-    return { post, ordine, province: provinceOrdinate, rivelatrice, informative: usate.length, vicino };
+    return { post, ordine, province: provinceOrdinate, informative: usate, vicino };
   }
 
-  return { modelli, stima, totaleRisposte, comuni, indice, distanza: (i, k) => D[i * n + k] };
+  /**
+   * La risposta che distingue di più un comune (il suo indice) dal resto dell'isola, oppure null.
+   * Le probabilità del modello non sono percentuali di persone: finché le risposte sono poche vengono dagli
+   * studi. Per dire «tanti su cento» ci sono i conti delle sole risposte vere, dalle sue parti e altrove.
+   */
+  function rivelatrice(risposte, centro) {
+    let scelta = null;
+    for (const [qid, oid] of Object.entries(risposte)) {
+      const m = modelli.get(qid);
+      const k = m ? m.opz.indexOf(oid) : -1;
+      if (k < 0) continue;
+      const p = m.P[centro * m.K + k];
+      let mediaLog = 0;
+      for (let i = 0; i < n; i++) mediaLog += Math.log(m.P[i * m.K + k]) / n;
+      const punteggio = Math.log(p) - mediaLog;
+      if (p >= 0.35 && punteggio > (scelta?.punteggio ?? TRADISCE)) scelta = { punteggio, m, k, qid, oid };
+    }
+    if (!scelta) return null;
+    const { m, k, qid, oid } = scelta;
+    const qui = { uguali: 0, tutte: 0 };
+    const altrove = { uguali: 0, tutte: 0 };
+    let mediaStudi = 0;
+    for (let i = 0; i < n; i++) {
+      const posto = D[centro * n + i] <= VICINO_KM ? qui : altrove;
+      posto.uguali += m.conti[i * m.K + k];
+      posto.tutte += m.totali[i];
+      mediaStudi += m.prior[i * m.K + k] / n;
+    }
+    return { qid, oid, qui, altrove, daStudi: m.prior[centro * m.K + k] > mediaStudi * 1.1 };
+  }
+
+  return { modelli, stima, rivelatrice, totaleRisposte, comuni, indice, distanza: (i, k) => D[i * n + k] };
 }

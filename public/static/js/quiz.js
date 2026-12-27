@@ -1,6 +1,6 @@
 // Il quiz «Comu parri?»: domande, stima del paese, invio anonimo delle risposte.
 import {
-  ANTEPRIMA, accoda, archivio, carica, caricaConteggi, condividi, escape, inCoda, indirizzo, indirizzoPubblico,
+  ANTEPRIMA, accoda, archivio, carica, caricaConteggi, condividi, escape, ESITO_CONDIVISIONE, eUltimo, ilPercento, inCoda, indirizzo, indirizzoPubblico,
   inviaInSospeso, linkWhatsApp, mescola, nuovoId, percentuale, preposizioneA,
 } from "./base.js";
 import { CALORE, collegaCartolina } from "./cartolina.js";
@@ -125,9 +125,15 @@ function schermoIntro() {
 
 // ------------------------------------------------------------------ domande
 
+/** I dati della mappa si scaricano mentre si risponde: il risultato compare subito, anche con poca rete. */
+function preparaEsito() {
+  for (const f of ["dati/comuni.json", "dati/mappa.json"]) carica(f).catch(() => {});
+}
+
 function schermoDomanda(eExtra) {
   const lista = eExtra ? extra : base;
   const i = eExtra ? stato.indiceExtra : stato.indice;
+  if (!eExtra && i >= 2) preparaEsito();
   const risposte = eExtra ? stato.risposteExtra : stato.risposte;
   const altro = eExtra ? stato.altroExtra : stato.altro;
   const d = lista[i];
@@ -271,11 +277,10 @@ async function invia(corpo) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify(corpo),
     });
-    if (r.ok) return { ok: true };
-    if (r.status === 400) {
-      const dati = await r.json().catch(() => ({}));
-      return { ok: false, messaggio: dati.messaggio || "Il server ha rifiutato le risposte." };
-    }
+    // se le funzioni di Cloudflare sono ferme (limite del giorno) risponde una pagina qualunque, non il nostro server
+    const dati = await r.json().catch(() => null);
+    if (r.ok && dati?.ok) return { ok: true };
+    if (r.status === 400 && dati?.messaggio) return { ok: false, messaggio: dati.messaggio };
   } catch {
     /* rete assente o server irraggiungibile: riproviamo più tardi */
   }
@@ -303,20 +308,49 @@ function testoCondivisione(nome, sigla) {
   return `${intestazione}\n${righe.join("\n")}\nE tu, di unni si?`;
 }
 
+const MINIMO_PERCENTUALI = 15; // risposte vere sotto cui una percentuale non direbbe niente
+
+/** Perché quella risposta fa capire da dove vieni: con i numeri se le risposte vere bastano, se no con gli
+ * studi. Se non c'è né l'uno né l'altro, niente. */
+function percheTradisce({ qui, altrove, daStudi }, nome) {
+  const quota = ({ uguali, tutte }) => uguali / tutte;
+  if (Math.min(qui.tutte, altrove.tutte) >= MINIMO_PERCENTUALI && quota(qui) > quota(altrove)) {
+    return `Dalle parti di ${escape(nome)} l'ha data ${ilPercento(quota(qui))} di chi ha fatto il quiz, nel resto della Sicilia ${ilPercento(quota(altrove))}.`;
+  }
+  if (daStudi) return `Secondo gli studi di dialettologia si usa dalle parti di ${escape(nome)}, mentre in altre zone della Sicilia si dice in un altro modo.`;
+  return qui.uguali >= 3 ? `Finora l'hanno data soprattutto dalle parti di ${escape(nome)}.` : "";
+}
+
 async function schermoEsito() {
+  try {
+    await disegnaEsito();
+  } catch (errore) {
+    console.error(errore);
+    disegna(`
+      <h1>Le tue risposte sono salve</h1>
+      <p>Non riesco a scaricare la mappa della Sicilia: forse la connessione è debole. Le risposte restano su questo dispositivo, puoi riprovare quando vuoi.</p>
+      <p><button type="button" class="bottone" data-riprova>Riprova</button></p>`);
+    radice.querySelector("[data-riprova]").addEventListener("click", schermoEsito);
+  }
+}
+
+async function disegnaEsito() {
   disegna(`<p class="nota" role="status">Confronto le tue risposte con la mappa della Sicilia…</p>`, "p");
   const [dati, conteggi] = await Promise.all([carica("dati/comuni.json"), caricaConteggi()]);
   const comuni = dati.comuni;
   const modello = creaModello({ comuni, domande: config.domande, conteggi });
   const stimaFatta = modello.stima(stato.risposte);
   const pochi = stimaFatta.informative < 5;
-  const top = comuni[stimaFatta.ordine[0]];
-  const secondo = comuni[stimaFatta.ordine[1]];
-  const terzo = comuni[stimaFatta.ordine[2]];
-  const [provTop, provQuota] = stimaFatta.province[0];
+  const primo = comuni[stimaFatta.ordine[0]];
   const dalleRisposte = modello.totaleRisposte >= config.soglia;
   // con pochi dati (o una stima sparpagliata) dichiariamo solo la provincia: è più onesto
   const modoComune = dalleRisposte && stimaFatta.vicino >= 0.35;
+  // i paesi e la provincia che nominiamo vanno sempre d'accordo: insieme al paese la sua provincia,
+  // insieme alla provincia i suoi paesi più simili
+  const provTop = modoComune ? primo.prov : stimaFatta.province[0][0];
+  const provQuota = stimaFatta.province.find(([p]) => p === provTop)[1];
+  const simili = stimaFatta.ordine.filter((i) => modoComune || comuni[i].prov === provTop).slice(0, 3);
+  const [top, secondo, terzo] = simili.map((i) => comuni[i]);
   const urlQuiz = indirizzoPubblico("comuparri/");
   const testo = pochi
     ? testoCondivisione(null, null)
@@ -324,14 +358,15 @@ async function schermoEsito() {
   const pavimento = base.map((d, i) => riggiola(i, coloreRisposta(d, stato.risposte[d.id]))).join("");
 
   let rivelatrice = "";
-  if (!pochi && stimaFatta.rivelatrice) {
-    const r = stimaFatta.rivelatrice;
+  const r = pochi ? null : modello.rivelatrice(stato.risposte, simili[0]);
+  const perche = r ? percheTradisce(r, top.nome) : "";
+  if (perche) {
     const d = config.domande.find((x) => x.id === r.qid);
     const o = d.opzioni.find((x) => x.id === r.oid);
     rivelatrice = `
       <div class="rivelatrice">
         <p>La risposta che ti ha tradito: <strong lang="scn">${escape(o.testo)}</strong></p>
-        <p class="nota">Dalle parti di ${escape(top.nome)} la dà circa il ${percentuale(r.qui)} di chi risponde, nel resto della Sicilia il ${percentuale(r.altrove)}. <a href="${indirizzo(`mappe/${d.id}/`)}">Vedi la mappa</a></p>
+        <p class="nota">${perche} <a href="${indirizzo(`mappe/${d.id}/`)}">Vedi la mappa</a></p>
       </div>`;
   }
 
@@ -350,10 +385,10 @@ async function schermoEsito() {
       ? `<p class="esito-etichetta">Parli come ${preposizioneA(top.nome)}</p>
        <h1 class="targa"><span class="targa-nome">${escape(top.nome)}</span>
          <span class="targa-sotto">provincia di ${PROVINCE[top.prov]}${top.scn ? `, in siciliano ${escape(top.scn)}` : ""}</span></h1>
-       <p class="esito-altri">Subito dopo vengono ${escape(secondo.nome)} e ${escape(terzo.nome)}. Con una probabilità del ${percentuale(provQuota)} sei della provincia di ${PROVINCE[provTop]}.</p>`
+       <p class="esito-altri">Subito dopo vengono ${escape(secondo.nome)} ${escape(eUltimo(terzo.nome))}. Con una probabilità ${ilPercento(provQuota, "del")} sei della provincia di ${PROVINCE[provTop]}.</p>`
       : `<p class="esito-etichetta">Prima stima: parli come in provincia di</p>
        <h1 class="targa"><span class="targa-nome">${PROVINCE[provTop]}</span>
-         <span class="targa-sotto">i paesi più simili, per ora: ${escape(top.nome)}, ${escape(secondo.nome)} e ${escape(terzo.nome)}</span></h1>
+         <span class="targa-sotto">i paesi più simili, per ora: ${escape(top.nome)}, ${escape(secondo.nome)} ${escape(eUltimo(terzo.nome))}</span></h1>
        <p class="esito-altri">Probabilità: ${percentuale(provQuota)}. Per indovinare il paese preciso servono più risposte, e ogni partita rende la mappa più precisa.</p>`;
 
   disegna(`
@@ -381,8 +416,7 @@ async function schermoEsito() {
 
   radice.querySelector("[data-copia]").addEventListener("click", async () => {
     const esito = await condividi(testo, urlQuiz);
-    radice.querySelector("[data-messaggio]").textContent =
-      esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
+    radice.querySelector("[data-messaggio]").textContent = ESITO_CONDIVISIONE[esito];
   });
   radice.querySelector("[data-rifai]").addEventListener("click", (e) => {
     const pulsante = e.currentTarget;
@@ -415,14 +449,25 @@ async function schermoEsito() {
     indirizzo: urlQuiz,
     nomeFile: "comu-parri.png",
   }));
+  // il modulo «di dove sei» non aspetta la mappa: è la parte che serve di più
+  disegnaDona(radice.querySelector("[data-dona]"), {
+    top: !pochi && modoComune ? top : null,
+    suggeriti: !pochi && !modoComune ? [top, secondo, terzo] : [],
+  }, comuni);
+  disegnaConfronto(radice.querySelector("[data-confronto]"), modello);
+
   const contenitoreMappa = radice.querySelector("[data-mappa]");
   const mappa = await creaMappa(contenitoreMappa, {
-    etichetta: pochi ? "Mappa della Sicilia" : `Mappa della Sicilia: i comuni dove si parla come te sono colorati più scuri, il più simile è ${top.nome}`,
+    etichetta: pochi ? "Mappa della Sicilia" : `Mappa della Sicilia: i comuni dove si parla come te sono colorati più scuri; ${modoComune ? `il più simile è ${top.nome}` : `in provincia di ${PROVINCE[provTop]} i più simili sono ${top.nome}, ${secondo.nome} ${eUltimo(terzo.nome)}`}`,
     descrivi: pochi
       ? (c) => `<strong>${escape(c.nome)}</strong>`
       : (c) => `<strong>${escape(c.nome)}</strong>${livello(stimaFatta.post[indice.get(c.id)] / massimo).parole}`,
+  }).catch((errore) => {
+    console.error(errore);
+    contenitoreMappa.innerHTML = `<p class="avviso">La mappa non si carica: ricarica la pagina quando la connessione va meglio. Il risultato resta.</p>`;
+    return null;
   });
-  if (!contenitoreMappa.isConnected) return; // nel frattempo si è rifatto il quiz
+  if (!mappa || !contenitoreMappa.isConnected) return; // niente mappa, o nel frattempo si è rifatto il quiz
   if (!pochi) {
     mappa.colora((id) => {
       const { passo } = livello(stimaFatta.post[indice.get(id)] / massimo);
@@ -435,12 +480,6 @@ async function schermoEsito() {
       { id: terzo.id },
     ]);
   }
-
-  disegnaDona(radice.querySelector("[data-dona]"), {
-    top: !pochi && modoComune ? top : null,
-    suggeriti: !pochi && !modoComune ? [top, secondo, terzo] : [],
-  }, comuni);
-  disegnaConfronto(radice.querySelector("[data-confronto]"), modello);
 }
 
 // ------------------------------------------------------------------ «dicci dove sei cresciuto»

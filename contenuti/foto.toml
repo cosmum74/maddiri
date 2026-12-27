@@ -11,6 +11,8 @@
 # - titolo e descrizione: compaiono dopo la risposta
 # - autore, licenza: per i crediti; ritaglio (facoltativo): quanto tagliare ai bordi, in percentuale
 #   [sinistra, alto, destra, basso], per esempio per togliere i bordi delle diapositive
+# - dal (facoltativo): la data da cui una foto nuova entra nella partita del giorno,
+#   per esempio dal = "2027-01-15" (vedi README)
 #
 # Dopo una modifica: python3 strumenti/prepara_foto.py (scarica le foto nuove), poi
 # python3 strumenti/genera_sito.py
@@ -600,3 +602,814 @@ descrizione = "Una ragazza si disseta alla fontanella, davanti alla grande fonta
 autore = "Agence Meurisse (Bibliothèque nationale de France)"
 licenza = "pubblico dominio"
 ritaglio = [4, 1, 4, 10]
+
+# ---- Aggiunte il 27 dicembre 2026: da qui in poi entrano nella partita del giorno dal 28 (campo «dal»).
+
+[[foto]]
+id = "palermo1860"
+file = "File:LeGray barrage Palerme.jpg"
+anno = 1860
+luogo = "Palermo"
+comune = "082053"
+alt = "Una strada stretta tra i palazzi, sbarrata da sacchi, botti e travi; da un balcone pende un telo bianco."
+titolo = "Le barricate di Palermo"
+descrizione = "Giugno 1860: Garibaldi è entrato in città alla fine di maggio e la via principale, oggi corso Vittorio Emanuele, è ancora chiusa dalle barricate. La foto è del francese Gustave Le Gray, uno dei maestri della fotografia dell'Ottocento."
+autore = "Gustave Le Gray"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "castrogiovanni1890"
+file = "File:BAAG-StAAG Castrogiovanni-1890 F.MG-0827.tif"
+anno = 1890
+da = 1885
+a = 1895
+luogo = "Enna"
+comune = "086009"
+alt = "Una città in cima a un monte scosceso, con le strade che salgono a zigzag tra gli alberi."
+titolo = "Quando Enna si chiamava Castrogiovanni"
+descrizione = "Fino al 1926 Enna si chiamava Castrogiovanni. La fotografò, intorno al 1890, Giorgio Sommer, un tedesco con lo studio a Napoli che vendeva ai viaggiatori vedute di tutto il Sud."
+autore = "Giorgio Sommer"
+licenza = "pubblico dominio"
+ritaglio = [12.6, 13.4, 30.7, 26.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "kalsa1893"
+file = "File:Interguglielmi, Eugenio (1850-1911) - Palermo. Famiglie di pescatori nel quartiere della Kalsa.jpg"
+anno = 1893
+luogo = "Palermo"
+comune = "082053"
+alt = "Una trentina di donne e bambini, con qualche uomo, sulla scala e davanti a una casa con i muri scrostati."
+titolo = "Famiglie di pescatori alla Kalsa"
+descrizione = "Le famiglie dei pescatori della Kalsa, il quartiere di Palermo sul mare. La foto di Eugenio Interguglielmi uscì su «L'Illustrazione Italiana» nel novembre del 1893, mentre nell'isola crescevano le proteste dei Fasci siciliani."
+autore = "Eugenio Interguglielmi"
+licenza = "CC0"
+ritaglio = [0, 0, 0, 3]
+dal = "2026-12-28"
+
+[[foto]]
+id = "viaetnea1895"
+file = "File:BAAG-StAAG Catania-1895 F.MG-0460.tif"
+anno = 1895
+da = 1890
+a = 1900
+luogo = "Catania"
+comune = "087015"
+alt = "Un largo viale con i lampioni e poche carrozze a cavalli; in fondo, un vulcano nella foschia."
+titolo = "Via Etnea e il suo vulcano"
+descrizione = "Via Etnea quasi deserta, con le carrozze ferme ad aspettare i clienti e l'Etna in fondo, come oggi. La foto, dell'ultimo decennio dell'Ottocento, è di Giorgio Sommer."
+autore = "Giorgio Sommer"
+licenza = "pubblico dominio"
+ritaglio = [11.9, 14, 29.9, 24.4]
+dal = "2026-12-28"
+
+[[foto]]
+id = "carretto1901"
+file = "File:2 albums et 128 phot. de Campanie et de Sicile, par G. Brogi, en 1901, édité par Illustrato Lucerne, don Mayéras - btv1b531600635 (090 of 138).jpg"
+anno = 1901
+da = 1895
+a = 1901
+luogo = "Palermo"
+comune = "082053"
+alt = "Un carro decorato con alte ruote, tirato da un cavallo con i pennacchi, porta alcune persone ben vestite; dietro, il mare e un monte."
+titolo = "Il carretto della domenica"
+descrizione = "Il carretto non serviva solo per il lavoro: nei giorni di festa ci saliva tutta la famiglia. Dietro si riconosce il Monte Pellegrino. La foto, dello studio fiorentino Brogi, viene da un album del 1901."
+autore = "Giacomo Brogi, Firenze"
+licenza = "pubblico dominio"
+ritaglio = [11.8, 13.1, 12.1, 15]
+dal = "2026-12-28"
+
+[[foto]]
+id = "messina1901"
+file = "File:2 albums et 128 phot. de Campanie et de Sicile, par G. Brogi, en 1901, édité par Illustrato Lucerne, don Mayéras - btv1b531600635 (126 of 138).jpg"
+anno = 1901
+da = 1895
+a = 1901
+luogo = "Messina"
+comune = "083048"
+alt = "Un lunghissimo palazzo a colonne di fronte al porto; davanti, una fontana monumentale, una carrozza e i binari del tram."
+titolo = "La Palazzata prima del terremoto"
+descrizione = "Il lungomare di Messina con la Palazzata, il municipio e la fontana del Nettuno, in un album del 1901. Pochi anni dopo, all'alba del 28 dicembre 1908, il terremoto distrusse la città in meno di un minuto."
+autore = "Giacomo Brogi, Firenze"
+licenza = "pubblico dominio"
+ritaglio = [12.6, 13.5, 12, 15.3]
+dal = "2026-12-28"
+
+[[foto]]
+id = "siracusa1901"
+file = "File:2 albums et 128 phot. de Campanie et de Sicile, par G. Brogi, en 1901, édité par Illustrato Lucerne, don Mayéras - btv1b531600635 (110 of 138).jpg"
+anno = 1901
+da = 1895
+a = 1901
+luogo = "Siracusa"
+comune = "089017"
+alt = "Una passeggiata lungo il mare, con gli alberi e i palazzi; in acqua una barca con due persone."
+titolo = "La passeggiata Aretusa"
+descrizione = "La passeggiata Aretusa a Ortigia, lungo il Porto Grande di Siracusa: ci si sedeva sul muretto a guardare le barche. La foto, dei Fratelli Alinari, è in un album del 1901."
+autore = "Fratelli Alinari, Firenze"
+licenza = "pubblico dominio"
+ritaglio = [12.5, 13.2, 12.4, 16]
+dal = "2026-12-28"
+
+[[foto]]
+id = "randazzo1901"
+file = "File:2 albums et 128 phot. de Campanie et de Sicile, par G. Brogi, en 1901, édité par Illustrato Lucerne, don Mayéras - btv1b531600635 (133 of 138).jpg"
+anno = 1901
+da = 1895
+a = 1901
+luogo = "Randazzo"
+comune = "087038"
+alt = "Un uomo in groppa a un mulo e un gruppo di donne con scialli, ceste e brocche sulla testa, su una strada di terra."
+titolo = "Gente di Randazzo"
+descrizione = "«Gruppo di popolani», dice la didascalia dell'album del 1901: gli uomini con il mulo, le donne con le ceste e l'acqua sulla testa. Randazzo sta sul versante nord dell'Etna, e tante sue case sono fatte di lava."
+autore = "Giacomo Brogi, Firenze"
+licenza = "pubblico dominio"
+ritaglio = [12.8, 14.2, 11.8, 15]
+dal = "2026-12-28"
+
+[[foto]]
+id = "corallo1906"
+file = "File:Underwood & Underwood © 1906 No. 8576 - Trapani - Cutting and polishing Mediterranean coral.jpg"
+anno = 1906
+luogo = "Trapani"
+comune = "081021"
+alt = "Una bottega con cinque persone chine sui banchi, setacci appesi al muro e un mucchio di rametti su un tavolo."
+titolo = "I corallari di Trapani"
+descrizione = "Si taglia e si lucida il corallo pescato nel Mediterraneo: a Trapani era un'arte vecchia di secoli. La foto è metà di una veduta stereoscopica americana, che si guardava con un visore e dava l'impressione del rilievo."
+autore = "Underwood & Underwood"
+licenza = "pubblico dominio"
+ritaglio = [2.6, 5.5, 8.6, 14.4]
+dal = "2026-12-28"
+
+[[foto]]
+id = "salemi1906"
+file = "File:Underwood & Underwood © 1906 No. 8571 - Salemi - Mediaeval castle of old Saracen masters of the land - dett.jpg"
+anno = 1906
+luogo = "Salemi"
+comune = "081018"
+alt = "Un uomo in groppa a un asino e un altro in piedi, coperti da un mantello scuro con il cappuccio; due bambine li guardano, dietro c'è un castello."
+titolo = "Il cappuccio e il castello"
+descrizione = "Il mantello di panno con il cappuccio era l'abito d'inverno dei contadini. Dietro, il castello di Salemi. La foto è metà di una veduta stereoscopica, stampata in America per chi voleva viaggiare senza muoversi da casa."
+autore = "Underwood & Underwood"
+licenza = "pubblico dominio"
+ritaglio = [4.6, 4.5, 4.6, 0.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "esposizione1907"
+file = "File:Catania, Chiosco Inserra (1907).jpg"
+anno = 1907
+luogo = "Catania"
+comune = "087015"
+alt = "Un padiglione bianco pieno di stucchi, con un grande arco, due guglie con le bandiere e un orologio."
+titolo = "Il chiosco dell'Esposizione"
+descrizione = "Nel 1907 Catania ospitò una grande esposizione, con i padiglioni in stile Liberty: questo è il chiosco Inserra. La foto è nel libro sulla città pubblicato quell'anno da Federico De Roberto, l'autore dei «Viceré»."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+ritaglio = [0, 0, 0, 6]
+dal = "2026-12-28"
+
+[[foto]]
+id = "termini1908"
+file = "File:Un attelage à Termini (Sicile) - btv1b532069810.jpg"
+anno = 1908
+da = 1906
+a = 1909
+luogo = "Termini Imerese"
+comune = "082070"
+alt = "Un uomo in groppa a un mulo e tre persone su un carretto tirato da un cavallo bianco; dietro, le case di un paese."
+titolo = "Per strada a Termini"
+descrizione = "Un mulo carico e un carretto con le ruote alte: così ci si muoveva a Termini Imerese all'inizio del Novecento. La foto è dell'agenzia di stampa parigina Rol; l'anno preciso non si sa, siamo tra il 1906 e il 1909."
+autore = "Agence Rol, Bibliothèque nationale de France"
+licenza = "pubblico dominio"
+ritaglio = [2, 4.4, 6.6, 4.6]
+dal = "2026-12-28"
+
+[[foto]]
+id = "baracche1909"
+file = "File:Earthquake of 1908 Messina - Cooking a meal - refugees' camp.jpg"
+anno = 1909
+luogo = "Messina"
+comune = "083048"
+alt = "Uomini, donne e tanti bambini davanti a baracche di legno; in mezzo al cortile, una pentola sul fuoco."
+titolo = "Tra le baracche dei terremotati"
+descrizione = "Luglio 1909: sette mesi dopo il terremoto si cucina all'aperto, in un campo di baracche per chi ha perso la casa. A Messina di baracche si sarebbe parlato ancora per più di un secolo."
+autore = "fotografo sconosciuto, Library of Congress"
+licenza = "pubblico dominio"
+ritaglio = [0, 0, 0, 10]
+dal = "2026-12-28"
+
+[[foto]]
+id = "tonnara1909"
+file = "File:FMIB 41223 Wild Scene at the Tuna Nets, Sicily The tunas are trying to escape, and the men are gaffing and spearing them.jpeg"
+anno = 1909
+da = 1900
+a = 1909
+luogo = "Favignana"
+comune = "081009"
+alt = "Uomini in fila su una lunga barca, sopra un'acqua bianca di schiuma; dietro, un monte."
+titolo = "La mattanza"
+descrizione = "I tonni sono chiusi nell'ultima camera della rete e i tonnaroti li tirano su con gli uncini. La foto uscì nel 1909 in un libro americano di storie di pesca."
+autore = "da un libro di C. F. Holder e D. S. Jordan"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "etna1910"
+file = "File:Photographers on hillside photographing Mt. Etna eruption LCCN2014684574.jpg"
+anno = 1910
+luogo = "Etna"
+alt = "Quattro uomini su un pendio del vulcano; uno lavora dietro una macchina su treppiede, davanti a una nuvola di fumo."
+titolo = "Il cinematografo sull'Etna"
+descrizione = "Nella primavera del 1910 l'Etna è in eruzione e qualcuno ci porta la cinepresa. Il cinema aveva appena quindici anni, ma aveva già capito che i vulcani fanno spettacolo."
+autore = "Bain News Service, Library of Congress"
+licenza = "pubblico dominio"
+ritaglio = [5.8, 15.4, 6.4, 6.2]
+dal = "2026-12-28"
+
+[[foto]]
+id = "averna1911"
+file = "File:Laboratorio dello Stabilimento dei F.lli Averna di Caltanissetta, 1911 - san dl SAN IMG-00001330.jpg"
+anno = 1911
+luogo = "Caltanissetta"
+comune = "085004"
+alt = "Alcuni uomini al lavoro in un locale con botti, bottiglie, una macchina a ruota e un grande recipiente di metallo."
+titolo = "Il laboratorio Averna"
+descrizione = "Dal laboratorio dei Fratelli Averna usciva l'amaro nato a Caltanissetta nel 1868. La foto fu pubblicata nel 1911 dalla rivista «La Sicilia Illustrata»."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+ritaglio = [5.8, 3, 5.4, 8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "tram1912"
+file = "File:Tram 18 Palermo Via Roma.jpg"
+anno = 1912
+luogo = "Palermo"
+comune = "082053"
+alt = "Un tram con ghirlande e bandierine passa davanti a un palazzo signorile; per strada, qualche passante."
+titolo = "Il tram nuovo di via Roma"
+descrizione = "24 luglio 1912: si inaugura la linea di via Roma e il tram passa vestito a festa. Anche la strada era nuova: per aprirla si erano demoliti interi isolati del centro storico."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+ritaglio = [0.6, 3.5, 5.8, 17.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "targa1913"
+file = "File:Grid at the 1913 Targa Florio.jpg"
+anno = 1913
+luogo = "Palermo"
+comune = "082053"
+alt = "Automobili da corsa con grandi numeri dipinti, ferme in un cortile pieno di uomini con la paglietta."
+titolo = "Prima della Targa Florio"
+descrizione = "Maggio 1913: le automobili aspettano il via a Palermo. Quell'anno la Targa Florio non si correva sulle Madonie, ma tutto intorno alla Sicilia, in due giorni: la vinse Felice Nazzaro, su una macchina costruita da lui."
+autore = "Agence Meurisse, Bibliothèque nationale de France"
+licenza = "pubblico dominio"
+ritaglio = [7.4, 1, 1, 2]
+dal = "2026-12-28"
+
+[[foto]]
+id = "acireale1914"
+file = "File:Aardbeving Sicilië 1914 Mensen staan met hun weinige bezittingen die over zijn en een paar, SFA022814176.jpg"
+anno = 1914
+luogo = "Pendici dell'Etna, vicino ad Acireale"
+alt = "Le macerie di un paese; davanti, dei muli carichi, un uomo, sedie e altri mobili messi in salvo."
+titolo = "Dopo il terremoto"
+descrizione = "L'8 maggio 1914 un terremoto distrusse Linera e fece gravi danni nei paesi intorno ad Acireale. Si carica sui muli quello che si è salvato: le sedie, un baule, un cesto."
+autore = "M. Branger"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "candelore1915"
+file = "File:Catania I cannalori.jpg"
+anno = 1915
+luogo = "Catania"
+comune = "087015"
+alt = "Una piazza piena di gente attorno a grandi ceri decorati con statue, fiori e lampade."
+titolo = "Le candelore di Sant'Agata"
+descrizione = "4 febbraio 1915, festa di Sant'Agata: escono i «cannalori», i ceri giganti delle antiche corporazioni di mestiere, portati a spalla per le strade. Succede ancora ogni anno."
+autore = "Salvatore Sciuto"
+licenza = "pubblico dominio"
+ritaglio = [1.4, 11.8, 1.8, 2.4]
+dal = "2026-12-28"
+
+[[foto]]
+id = "saline1923"
+file = "File:ETH-BIB-Trapani, Salzgärten, mit 3 Herren-Dia 247-03464.tif"
+anno = 1923
+luogo = "Trapani"
+comune = "081021"
+alt = "Tre uomini camminano sull'argine di una salina e si specchiano nell'acqua; a destra, un mucchio di sale coperto di tegole rosse."
+titolo = "Tre signori alle saline"
+descrizione = "Una passeggiata sull'argine, in giacca e cappello, tra le vasche delle saline. Le tegole proteggono i mucchi di sale dalla pioggia: si fa ancora così. I colori furono dipinti a mano sulla lastra da Margrit Wehrli-Frey."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [7.2, 5.3, 6.6, 12]
+dal = "2026-12-28"
+
+[[foto]]
+id = "lipari1924"
+file = "File:ETH-BIB-Lipari, Kastell, Landungsplatz und Capitaneria del Porto-Dia 247-03922.tif"
+anno = 1924
+luogo = "Lipari"
+comune = "083041"
+alt = "Barche tirate in secco su una spiaggia, una chiesetta che sembra sul mare e, a sinistra, una rocca a picco."
+titolo = "Marina Corta"
+descrizione = "Marina Corta, il porticciolo di Lipari ai piedi della rocca del castello, quando le barche si tiravano ancora a riva a forza di braccia. La lastra del geologo svizzero Leo Wehrli fu colorata a mano."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [7.2, 5.6, 7.2, 9.6]
+dal = "2026-12-28"
+
+[[foto]]
+id = "vicolo1924"
+file = "File:ETH-BIB-Palermo, Gasse mit Wäsche-Dia 247-03903.tif"
+anno = 1924
+luogo = "Palermo"
+comune = "082053"
+alt = "Un vicolo stretto e in ombra con il bucato steso da un lato all'altro; in fondo, gente attorno a un carro carico."
+titolo = "I panni stesi"
+descrizione = "Il bucato appeso tra un balcone e l'altro, sopra le teste e sopra un carro carico: un vicolo di Palermo intorno al 1924. I colori sono dipinti a mano, uno straccio alla volta."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [14.9, 4.8, 14.8, 12.2]
+dal = "2026-12-28"
+
+[[foto]]
+id = "racalmuto1926"
+file = "File:ETH-BIB-Racalmuto, Platz und Kirche-Dia 247-04226.tif"
+anno = 1926
+luogo = "Racalmuto"
+comune = "084029"
+alt = "Una via di paese con gente a passeggio e le tende dei negozi; in fondo, una chiesa con due campanili."
+titolo = "Il corso di Racalmuto"
+descrizione = "Racalmuto quando viveva di zolfo e di sale. Quell'anno lo scrittore Leonardo Sciascia, che era nato qui, ne compiva cinque. La lastra fu colorata a mano."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.9, 5.5, 1.7, 8.9]
+dal = "2026-12-28"
+
+[[foto]]
+id = "zolfo1926"
+file = "File:ETH-BIB-Racalmuto, Ausschmelzen-Dia 247-04232.tif"
+anno = 1926
+luogo = "Racalmuto"
+comune = "084029"
+alt = "Un uomo con il panciotto rosso guarda delle forme di legno piene di una materia gialla, in un locale buio."
+titolo = "Lo zolfo appena fuso"
+descrizione = "In una zolfara di Racalmuto lo zolfo fuso si raffredda nelle forme di legno: ne usciranno i pani da caricare sui carri e poi sulle navi. Il giallo è dipinto a mano sulla lastra, ma il colore dello zolfo era quello."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.7, 5.3, 1.8, 8.5]
+dal = "2026-12-28"
+
+[[foto]]
+id = "stazione1926"
+file = "File:Palerme, la gare - btv1b53161686z.jpg"
+anno = 1926
+luogo = "Palermo"
+comune = "082053"
+alt = "Una grande stazione con i portici e l'orologio; davanti passano una carrozza al trotto e un tram."
+titolo = "La stazione centrale"
+descrizione = "Davanti alla stazione centrale di Palermo passano una carrozza, un tram e quasi nessuna automobile. La foto è dell'agenzia francese Rol, che nell'aprile del 1926 era in Sicilia per la Targa Florio."
+autore = "Agence Rol, Bibliothèque nationale de France"
+licenza = "pubblico dominio"
+ritaglio = [1.9, 3.3, 2.2, 3.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "empedocle1927"
+file = "File:ETH-BIB-Porto Empedocle, Schwefel einschiffen-Dia 247-04245.tif"
+anno = 1927
+luogo = "Porto Empedocle"
+comune = "084028"
+alt = "Un molo con i velieri ormeggiati; alcuni uomini scaricano grossi blocchi da un carro tirato da un mulo."
+titolo = "Lo zolfo si imbarca"
+descrizione = "I pani di zolfo delle miniere dell'interno arrivavano sui carri fino al molo di Porto Empedocle, e da lì prendevano il mare. Qualche carico, come si vede, viaggiava ancora a vela."
+autore = "Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.7, 5.6, 1.6, 10.3]
+dal = "2026-12-28"
+
+[[foto]]
+id = "mascali1928"
+file = "File:Eruption de l'Etna (Pacific) - btv1b53210637q.jpg"
+anno = 1928
+luogo = "Versante orientale dell'Etna"
+alt = "Una parete di roccia nera e fumante schiaccia un edificio bianco; davanti, curiosi e fotografi con il treppiede."
+titolo = "La lava e i fotografi"
+descrizione = "Novembre 1928: la lava, alta come una casa, avanza e schiaccia un edificio, mentre fotografi e operatori aspettano con il cavalletto. In quei giorni l'eruzione seppellì quasi tutto il paese di Mascali."
+autore = "Pacific and Atlantic, Agence Rol"
+licenza = "pubblico dominio"
+ritaglio = [1.8, 5, 2.6, 9.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "maccheroni1932"
+file = "File:ETH-BIB-Palermo, Maccaroni-Fabrik-Dia 247-F-00569.tif"
+anno = 1932
+luogo = "Palermo"
+comune = "082053"
+alt = "Bambini attorno a un banco all'aperto; sopra di loro la pasta è appesa ad asciugare come il bucato."
+titolo = "La pasta stesa ad asciugare"
+descrizione = "La bottega di un maccheronaio a Palermo: la pasta lunga si asciuga all'aria, sulle canne, e i bambini aspettano sotto. La diapositiva è del 1932, i colori furono dipinti a mano l'anno dopo."
+autore = "Collezione Leo Wehrli, ETH-Bibliothek Zürich"
+licenza = "CC BY-SA 4.0"
+ritaglio = [20.2, 6.5, 20.4, 15]
+dal = "2026-12-28"
+
+[[foto]]
+id = "rancio1933"
+file = "File:Militari 12° Reggimento Genio Palermo.jpg"
+anno = 1933
+da = 1932
+a = 1934
+luogo = "Palermo"
+comune = "082053"
+alt = "Sette soldati in divisa mangiano dalla gavetta, in piedi e accovacciati; qualcuno sorride."
+titolo = "L'ora del rancio"
+descrizione = "Soldati del 12° Reggimento Genio di Palermo con la gavetta in mano, intorno al 1933. La foto stava nell'archivio di una famiglia: chissà quante ce ne sono ancora nei cassetti."
+autore = "archivio della famiglia Riggio"
+licenza = "CC BY-SA 3.0"
+ritaglio = [0, 0, 1.4, 0]
+dal = "2026-12-28"
+
+[[foto]]
+id = "caltanissetta1935"
+file = "File:Comune di CL anni 30.jpg"
+anno = 1935
+da = 1930
+a = 1939
+luogo = "Caltanissetta"
+comune = "085004"
+alt = "Una piazza piena di uomini in giacca e cappello che parlano a gruppi; tra loro, due automobili."
+titolo = "In piazza a Caltanissetta"
+descrizione = "Gli uomini in piazza davanti al municipio di Caltanissetta, a parlare di lavoro e di affari. La foto è degli anni Trenta: l'anno preciso non lo conosciamo."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+ritaglio = [0, 0, 0, 8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "sfollati1943"
+file = "File:Bundesarchiv N 1603 Bild-210, Messina, Flüchtlingswagen.jpg"
+anno = 1943
+luogo = "Messina"
+comune = "083048"
+alt = "Due buoi tirano un carro carico di sedie e mobili lungo un viale di palme, vicino al mare."
+titolo = "La casa sul carro"
+descrizione = "Luglio 1943: con i bombardamenti e lo sbarco alleato chi può lascia Messina, portandosi dietro la casa. La fotografò a colori il tedesco Horst Grund, che seguiva la guerra come cineoperatore."
+autore = "Horst Grund, Bundesarchiv, N 1603 Bild-210"
+licenza = "CC BY-SA 3.0 de"
+dal = "2026-12-28"
+
+[[foto]]
+id = "uva1943"
+file = "File:An Eighth Army soldier enjoys being fed grapes by a local girl in Sicily, August 1943. TR1247.jpg"
+anno = 1943
+luogo = "Sicilia"
+alt = "Una ragazza imbocca un soldato con un chicco d'uva; sono seduti sul muso di un'automobile militare."
+titolo = "Un chicco d'uva"
+descrizione = "Agosto 1943: un soldato dell'Ottava Armata britannica e una ragazza siciliana, in una delle rare foto a colori di quei giorni. La scattò un fotografo ufficiale, e si vede: è una scena messa in posa."
+autore = "Lt. L. Chetwyn, War Office"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "concerto1943"
+file = "File:Allied soldiers listening to a band concert in Syracuse, Sicily, September 1943 (24358216053).jpg"
+anno = 1943
+luogo = "Siracusa"
+comune = "089017"
+alt = "Alcuni soldati a braccia conserte appoggiati a un muro; sopra di loro, due donne guardano da un balcone."
+titolo = "Il concerto in piazza"
+descrizione = "Settembre 1943, Siracusa: suona la banda, e ad ascoltarla ci sono i soldati alleati, sotto, e due donne dal balcone. Lo sbarco era stato due mesi prima."
+autore = "Nick Parrino, Office of War Information"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "sciacca1949"
+file = "File:Photo Film shooting of the movie In nome della legge (In the Name of the Law), directed by Pietro Germi, set in Sicily in the province of Agrigento 1949 - Touring Club Italiano 04 0675.jpg"
+anno = 1949
+da = 1948
+a = 1949
+luogo = "Sciacca"
+comune = "084041"
+alt = "In campagna, un gruppo di persone attorno a una macchina da presa su binari; uno regge un pannello, altri sono in groppa ai muli."
+titolo = "Sul set di «In nome della legge»"
+descrizione = "Nella campagna di Sciacca si gira «In nome della legge» di Pietro Germi, uno dei primi film italiani sulla mafia. Uscì nel 1949."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.4, 3, 3.6, 2.3]
+dal = "2026-12-28"
+
+[[foto]]
+id = "nasse1955"
+file = "File:Sicilia Anni 50 - pescatore con nasse.jpg"
+anno = 1955
+da = 1950
+a = 1959
+luogo = "Aci Trezza"
+comune = "087002"
+alt = "Un pescatore in piedi sulla barca sistema grandi nasse intrecciate; dietro, scogli alti come torri."
+titolo = "Il pescatore con le nasse"
+descrizione = "Le nasse sono trappole intrecciate a mano: il pesce entra e non trova più l'uscita. Dietro si riconoscono i faraglioni di Aci Trezza. La foto è degli anni Cinquanta, l'anno preciso non si sa."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "catania1955"
+file = "File:Filobus di Catania 01.jpeg"
+anno = 1955
+da = 1950
+a = 1959
+luogo = "Catania"
+comune = "087015"
+alt = "Un filobus accanto a un carro tirato da un cavallo e carico di ceste fino all'altezza dei balconi."
+titolo = "Il filobus e il cavallo"
+descrizione = "Via Plebiscito, a Catania: un filobus e un carro carico di ceste si dividono la strada. Siamo negli anni Cinquanta, non sappiamo in quale di preciso."
+autore = "fotografo sconosciuto"
+licenza = "pubblico dominio"
+ritaglio = [0, 0, 0, 11]
+dal = "2026-12-28"
+
+[[foto]]
+id = "mondello1957"
+file = "File:PA-Palermo-1957-Mondello-stabilimento-balneare.jpg"
+anno = 1957
+luogo = "Mondello, Palermo"
+comune = "082053"
+alt = "Una spiaggia con le palme vista da un pontile coperto; sul pontile, ragazzi in costume da bagno."
+titolo = "I bagni di Mondello"
+descrizione = "L'ingresso dello stabilimento balneare di Mondello, in una cartolina del 1957. Lo stabilimento, in stile Liberty e costruito sull'acqua, era lì dal 1913."
+autore = "cartolina, collezione Albertomos"
+licenza = "pubblico dominio"
+ritaglio = [5.6, 6.9, 4.2, 6.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "pescheria1960"
+file = "File:Piazza mercato del pesce - 1960 (Trapani).jpg"
+anno = 1960
+luogo = "Trapani"
+comune = "081021"
+alt = "Una fontana con la statua di Venere davanti a un porticato; ai lati, persone in giacca e cappotto."
+titolo = "La Venere del mercato"
+descrizione = "La fontana con la Venere in mezzo alla piazza del Mercato del Pesce di Trapani: i banchi stavano sotto gli archi, tutto intorno. Il mercato poi si è spostato, la Venere no."
+autore = "Vito Rallo"
+licenza = "CC BY 3.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "limoni1961"
+file = "File:Photo Irrigation of a lemon plantation 1961 - Touring Club Italiano 13080.jpg"
+anno = 1961
+luogo = "Un limoneto siciliano"
+alt = "L'acqua esce di getto da un canaletto in muratura e corre verso un frutteto."
+titolo = "L'acqua ai limoni"
+descrizione = "Si alza la paratoia e l'acqua corre dalla «saia», il canaletto in muratura, fino ai piedi degli alberi. La parola viene dall'arabo, come tante altre dei giardini di agrumi."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.4, 1.6, 2, 2.1]
+dal = "2026-12-28"
+
+[[foto]]
+id = "campofranco1962"
+file = "File:Photo View of the kainite warehouse, with a scraper machine in the foreground 1962 - Touring Club Italiano 06.4932-01.jpg"
+anno = 1962
+luogo = "Campofranco"
+comune = "085005"
+alt = "Un enorme capannone a volta pieno di polvere chiara, con una grande macchina e, accanto, un uomo piccolissimo."
+titolo = "Montagne di kainite"
+descrizione = "Nel magazzino della Montecatini, a Campofranco, una macchina raschia la kainite, il minerale da cui si ricavava il potassio per i concimi. L'uomo in piedi sulla macchina dà l'idea delle proporzioni."
+autore = "Archivio Storico del Touring Club Italiano"
+licenza = "CC BY-SA 4.0"
+ritaglio = [1.4, 1.8, 1.5, 2.8]
+dal = "2026-12-28"
+
+[[foto]]
+id = "rimorchiatore1963"
+file = "File:Palermo in most probably 1963 (if not 1960) 01.jpg"
+anno = 1963
+da = 1960
+a = 1963
+luogo = "Palermo"
+comune = "082053"
+alt = "Un rimorchiatore bianco e blu nel porto; dietro, due palazzi molto alti e le montagne."
+titolo = "Un rimorchiatore nel porto di Palermo"
+descrizione = "Dietro il rimorchiatore spuntano i palazzoni appena costruiti: sono gli anni in cui Palermo cambiò faccia, in fretta e senza regole. Chi ha pubblicato la foto pensa che sia del 1963, ma non esclude il 1960."
+autore = "Anidaat"
+licenza = "CC BY-SA 4.0"
+ritaglio = [0, 8, 0, 14]
+dal = "2026-12-28"
+
+[[foto]]
+id = "cerda1964"
+file = "File:CH-KBAR - Olivenbäume schneiden - KB-021402.tif"
+anno = 1964
+luogo = "Cerda"
+comune = "082028"
+alt = "Quattro uomini in piedi tra i rami di un grande ulivo, uno di loro su una scala."
+titolo = "La potatura degli ulivi"
+descrizione = "Quattro potatori in equilibrio sullo stesso ulivo, a Cerda. Li fotografò lo svizzero Herbert Maeder."
+autore = "Herbert Maeder, Kantonsbibliothek Appenzell Ausserrhoden"
+licenza = "CC BY-SA 4.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "sambuca1966"
+file = "File:Lotte contadine a Sambuca di Sicilia.jpg"
+anno = 1966
+da = 1965
+a = 1966
+luogo = "Sambuca di Sicilia"
+comune = "084034"
+alt = "Una trentina di uomini in piedi su una strada di campagna, con le bandiere."
+titolo = "La terra a chi la lavora"
+descrizione = "I contadini di Sambuca in marcia per occupare le terre incolte del feudo Misilbesi, tra il 1965 e il 1966. Le lotte per la terra, in Sicilia, andavano avanti da generazioni."
+autore = "archivio Giuseppe Sparacino"
+licenza = "CC BY-SA 4.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "belice1968"
+file = "File:Austrian Red Cross Help 2.jpg"
+anno = 1968
+luogo = "Bonagia, Valderice"
+comune = "081022"
+alt = "Una colonna di camion militari e due automobili con la croce rossa, su una strada sotto una montagna."
+titolo = "Gli aiuti per il Belice"
+descrizione = "Nel gennaio del 1968 il terremoto distrusse Gibellina, Poggioreale, Salaparuta e Montevago. Questa è una colonna di aiuti dell'Esercito italiano e della Croce Rossa austriaca, vicino a Trapani."
+autore = "Karl Oppolzer"
+licenza = "CC BY-SA 3.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "sciacca1973"
+file = "File:Sciacca Train station 1973.jpg"
+anno = 1973
+luogo = "Sciacca"
+comune = "084041"
+alt = "Una locomotiva a vapore che fuma e un piccolo treno color sabbia, in una stazione tra le palme."
+titolo = "Il vapore a Sciacca"
+descrizione = "Marzo 1973: nella stazione di Sciacca una locomotiva a vapore fuma ancora, accanto a un'automotrice diesel. Era la ferrovia a scartamento ridotto tra Castelvetrano e Porto Empedocle, oggi chiusa."
+autore = "Bernhard Studer"
+licenza = "pubblico dominio"
+dal = "2026-12-28"
+
+[[foto]]
+id = "circumetnea1975"
+file = "File:Automotrice FCE AL 542.jpg"
+anno = 1975
+luogo = "Catania"
+comune = "087015"
+alt = "Un'automotrice blu e rossa sui binari in mezzo a una strada di città; accanto, un'utilitaria verde."
+titolo = "La Circumetnea in mezzo alla strada"
+descrizione = "Il treno della Circumetnea passa in corso Italia, tra i palazzi e le automobili parcheggiate. Dal 1999, in questa parte della città, si viaggia sottoterra con la metropolitana."
+autore = "Werner Hardmeier"
+licenza = "pubblico dominio"
+ritaglio = [0, 0, 0.8, 5.2]
+dal = "2026-12-28"
+
+[[foto]]
+id = "pupi1978"
+file = "File:Paolo Monti - Servizio fotografico (Cefalù, 1978) - BEIC 6333131.jpg"
+anno = 1978
+da = 1970
+a = 1978
+luogo = "Cefalù"
+comune = "082027"
+alt = "Sei pupi con l'armatura dorata e il pennacchio, appesi in fila."
+titolo = "Paladini in fila"
+descrizione = "Pupi appesi in una bottega di Cefalù, negli anni Settanta: la scheda d'archivio indica il 1978. L'Opera dei pupi, dal 2001, è riconosciuta dall'UNESCO come patrimonio dell'umanità."
+autore = "Paolo Monti, Fondo Paolo Monti (BEIC)"
+licenza = "CC BY-SA 4.0"
+ritaglio = [0, 0, 0, 4]
+dal = "2026-12-28"
+
+[[foto]]
+id = "neve1985"
+file = "File:Favara Piazza Cavour nevicata anni ottanta.jpg"
+anno = 1985
+da = 1980
+a = 1989
+luogo = "Favara"
+comune = "084017"
+alt = "Una piazza con gli alberi e le automobili parcheggiate, sotto una fitta nevicata."
+titolo = "La neve a Favara"
+descrizione = "Nevica in piazza Cavour, a pochi chilometri dal mare di Agrigento: quasi un avvenimento. Della foto sappiamo solo che è degli anni Ottanta."
+autore = "Toni Pecoraro"
+licenza = "CC BY-SA 4.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "favara1983"
+file = "File:Favara, 1983. Un momento di gioia spontanea in Via Brindisi.jpg"
+anno = 1983
+luogo = "Favara"
+comune = "084017"
+alt = "Dall'alto di un palazzo in costruzione cade una nuvola di polvere bianca; in strada, un gruppo di bambini guarda."
+titolo = "La cascata di polvere"
+descrizione = "Via Brindisi, 1983: da un palazzo in costruzione rovesciano giù una cascata di polvere bianca, e per i bambini del quartiere è subito uno spettacolo."
+autore = "Toni Pecoraro"
+licenza = "CC0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "duomo1986"
+file = "File:Catania-104-Elefant-Santa Agata-1986-gje.jpg"
+anno = 1986
+luogo = "Catania"
+comune = "087015"
+alt = "Una cattedrale barocca e la fontana dell'elefante, circondate da automobili, motorini e autobus arancioni."
+titolo = "Piazza Duomo in mezzo al traffico"
+descrizione = "Giugno 1986: automobili, motorini e autobus arancioni passano ancora davanti alla cattedrale e all'elefante. Oggi la piazza è dei pedoni."
+autore = "Gerd Eichmann"
+licenza = "CC BY-SA 4.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "chiosco1986"
+file = "File:Palermo-112-Kiosk-1986-gje.jpg"
+anno = 1986
+luogo = "Palermo"
+comune = "082053"
+alt = "Un chiosco di legno scuro con il tetto a punta e l'insegna dei tabacchi; davanti, alcune utilitarie parcheggiate."
+titolo = "Il chiosco di piazza Verdi"
+descrizione = "Il chiosco Vicari, davanti al Teatro Massimo: lo disegnò Ernesto Basile e fu costruito nel 1897, l'anno in cui il teatro aprì. Nel giugno del 1986 vendeva sigarette e valori bollati."
+autore = "Gerd Eichmann"
+licenza = "CC BY-SA 4.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "funivia1986"
+file = "File:Aetna-132-zerstoerte Bergstation der Seilbahn-1986-gje.jpg"
+anno = 1986
+luogo = "Etna"
+alt = "I resti di un edificio e un pilone rosso su un pendio di lava nera; davanti, un pullman bianco e rosso."
+titolo = "La funivia distrutta"
+descrizione = "Quel che restava della stazione della funivia dell'Etna nel giugno del 1986: l'aveva distrutta un'eruzione. L'hanno ricostruita ogni volta: è successo in tutto cinque volte."
+autore = "Gerd Eichmann"
+licenza = "CC BY-SA 4.0"
+dal = "2026-12-28"
+
+[[foto]]
+id = "ragusa1988"
+file = "File:Eagles Supportres Ragusa '88.jpg"
+anno = 1988
+luogo = "Ragusa"
+comune = "088009"
+alt = "Una gradinata piena di tifosi, con bandiere bianche e azzurre, striscioni e fumogeni."
+titolo = "La curva del Ragusa"
+descrizione = "I tifosi del Ragusa allo stadio comunale nel 1988, tra bandiere e fumogeni. Oggi lo stadio è intitolato ad Aldo Campo."
+autore = "Sal73x"
+licenza = "CC BY-SA 3.0"
+ritaglio = [0, 20, 0, 13]
+dal = "2026-12-28"
+
+[[foto]]
+id = "mercato1992"
+file = "File:1992 in Palermo market street Sicily Sicilia Italy.jpg"
+anno = 1992
+luogo = "Palermo"
+comune = "082053"
+alt = "Una strada stretta di notte, deserta, sotto una fila di luminarie a forma di stella cometa."
+titolo = "Le comete e il mercato chiuso"
+descrizione = "Fine dicembre 1992, verso mezzanotte, nella parte vecchia di Palermo: il mercato ha chiuso, le comete di Natale sono ancora accese."
+autore = "Acabashi"
+licenza = "CC BY-SA 4.0"
+ritaglio = [10, 0, 8, 40]
+dal = "2026-12-28"
+
+[[foto]]
+id = "borgo1994"
+file = "File:Borgo-1994.png"
+anno = 1994
+luogo = "Catania"
+comune = "087015"
+alt = "Una strada di notte piena di folla e di bancarelle, sotto un grande arco di luci."
+titolo = "La notte di Sant'Agata"
+descrizione = "5 febbraio 1994, ultima notte della festa di Sant'Agata: la folla del Borgo scorre sotto le luminarie, mossa dal tempo lungo della macchina fotografica."
+autore = "Salvatore Quartarone"
+licenza = "CC BY-SA 2.5"
+ritaglio = [0, 10, 0, 4.6]
+dal = "2026-12-28"
+
+[[foto]]
+id = "canicatti1999"
+file = "File:E636-144canicatti1999-04-02.jpg"
+anno = 1999
+luogo = "Canicattì"
+comune = "084011"
+alt = "Una locomotiva elettrica marrone sui binari di una stazione, sotto un cielo con poche nuvole."
+titolo = "Una vecchia signora a Canicattì"
+descrizione = "2 aprile 1999: una locomotiva E.636, ancora con i colori di una volta, castano e isabella. Le Ferrovie ne fecero costruire più di quattrocento, a partire dal 1940."
+autore = "PetrS."
+licenza = "CC BY-SA 3.0"
+ritaglio = [0, 1, 0.6, 1.4]
+dal = "2026-12-28"

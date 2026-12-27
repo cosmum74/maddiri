@@ -12,7 +12,7 @@ Giochi e mappe sul siciliano: **Comu parri?**, il quiz che indovina il tuo paese
 - **A parola dû jornu** (`parola/`), **U sapivi?** (`sapivi/`, piccole storie sulla Sicilia, una al giorno nella pagina iniziale), **Maddiri in numeri** (`numeri/`) e **Cunta puru tu** (`cunta/`), dove i visitatori propongono parole e proverbi che compaiono sul sito solo dopo che li hai approvati.
 - Alla fine di ogni gioco si può creare una **cartolina** del risultato, un'immagine da mandare su WhatsApp, disegnata nel browser.
 
-Costo: 0 €, finché Unni si? resta nelle quote gratuite di Google (circa 5.000 partite al mese, vedi sotto). Manutenzione: praticamente nessuna.
+Costo: 0 €. Il sito si tiene da solo dentro le quote gratuite di Google (circa 5.000 partite di Unni si? al mese, vedi sotto). Manutenzione: praticamente nessuna.
 
 Nel codice il gioco con Street View si chiama ancora `paisi` (il suo primo nome): file, funzioni e tabelle del database. Per chi gioca conta solo il nome scritto in `contenuti/sito.toml`.
 
@@ -34,13 +34,9 @@ Prima di tutto estrai `maddiri.zip` (su Windows: tasto destro → **Estrai tutto
 
 Per aggiornare: copia i file nuovi dentro la cartella `maddiri` (sostituendo quelli vecchi), apri GitHub Desktop, scrivi due parole nel riquadro **Summary**, clicca **Commit to main** e poi **Push origin**.
 
-**Dal browser.** GitHub accetta al massimo 100 file per volta e il progetto ne ha circa 110, quindi si carica in due volte. Usa Chrome o Edge e trascina sempre **cartelle intere** dalla pagina principale del repository: un file trascinato da solo finisce nella cartella che stai guardando, non in quella giusta.
+**Dal browser.** GitHub accetta al massimo 100 file per volta e il progetto ne ha circa 180, quindi per il primo caricamento è molto più comodo GitHub Desktop. Dal browser vanno benissimo gli aggiornamenti, che hanno pochi file: dalla pagina principale del repository **Add file → Upload files**, trascina insieme le cartelle dell'aggiornamento (`public`, `lib`, `contenuti`…) e premi **Commit changes**. Trascina sempre **cartelle intere**: un file da solo finisce nella cartella che stai guardando, non in quella giusta.
 
-1. Su [github.com](https://github.com) crea un nuovo repository chiamato `maddiri` (pubblico o privato, va bene uguale), senza README né altri file.
-2. Clicca **uploading an existing file**, trascina la cartella `public` (circa 90 file) e clicca **Commit changes**.
-3. Torna alla pagina principale del repository, **Add file → Upload files**, trascina insieme le cartelle `functions`, `lib`, `contenuti`, `strumenti` e il file `README.md`, poi **Commit changes**.
-
-Se compare «Yowza, that's a lot of files», ricarica la pagina prima di riprovare. Se qualche file è finito nel posto sbagliato, la cosa più semplice è cancellare il repository (**Settings**, in fondo alla pagina **Delete this repository**) e ricominciare.
+Se compare «Yowza, that's a lot of files», ricarica la pagina prima di riprovare.
 
 ### 2. Pubblicare con Cloudflare Pages
 
@@ -72,16 +68,19 @@ Se Cloudflare ti ha dato un indirizzo diverso (per esempio `maddiri-abc.pages.de
 
 ### 5. Attivare Unni si? (Google Street View, circa 15 minuti)
 
-Unni si? usa Street View e le mappe di Google, che chiedono un account Google Cloud con una carta di pagamento anche per l'uso gratuito. Ogni mese Google regala 5.000 caricamenti di Street View e 10.000 di mappe: ogni partita ne usa uno di ciascuno, quindi fino a circa 5.000 partite al mese non si paga niente. La ricerca dei posti (i «metadati» di Street View) è sempre gratuita. Al punto 5 c'è il limite giornaliero che evita di pagare anche se il gioco diventasse popolare.
+Unni si? usa Street View e le mappe di Google, che chiedono un account Google Cloud con una carta di pagamento anche per l'uso gratuito. Ogni mese Google regala 5.000 caricamenti di Street View e 10.000 di mappe: ogni partita ne usa uno di ciascuno, quindi fino a circa 5.000 partite al mese non si paga niente. Chi dopo la partita del giorno ne gioca altre senza cambiare pagina non ne usa di nuovi. La ricerca dei posti (i «metadati» di Street View) è sempre gratuita. Al punto 5 ci sono i limiti che evitano di pagare anche se il gioco diventasse popolare.
 
 1. Entra su [console.cloud.google.com](https://console.cloud.google.com) con un account Google e crea un progetto chiamato `maddiri`.
-2. **Fatturazione**: collega un account di fatturazione al progetto (serve la carta). Consiglio: in **Fatturazione → Budget e avvisi** crea un budget di 1 € con avviso via email, così sai subito se succede qualcosa di strano.
+2. **Fatturazione**: collega un account di fatturazione al progetto (serve la carta). Consiglio: in **Fatturazione → Budget e avvisi** crea un budget di 1 € con avviso via email, così sai subito se succede qualcosa di strano. Se l'account Google Cloud è nuovo, all'inizio è in **prova gratuita per 90 giorni**: quando finisce, se non lo hai passato all'account completo (il pulsante **Attiva** o **Esegui l'upgrade** in alto nella console), Google chiude la fatturazione e Unni si? si ferma. Passare all'account completo non costa niente: le quote gratuite restano.
 3. **API e servizi → Libreria**: attiva **Maps JavaScript API** e **Street View Static API**.
 4. **API e servizi → Credenziali → Crea credenziali → Chiave API**, due volte:
    - **Chiave del browser**. In «Restrizioni dell'applicazione» scegli **Siti web** e aggiungi `https://maddiri.pages.dev/*` (e l'eventuale dominio tuo). In «Restrizioni API» scegli solo **Maps JavaScript API**. Copia la chiave in `contenuti/sito.toml` alla voce `google_chiave` (su GitHub basta modificare il file, vedi «Aggiornare il sito»). Questa chiave si vede nelle pagine: è normale, la protegge la restrizione sul sito.
    - **Chiave del server**. «Restrizioni dell'applicazione»: nessuna. «Restrizioni API»: solo **Street View Static API**. Questa invece è segreta: non va nei file. Su Cloudflare apri il progetto Pages `maddiri` → **Settings → Variables and Secrets → Add**, tipo **Secret**, nome `GOOGLE_CHIAVE_SERVER`, valore la chiave.
-5. **Limite giornaliero** (consigliato): in Google Cloud vai su **Google Maps Platform → Quote**, scegli **Maps JavaScript API** e abbassa il limite di caricamenti al giorno a 160. Così si resta sotto le 5.000 partite al mese; se un giorno il limite viene raggiunto, il gioco riprende il giorno dopo.
-   Il sito si ferma da solo un po' prima, a 150 partite al giorno: chi arriva dopo legge «per ora le partite sono finite: si ricomincia verso le 9 del mattino» invece di un errore di Google, e le partite libere si fermano già al 70%, così resta posto per quella del giorno. Il «giorno» è quello di Google, che ricomincia verso le 9 del mattino, ora italiana. Se alzi il limite di Google, alza anche questo: in `contenuti/sito.toml` aggiungi per esempio `paisi_partite_al_giorno = 300` (0 = nessun limite).
+5. **Limite giornaliero** (consigliato): in Google Cloud vai su **Google Maps Platform → Quote**, scegli **Maps JavaScript API** e abbassa il limite di caricamenti al giorno a 320. È solo una rete di sicurezza, il doppio delle partite: ogni partita apre una mappa e uno Street View, e Google non dice se nella quota contano una volta o due. I conti veri li fa il sito, che si ferma da solo prima:
+   - **150 partite al giorno**. Chi arriva dopo legge «per ora le partite sono finite: si ricomincia verso le 9 del mattino», con i link agli altri giochi, invece di un errore di Google. Le partite libere si fermano già al 70%, così resta posto per quella del giorno. Il «giorno» è quello di Google, che ricomincia verso le 9 del mattino, ora italiana.
+   - **4.700 partite al mese**, in ogni caso: man mano che le partite del mese si consumano, il limite del giorno si abbassa da solo (ne restano sempre almeno 100 per ogni giorno che manca).
+
+   **Per i giorni in cui pubblicizzi il sito** conviene alzare il limite del giorno, perché 150 partite possono finire in un'ora: su Google porta la quota a 2.000 al giorno e in `contenuti/sito.toml` aggiungi la riga `paisi_partite_al_giorno = 950`. Il limite del mese resta, quindi non si paga lo stesso. Se invece vuoi più partite e sei disposto a pagarle, alza anche `paisi_partite_al_mese` (0 = nessun limite).
 6. Sempre in **Variables and Secrets** aggiungi un altro Secret, `SEGRETO_PAISI`, con una frase qualunque lunga e inventata: serve a rendere imprevedibili i posti dei giorni futuri. Poi **Deployments → Retry deployment**.
 
 Prova: apri `https://maddiri.pages.dev/unnisi/` e premi «Gioca». La prima partita del giorno impiega qualche secondo in più, perché il server cerca i cinque posti del giorno.
@@ -105,9 +104,15 @@ Le parole e i proverbi proposti dai visitatori restano nascosti finché non li a
 2. Tipo **Secret**, nome `SEGRETO_GESTIONE`, valore: una frase lunga che conosci solo tu (almeno 16 caratteri, per esempio quattro parole a caso). Salva.
 3. **Deployments** → sull'ultimo deploy, menu con i tre puntini → **Retry deployment**: le variabili nuove valgono solo dai deploy successivi.
 
-Poi apri `https://maddiri.com/gestione/` (la pagina non compare nei motori di ricerca e non è linkata da nessuna parte), scrivi la parola segreta e scegli **Pubblica** o **Scarta** per ogni proposta. Il browser ricorda la parola segreta finché non chiudi la scheda. Dopo 10 tentativi sbagliati la pagina si blocca per un quarto d'ora. Le proposte scartate si cancellano da sole dopo 30 giorni; quelle pubblicate si possono togliere dal sito in ogni momento.
+Poi apri `https://maddiri.com/gestione/` (la pagina non compare nei motori di ricerca e non è linkata da nessuna parte), scrivi la parola segreta e scegli **Pubblica** o **Scarta** per ogni proposta. Nella scheda **Classifica** ci sono i nomi scelti dai giocatori di Unni si?: se uno è offensivo, **Togli dalla classifica** lo cancella e lo blocca. Il browser ricorda la parola segreta finché non chiudi la scheda. Dopo 10 tentativi sbagliati la pagina si blocca per un quarto d'ora. Le proposte scartate si cancellano da sole dopo 30 giorni; quelle pubblicate si possono togliere dal sito in ogni momento.
 
 Una proposta che ti piace può diventare una parola del giorno o un proverbio del gioco: basta aggiungerla in fondo a `contenuti/parole.toml` o `contenuti/proverbi.toml` (vedi «Cambiare qualcosa»).
+
+---
+
+### 8. Vedere quante persone visitano il sito
+
+Su Cloudflare apri **Analytics & Logs → Web Analytics**: conta le visite vere, fatte con un browser, senza cookie e senza sapere chi sono. I numeri della pagina **HTTP Traffic** sono sempre molto più alti, perché comprendono i programmi automatici che girano su tutti i siti. Quante partite si giocano si vede nella pagina `numeri/` del sito.
 
 ---
 
@@ -126,12 +131,13 @@ Ogni volta che su GitHub cambia qualcosa, Cloudflare ripubblica il sito da solo 
 Tutti i testi modificabili stanno in `contenuti/`:
 
 - `contenuti/domande.toml`: domande e risposte del quiz. Si può correggere un testo quando si vuole, ma **gli `id` non vanno mai cambiati dopo il lancio** (le risposte raccolte sono legate agli id).
-- `contenuti/sito.toml`: nome del sito e dei giochi, indirizzo, date di partenza dei giochi del giorno, numero di posti e secondi di Unni si?, chiave di Google per il browser. Gli indirizzi delle pagine (`comuparri/`, `unnisi/`, `quannu/`) invece non cambiano con i nomi: dopo la pubblicazione è meglio lasciarli così.
+- `contenuti/sito.toml`: nome del sito e dei giochi, indirizzo, date di partenza dei giochi del giorno, numero di posti e secondi di Unni si?, chiave di Google per il browser. Si possono aggiungere anche `paisi_partite_al_giorno` e `paisi_partite_al_mese` (vedi «Attivare Unni si?») e `contatto = "indirizzo@esempio.it"`, un indirizzo email che compare nella pagina `info/` per chi vuole scriverti: senza, non compare niente. Gli indirizzi delle pagine (`comuparri/`, `unnisi/`, `quannu/`) invece non cambiano con i nomi: dopo la pubblicazione è meglio lasciarli così.
 - `contenuti/parole.toml`: le parole del giorno (significato, esempio, origine). Le nuove si aggiungono in fondo; gli `id` non si cambiano.
-- `contenuti/proverbi.toml`: i proverbi di Comu si dicìa 'na vota, divisi in inizio e fine. Due proverbi non possono avere lo stesso finale (il generatore lo controlla), perché i finali sbagliati del gioco sono i finali degli altri proverbi.
+- `contenuti/proverbi.toml`: i proverbi di Comu si dicìa 'na vota, divisi in inizio e fine. Due proverbi non possono avere lo stesso finale (il generatore lo controlla), perché i finali sbagliati del gioco sono i finali degli altri proverbi. Per i proverbi nuovi vedi anche `dal`, qui sotto.
 - `contenuti/sapivi.toml`: le storie di U sapivi?, ognuna con almeno una fonte (un link `https`).
 - `contenuti/dialetti.toml`: le aree della mappa dei dialetti, con i loro testi e colori. Ogni comune sta nell'area della sua provincia, salvo quelli elencati in un'area: per spostare un paese basta scriverlo nell'elenco giusto. Il generatore unisce da solo i confini dei comuni (con `strumenti/mappa_dialetti.py`) e si ferma se un nome non corrisponde a un comune.
 - `contenuti/foto.toml`: le foto di Quannu fu?. Per aggiungerne una basta il nome del file su Wikimedia Commons, l'anno e i testi; poi `python3 strumenti/prepara_foto.py` la scarica e la ridimensiona (serve Pillow: `pip install pillow`). Vanno bene solo foto in pubblico dominio o con licenza libera, e senza persone famose.
+- `dal = "2027-01-15"`, in una foto, in un proverbio, in una parola o in una storia: il giorno in cui la novità entra nella scelta del giorno (metti il giorno dopo la pubblicazione). Fino al giorno prima le partite restano quelle di sempre, così nessuno se le vede cambiare a metà giornata; da quel giorno le novità passano per prime. Nelle partite libere compaiono subito.
 
 Su GitHub basta salvare il file: Cloudflare rigenera le pagine (vedi «Aggiornare il sito»). Sul computer invece, dopo una modifica, si rigenerano con Python 3.11 o più recente:
 
@@ -155,8 +161,7 @@ Finché le partite sono poche (meno di 300, regolabile in `sito.toml`), la stima
 - I posti del giorno sono uguali per tutti e si preparano alla prima partita; quelli di domani si preparano in anticipo. Se cambia il modo di scegliere i posti (`VERSIONE_POSTI` in `lib/paisi.js`), i giorni già preparati ma non ancora giocati da nessuno si rifanno da soli.
 - Il server tiene anche il tempo (i secondi di `paisi_secondi` in `contenuti/sito.toml`, oggi 60, più 10 di margine per il caricamento) e calcola i punti: 1000 entro 100 metri, poi `1000 × e^(−km/35)`, cioè circa 870 a 5 km, 750 a 10 km, 420 a 30 km, 240 a 50 km.
 - Classifica: chi vuole sceglie un nome (da 3 a 18 caratteri, i nomi offensivi sono rifiutati). Il server dà al browser un codice segreto e conserva solo la sua impronta: nessun altro può usare quel nome. Con lo stesso nome si gioca una sola partita del giorno. Il link «Copia il link del tuo nome» porta nome e codice su un altro dispositivo.
-- Per togliere un nome dalla classifica: Cloudflare → D1 → `maddiri` → **Console**, e
-  `DELETE FROM paisi_classifica WHERE chiave_nome = 'nomeinminuscolo';` (la `chiave_nome` è il nome in minuscolo, senza spazi né accenti). Per liberare anche il nome: `DELETE FROM paisi_giocatori WHERE chiave_nome = 'nomeinminuscolo';`.
+- Per togliere un nome dalla classifica: pagina `gestione/`, scheda **Classifica**. Il nome sparisce e nessuno può più usarlo; da lì si può anche rendere di nuovo disponibile. Le liste delle parole rifiutate in partenza sono in `lib/paisi.js` (`VIETATI`, `VIETATE_DA_SOLE`, `INNOCUI`).
 - Imbrogliare è possibile (come su ogni gioco di questo tipo, chi sa usare gli strumenti del browser può scoprire il posto): è una classifica tra amici.
 
 ## Dati raccolti
@@ -168,9 +173,9 @@ Per scaricare tutte le risposte: Cloudflare → D1 → `maddiri` → **Console**
 ## Limiti del piano gratuito
 
 - Pagine, mappe e Quannu fu?: illimitati.
-- Funzioni (i due giochi con il server): 100.000 richieste al giorno. Una partita del quiz ne usa 1, una di Unni si? circa 11.
-- Database: 100.000 righe scritte al giorno. Una partita del quiz ne scrive circa 3, una di Unni si? circa 16.
-- Google: 5.000 partite di Unni si? al mese gratis (vedi «Attivare Unni si?»). Oltre, Google fa pagare circa 14 dollari ogni 1.000 partite in più, a meno che non abbassi il limite giornaliero come spiegato sopra.
+- Funzioni (i due giochi con il server, i numeri, le proposte): 100.000 richieste al giorno. Una partita del quiz ne usa 2, una di Unni si? una quindicina.
+- Database: 100.000 righe scritte e 5 milioni lette al giorno. Una partita del quiz ne scrive circa 3, una di Unni si? una quarantina. Con 1.000 partite di Unni si? al giorno, di cui 300 in classifica, se ne leggono circa un milione e mezzo.
+- Google: 5.000 partite di Unni si? al mese gratis (vedi «Attivare Unni si?»): il sito si ferma prima. Se togli il limite del mese, Google fa pagare circa 14 dollari ogni 1.000 partite in più.
 
 Se il sito diventasse così popolare da superarli, il piano Workers Paid costa 5 dollari al mese. Fino ad allora, se un limite viene superato, le risposte restano salvate sul telefono di chi gioca e vengono inviate alla sua visita successiva.
 
@@ -203,7 +208,7 @@ sh strumenti/scarica_dati.sh
 python3 strumenti/prepara_dati.py
 python3 strumenti/prepara_abitati.py   # dove ci sono case, per Unni si?
 python3 strumenti/genera_sito.py
-python3 strumenti/immagine_condivisione.py   # anteprima dei link e icone (serve Chrome)
+python3 strumenti/immagine_condivisione.py   # anteprime dei link e icone (serve Chrome)
 ```
 
 ## Fonti e licenze
@@ -215,7 +220,7 @@ python3 strumenti/immagine_condivisione.py   # anteprima dei link e icone (serve
 - Zone dialettali della stima iniziale: classificazione di Giorgio Piccitto e studi successivi; varianti da lavori di dialettologia e dai cataloghi dei beni etnografici della Regione Siciliana.
 - Mappa dei dialetti: aree secondo G. Piccitto (1950), nella sintesi di G. Ruffino, *Introduzione allo studio della Sicilia linguistica* (Centro di studi filologici e linguistici siciliani, 2018); paesi galloitalici dal progetto Galloitalici di Sicilia dell'Università di Catania; le altre fonti degli esempi sono in fondo alla pagina `mappe/dialetti/`.
 - Origini delle parole del giorno: G. Ruffino e R. Sottile, *Parole migranti tra Oriente e Occidente* (Centro di studi filologici e linguistici siciliani, 2015) e le sezioni sul lessico della voce «Sicilian language» di Wikipedia.
-- Proverbi: R. Sidoti, «The popular Sicilian proverbs in use today» (*Paremia* 29, 2019) e la tradizione raccolta da Giuseppe Pitrè.
+- Proverbi: R. Sidoti, «The popular Sicilian proverbs in use today» (*Paremia* 29, 2019); le raccolte di Pitrè, Traina e Scarcella riportate da [Wikiquote](https://it.wikiquote.org/wiki/Proverbi_siciliani); per le stagioni e le feste, [ParemioRom](https://stel2.ub.edu/paremio-rom/) (Università di Barcellona) e F. Genchi su Balarm.
 - Storie di U sapivi?: le fonti di ciascuna sono nel file `contenuti/sapivi.toml` e sotto ogni storia nella pagina `sapivi/`.
 - Foto di Quannu fu?: Wikimedia Commons, in pubblico dominio o CC BY-SA 4.0 (Archivio Storico del Touring Club Italiano, Fondo Paolo Monti della BEIC e altri); l'elenco completo con autori e licenze è nella pagina `info/` del sito.
 - Caratteri: Young Serif e Hanken Grotesk, SIL Open Font License (testi in `public/static/font/`).

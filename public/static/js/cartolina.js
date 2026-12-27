@@ -255,6 +255,7 @@ export function collegaCartolina(bottone, posto, dati) {
             ${condivisibile ? `<button type="button" class="bottone" data-manda>Manda la cartolina</button>` : ""}
             <a class="bottone${condivisibile ? " secondario" : ""}" href="${link}" download="${escape(nomeFile)}">Scarica la cartolina</a>
           </figcaption>
+          ${!condivisibile && matchMedia("(pointer: coarse)").matches ? `<p class="nota">Se non si salva, tieni premuto sull'immagine e scegli «Salva immagine».</p>` : ""}
         </figure>`;
       posto.querySelector("[data-manda]")?.addEventListener("click", async () => {
         try {

@@ -1,10 +1,11 @@
 // Quannu fu?: cinque foto storiche della Sicilia, per ognuna si indovina l'anno.
 // Una partita al giorno uguale per tutti, più partite libere con foto a caso (?libera nell'indirizzo).
 import {
-  archivio, carica, casuale, condividi, contoAllaRovescia, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
+  archivio, carica, condividi, contoAllaRovescia, escape, ESITO_CONDIVISIONE, ilGiorno, indirizzo, indirizzoPubblico, linkWhatsApp,
   mescola, numero, oggiRoma,
 } from "./base.js";
 import { collegaCartolina } from "./cartolina.js";
+import { delGiorno } from "./delgiorno.js";
 import { creaMappa } from "./mappa.js";
 
 const radice = document.querySelector("[data-quannu]");
@@ -62,24 +63,16 @@ const giudizio = (s) => (s === 0 ? "Perfetto!" : s <= 2 ? "Quasi perfetto!" : s 
 
 // ------------------------------------------------------------------ scelta delle foto
 
-/** Le foto di un giorno: cinque di fila in un ordine mescolato, che cambia a ogni giro completo. */
+/** Le foto di un giorno, uguali per tutti (vedi delgiorno.js). */
 function fotoDelGiorno(data) {
-  const numeroGiorno = giorniTra(lancio, data) + 1;
-  const ids = foto.map((f) => f.id).sort();
-  const scelte = [];
-  for (let pos = (numeroGiorno - 1) * PER_PARTITA; scelte.length < Math.min(PER_PARTITA, ids.length); pos++) {
-    const giro = Math.floor(pos / ids.length);
-    const ordine = mescola(ids, casuale(SEME + giro * 7919));
-    const id = ordine[((pos % ids.length) + ids.length) % ids.length];
-    if (!scelte.includes(id)) scelte.push(id);
-  }
-  return { numero: numeroGiorno, prova: numeroGiorno < 1, foto: scelte };
+  const { numero: numeroGiorno, ids } = delGiorno(foto, lancio, data, SEME, PER_PARTITA);
+  return { numero: numeroGiorno, prova: numeroGiorno < 1, foto: ids };
 }
 
 /** Cinque foto a caso, lasciando fuori quelle del giorno se la partita del giorno non è finita. */
 function fotoLibere() {
-  const delGiorno = archivio.leggi(`${PREFISSO}${giorno}`, null);
-  const finita = delGiorno && delGiorno.risposte?.length >= delGiorno.foto?.length;
+  const salvata = archivio.leggi(`${PREFISSO}${giorno}`, null);
+  const finita = salvata && salvata.risposte?.length >= salvata.foto?.length;
   const escluse = new Set(finita ? [] : oggi.foto);
   let candidati = foto.filter((f) => !escluse.has(f.id));
   if (candidati.length < PER_PARTITA) candidati = foto;
@@ -182,7 +175,7 @@ function testata(indice) {
     return `<li class="${classe}"><span class="visivamente-nascosto">Foto ${i + 1}${s === null ? "" : `: ${punti(s)} punti`}</span></li>`;
   }).join("");
   const data = `${g === 1 ? "1°" : g} ${MESI[m - 1]} ${a}`;
-  const sottotitolo = libera ? "Partita libera, con foto a caso." : oggi.prova ? `Partita di prova del ${data}.` : `Partita n. ${oggi.numero} del ${data}.`;
+  const sottotitolo = libera ? "Partita libera, con foto a caso." : oggi.prova ? `Partita di prova ${ilGiorno(data, "del")}.` : `Partita n. ${oggi.numero} ${ilGiorno(data, "del")}.`;
   return `
     <div class="quannu-testa">
       <h1>${escape(nome)}</h1>
@@ -217,6 +210,23 @@ function collegaIngrandimento(f) {
   });
 }
 
+/** Se la foto non arriva (rete debole) si dice, e si può riprovare senza perdere la partita. */
+function vigilaFoto(f) {
+  const immagine = radice.querySelector(".quannu-foto img");
+  if (!immagine) return;
+  immagine.addEventListener("error", () => {
+    const figuraFoto = immagine.closest(".quannu-foto");
+    if (figuraFoto.classList.contains("guasta")) return;
+    figuraFoto.classList.add("guasta");
+    figuraFoto.insertAdjacentHTML("beforeend", `<p class="messaggio errore quannu-guasto" role="alert">La foto non si carica. <button type="button" class="link-bottone">Riprova</button></p>`);
+    figuraFoto.querySelector(".quannu-guasto button").addEventListener("click", () => {
+      figuraFoto.classList.remove("guasta");
+      figuraFoto.querySelector(".quannu-guasto").remove();
+      immagine.src = `${indirizzo(`foto/${f.id}.jpg`)}?r=${Date.now()}`; // indirizzo nuovo: il browser riprova davvero
+    });
+  });
+}
+
 function preparaSuccessiva(indice) {
   const prossima = perId.get(partita.foto[indice + 1]);
   if (prossima) new Image().src = indirizzo(`foto/${prossima.id}.jpg`);
@@ -241,6 +251,7 @@ function schermoFoto(indice) {
       <button class="bottone" type="submit">${indice + 1 < partita.foto.length ? "Conferma" : "Conferma l'ultima"}</button>
     </form>`;
   collegaIngrandimento(f);
+  vigilaFoto(f);
   preparaSuccessiva(indice);
 
   const modulo = radice.querySelector("[data-scelta]");
@@ -369,7 +380,7 @@ async function schermoFine() {
   radice.querySelector("[data-altra]").addEventListener("click", () => partitaLibera(true));
   radice.querySelector("[data-copia]")?.addEventListener("click", async () => {
     const esito = await condividi(testo, url);
-    radice.querySelector("[data-copiato]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
+    radice.querySelector("[data-copiato]").textContent = ESITO_CONDIVISIONE[esito];
   });
   collegaCartolina(radice.querySelector("[data-cartolina]"), radice.querySelector("[data-cartolina-posto]"), () => ({
     gioco: nome,

@@ -1,9 +1,12 @@
 // /api/gestione — solo per chi conosce la parola segreta (variabile SEGRETO_GESTIONE su Cloudflare).
 //   GET  ?stato=attesa|approvato|scartato   elenco delle proposte
+//   GET  ?stato=classifica                   i nomi in classifica negli ultimi sette giorni
 //   POST { id, stato }                       sposta una proposta: approvata, scartata o di nuovo in attesa
+//   POST { nome, azione: togli|libera }      toglie un nome dalla classifica, o lo rende di nuovo disponibile
 import {
-  Errore, STATI, controllaOrigine, decidi, json, leggiCorpo, leggiPerStato, limitatore, normalizzaSegreto, uguali,
+  Errore, STATI, controllaOrigine, decidi, json, leggiCorpo, leggiPerStato, limitatore, normalizzaSegreto, oggiRoma, uguali,
 } from "../../lib/contributi.js";
+import { liberaNome, nomiInClassifica, svuotaClassifica, togliNome } from "../../lib/paisi.js";
 
 const sbagliati = limitatore(10, 15 * 60 * 1000); // dieci tentativi sbagliati ogni quarto d'ora, poi si aspetta
 const bloccati = new Map();
@@ -48,6 +51,7 @@ async function gestisci(contesto, azione) {
 export const onRequestGet = (contesto) =>
   gestisci(contesto, async () => {
     const stato = new URL(contesto.request.url).searchParams.get("stato") || "attesa";
+    if (stato === "classifica") return { ok: true, stato, ...(await nomiInClassifica(contesto.env.DB)) };
     if (!STATI.includes(stato)) throw new Errore("Stato sconosciuto.");
     return { ok: true, stato, contributi: await leggiPerStato(contesto.env.DB, stato) };
   });
@@ -55,6 +59,15 @@ export const onRequestGet = (contesto) =>
 export const onRequestPost = (contesto) =>
   gestisci(contesto, async () => {
     const corpo = await leggiCorpo(contesto.request, 1024);
+    if (corpo.azione !== undefined) {
+      if (!["togli", "libera"].includes(corpo.azione) || typeof corpo.nome !== "string" || !/^[a-z0-9]{3,40}$/.test(corpo.nome)) {
+        throw new Errore("Richiesta non valida.");
+      }
+      const fatto = corpo.azione === "togli" ? await togliNome(contesto.env.DB, corpo.nome) : await liberaNome(contesto.env.DB, corpo.nome);
+      if (!fatto) throw new Errore("Nome non trovato.", 404);
+      await svuotaClassifica(oggiRoma(), new URL(contesto.request.url));
+      return { ok: true };
+    }
     if (!STATI.includes(corpo.stato) || typeof corpo.id !== "string" || corpo.id.length > 64) throw new Errore("Richiesta non valida.");
     await decidi(contesto.env.DB, corpo.id, corpo.stato);
     // l'elenco pubblico resta in cache un minuto: lo si toglie subito, così la decisione si vede

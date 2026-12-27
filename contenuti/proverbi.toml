@@ -7,11 +7,15 @@
 #   inizio       la prima parte del proverbio
 #   fine         la parte che il giocatore deve indovinare
 #   significato  in italiano: cosa vuol dire e quando si usa
+#   dal          facoltativo: la data da cui un proverbio nuovo entra nella partita del giorno,
+#                per esempio dal = "2027-01-15" (vedi README)
 #
 # Molti di questi proverbi vengono dall'indagine di Rossana Sidoti sui proverbi siciliani
-# ancora in uso («The popular Sicilian proverbs in use today», Paremia 29, 2019); gli altri
-# sono tra i più conosciuti della tradizione raccolta da Giuseppe Pitrè. La grafia è quella
-# semplice di tutti i giorni: chi li dice in un altro modo può proporre la sua versione.
+# ancora in uso («The popular Sicilian proverbs in use today», Paremia 29, 2019); altri dalle
+# raccolte di Pitrè, Traina e Scarcella riportate da Wikiquote (Proverbi siciliani); quelli
+# sulle stagioni e sulle feste da ParemioRom (Università di Barcellona) e da un articolo di
+# Fonso Genchi su Balarm. La grafia è quella semplice di tutti i giorni: chi li dice in un
+# altro modo può proporre la sua versione.
 
 [[muttu]]
 id = "muddichi"
@@ -270,3 +274,502 @@ id = "saziu"
 inizio = "U saziu"
 fine = "nun cridi ô dijunu"
 significato = "Chi è sazio non crede a chi ha fame: chi sta bene non capisce chi sta male."
+
+# ---- Aggiunti il 27 dicembre 2026: da qui in poi entrano nella partita del giorno dal 28 (campo «dal»).
+
+[[muttu]]
+id = "sputa"
+inizio = "Cu' sputa 'n celu"
+fine = "'n facci ci torna"
+significato = "Chi sputa in cielo, in faccia gli torna: chi offende chi sta più in alto finisce per sporcare sé stesso."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "spini"
+inizio = "Cu' simina spini"
+fine = "nun pò ricogghiri rosi"
+significato = "Chi semina spine non può raccogliere rose: si riceve quello che si è dato."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "suli"
+inizio = "U suli ca ti vidi"
+fine = "ti quarìa"
+significato = "Il sole che ti vede ti scalda: l'aiuto bisogna aspettarselo da chi può darlo davvero."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "schifia"
+inizio = "Zoccu si schifìa"
+fine = "veni tempu ca s'addisìa"
+significato = "Quello che oggi si disprezza, viene il giorno che si desidera."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "sarsa"
+inizio = "Nun c'è megghiu sarsa"
+fine = "dâ fami"
+significato = "Non c'è salsa migliore della fame: a chi ha appetito sembra tutto buono."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "ragghiu"
+inizio = "Ogni sceccu si preggia"
+fine = "dû so ragghiu"
+significato = "Ogni asino va fiero del suo raglio: ognuno loda sé stesso e le cose sue."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "gaddu"
+inizio = "A gaddina fa l'ovu"
+fine = "e u gaddu grida"
+significato = "La gallina fa l'uovo e il gallo grida: uno lavora, un altro se ne prende il merito."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "pidati"
+inizio = "Cu' veni appressu"
+fine = "cunta i pidati"
+significato = "Chi viene dopo conta le pedate: a chi arriva per ultimo restano solo le impronte degli altri."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "scanatilla"
+inizio = "Comu a 'mpastasti,"
+fine = "scanatilla"
+significato = "Come l'hai impastata, così lavoratela: chi ha combinato il pasticcio se lo sbroglia da solo."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "cucuzza"
+inizio = "Cònzala comu voi,"
+fine = "sempri è cucuzza"
+significato = "Condiscila come vuoi, è sempre zucca: certe cose restano quelle che sono, comunque si presentino."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "serpi"
+inizio = "I cosi longhi"
+fine = "addiventanu serpi"
+significato = "Le cose lunghe diventano serpi: le faccende che si trascinano finiscono per ingarbugliarsi."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "surci"
+inizio = "Ci dissi u surci â nuci:"
+fine = "dammi tempu ca ti pèrciu"
+significato = "Disse il topo alla noce: «Dammi tempo che ti buco». Con la pazienza si viene a capo di tutto."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "tintu"
+inizio = "Megghiu u tintu canusciutu"
+fine = "ca u bonu a canusciri"
+significato = "Meglio il cattivo che si conosce già, che il buono ancora da conoscere."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "sangu"
+inizio = "U sangu"
+fine = "nun si pò fari acqua"
+significato = "Il sangue non può diventare acqua: i legami di famiglia non si cancellano."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "fruttu"
+inizio = "Ogni fruttu"
+fine = "voli a so staggiuni"
+significato = "Ogni frutto vuole la sua stagione: ogni cosa va fatta a suo tempo."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "primacqua"
+inizio = "A prim'acqua"
+fine = "è chidda ca vagna"
+significato = "La prima acqua è quella che bagna: sono le prime esperienze a lasciare il segno."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "panza"
+inizio = "A panza"
+fine = "nun avi specchiu"
+significato = "La pancia non ha specchio: prende tutto quello che le si dà e non conosce misura."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "aneddu"
+inizio = "A vucca è quantu un aneddu"
+fine = "e si mancia palazzu e casteddu"
+significato = "La bocca è grande quanto un anello e si mangia palazzo e castello: chi pensa solo alla gola può mandare in rovina una casa."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "pumu"
+inizio = "Un pumu fràdiciu"
+fine = "nni guasta 'na cartedda"
+significato = "Una mela marcia ne guasta una cesta intera: basta uno a rovinare tutti gli altri."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "putiara"
+inizio = "I chiacchiri su' chiacchiri,"
+fine = "ma a putiara voli i picciuli"
+significato = "Le chiacchiere sono chiacchiere, ma la bottegaia vuole i soldi: con le parole il conto non si paga."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "sali"
+inizio = "Cu' avi cchiù sali"
+fine = "conza a minestra"
+significato = "Chi ha più sale condisce la minestra: a guidare gli altri è chi ha più giudizio."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "fossu"
+inizio = "Cu' scava u fossu"
+fine = "u primu ci cadi"
+significato = "Chi scava la fossa ci cade per primo: chi prepara un danno agli altri finisce per farselo da sé."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "gruppa"
+inizio = "Cu' porta 'n gruppa"
+fine = "è cacciatu di sedda"
+significato = "Chi fa salire qualcuno in groppa finisce buttato giù dalla sella: a essere troppo accomodanti si perde il posto."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "batia"
+inizio = "Casa mia, casa mia,"
+fine = "tu si' reggia e si' batìa"
+significato = "Casa mia, casa mia, sei reggia e sei badia: per piccola che sia, nessun posto vale casa propria."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "vurza"
+inizio = "Megghiu dogghia di vurza"
+fine = "ca di cori"
+significato = "Meglio un dolore di borsa che un dolore di cuore: meglio rimetterci dei soldi che stare male."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "sudari"
+inizio = "Megghiu sudari"
+fine = "ca trimari"
+significato = "Meglio sudare che tremare: meglio il caldo del freddo, e meglio la fatica della paura."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "cavaddu"
+inizio = "Cu' di sceccu fa cavaddu,"
+fine = "u primu càuciu è u so"
+significato = "Chi di un asino fa un cavallo si prende il primo calcio: chi favorisce un ingrato è il primo a pentirsene."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "cannola"
+inizio = "Ammàtula ca t'allisci e fai cannola,"
+fine = "u santu è di màrmuru e nun sura"
+significato = "È inutile che ti lisci e ti fai i boccoli: il santo è di marmo e non suda. Con certe persone le moine non servono."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "putenti"
+inizio = "Dui sunnu i putenti:"
+fine = "cu' avi tantu e cu' nun avi nenti"
+significato = "Due sono i potenti: chi ha tanto e chi non ha niente, perché non ha niente da perdere."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "surdati"
+inizio = "I surdati fannu a guerra e s'ammazzanu,"
+fine = "e i re s'abbrazzanu"
+significato = "I soldati fanno la guerra e si ammazzano, e i re si abbracciano: chi decide si mette d'accordo, chi obbedisce ci rimette la vita."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "ridi"
+inizio = "A vucca ridi"
+fine = "e u cori chianci"
+significato = "La bocca ride e il cuore piange: non sempre chi sorride è contento."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "corna"
+inizio = "L'omu pâ parola,"
+fine = "u voi pî corna"
+significato = "L'uomo si lega con la parola, il bue per le corna: la parola data va mantenuta."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "terra"
+inizio = "Guarda u mari"
+fine = "e tèniti â terra"
+significato = "Guarda il mare e tieniti alla terra: i rischi si possono ammirare, ma da lontano."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "latri"
+inizio = "Centu latri"
+fine = "nun ponnu spugghiari un nudu"
+significato = "Cento ladri non possono spogliare un uomo nudo: a chi non ha niente non si può togliere niente."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "luna"
+inizio = "Quannu u suli ti risplenni"
+fine = "nun ti curari dâ luna"
+significato = "Quando il sole splende per te, non preoccuparti della luna: se ti protegge chi conta di più, lascia stare gli altri."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "vigna"
+inizio = "Casa quantu stai, vigna quantu bivi,"
+fine = "terra quantu vidi"
+significato = "Casa quanto basta per starci, vigna quanto basta per berne, terra a perdita d'occhio: di terra non ce n'è mai abbastanza."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "cassata"
+inizio = "Tintu è cu' nun mancia"
+fine = "a cassata â matina di Pasqua"
+significato = "Disgraziato chi non mangia la cassata la mattina di Pasqua: a certe feste non si rinuncia."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "gatta"
+inizio = "Nun accattari"
+fine = "a gatta 'ntô saccu"
+significato = "Non comprare la gatta nel sacco: prima di pagare, guarda bene quello che compri."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "paisi"
+inizio = "Ogni centu anni e centu misi"
+fine = "torna l'acqua ê so paisi"
+significato = "Ogni cento anni e cento mesi l'acqua torna ai suoi paesi: con il tempo tutto ritorna dov'era."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "munti"
+inizio = "Munti cu munti nun si juncinu mai,"
+fine = "ma l'omini cu l'omini si 'nfrontanu"
+significato = "Le montagne non si incontrano mai, ma gli uomini sì: prima o poi ci si rivede."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "focu"
+inizio = "Occhiu di suli,"
+fine = "focu di pòvir'omu"
+significato = "Un occhio di sole è il fuoco del povero: scalda anche chi non ha la legna."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "vuti"
+inizio = "I vuti dû marinaru"
+fine = "duranu quantu a timpesta"
+significato = "Le promesse del marinaio durano quanto la tempesta: passato il pericolo, non ci si pensa più."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "abbaja"
+inizio = "Guàrdati d'omu ca nun parra"
+fine = "e di cani ca nun abbaja"
+significato = "Guardati da chi non parla e dal cane che non abbaia: chi sta troppo zitto può sorprenderti."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "gabbu"
+inizio = "Nun gabbu"
+fine = "e nun maravigghia"
+significato = "Niente scherno e niente meraviglia: nella vita può succedere di tutto, e a chiunque."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "cruda"
+inizio = "Carni cruda"
+fine = "e pisci cottu"
+significato = "Carne poco cotta e pesce cotto bene: un consiglio di cucina, prima che un proverbio."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "caruseddu"
+inizio = "A sanari e sanareddu"
+fine = "s'inchi u caruseddu"
+significato = "Soldino dopo soldino si riempie il salvadanaio: il «caruseddu» era quello di terracotta, che per aprirlo bisognava rompere."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "dentiparenti"
+inizio = "Chiddu ca fa pî so denti"
+fine = "nun fa pî so parenti"
+significato = "Quello che fa per i suoi denti non lo fa per i suoi parenti: a sé stessi si pensa sempre prima."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "patati"
+inizio = "Cu' mancia patati"
+fine = "nun mori mai"
+significato = "Chi mangia patate non muore mai: il cibo semplice riempie la pancia e fa campare a lungo."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "aprili"
+inizio = "Aprili:"
+fine = "nun livari e nun mèttiri"
+significato = "Ad aprile non togliere e non mettere: il tempo cambia ogni giorno, meglio tenersi i vestiti che si hanno addosso."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "robba"
+inizio = "Cu' câ robba d'autri si vesti,"
+fine = "prestu si spogghia"
+significato = "Chi si veste con la roba degli altri si spoglia presto: quello che è in prestito prima o poi va restituito."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "amuri"
+inizio = "Amuri amuri,"
+fine = "no brodu di cìciri"
+significato = "L'amore è amore, non brodo di ceci: è una cosa seria, non una minestra qualunque."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "fatturi"
+inizio = "A 'mmidia fa"
+fine = "pi setti fatturi"
+significato = "L'invidia vale per sette fatture: fa più danni di un malocchio."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "stoccu"
+inizio = "A Missina c'è sempri"
+fine = "stoccu, ventu e malanovi"
+significato = "A Messina ci sono sempre stoccafisso, vento e cattive notizie: lo dicono i messinesi, che sanno ridere di sé."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "murriali"
+inizio = "Cu' va a Palermu e nun vidi Murriali,"
+fine = "si nni parti sceccu e torna armali"
+significato = "Chi va a Palermo e non vede Monreale parte asino e torna bestia: perdersi il duomo sarebbe un peccato."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "fitusu"
+inizio = "Cu' paga prima"
+fine = "mancia pisci fitusu"
+significato = "Chi paga prima mangia pesce che puzza: i conti si saldano quando la merce è arrivata."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "strazzatu"
+inizio = "U cani muzzica sempri"
+fine = "u strazzatu"
+significato = "Il cane morde sempre lo straccione: i guai capitano a chi ne ha già. Come dire: piove sul bagnato."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "nomina"
+inizio = "Fatti a nomina"
+fine = "e va' cùrcati"
+significato = "Fatti un nome e vai a dormire: una volta che hai una reputazione, buona o cattiva, quella lavora da sola."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "nculpatu"
+inizio = "Jinnaru fa u piccatu"
+fine = "e maju nn'è 'nculpatu"
+significato = "Gennaio fa il peccato e a maggio danno la colpa: spesso paga chi non c'entra."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "arrubbatu"
+inizio = "Cu' arrobba fa un piccatu,"
+fine = "cu' è arrubbatu nni fa centu"
+significato = "Chi ruba fa un peccato, chi è derubato ne fa cento: perché comincia a sospettare di tutti."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "cannilora"
+inizio = "A Cannilora"
+fine = "u 'nvernu è fora"
+significato = "Alla Candelora, il 2 febbraio, l'inverno è finito. Ma c'è chi dice: se quel giorno piove o nevica, ne restano quaranta giorni."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "sanmartinu"
+inizio = "A san Martinu"
+fine = "ogni mustu è vinu"
+significato = "A San Martino, l'11 novembre, ogni mosto è diventato vino: si aprono le botti e si assaggia quello nuovo."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "austu"
+inizio = "Austu e riustu,"
+fine = "capu d'invernu"
+significato = "Agosto e ferragosto, principio d'inverno: passata la metà di agosto, l'estate comincia a finire."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "natali"
+inizio = "Natali chî toi"
+fine = "e Pasqua cu cu' voi"
+significato = "Natale con i tuoi e Pasqua con chi vuoi."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "tizzuni"
+inizio = "Natali ô finistruni"
+fine = "e Pasqua cû tizzuni"
+significato = "Natale al balcone e Pasqua con il tizzone: se a Natale fa caldo, a Pasqua si accende il fuoco."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "capudannu"
+inizio = "Cu' a Natali finìu i dinari,"
+fine = "pi Capudannu arresta a taliari"
+significato = "Chi a Natale ha finito i soldi, a Capodanno resta a guardare."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "passucani"
+inizio = "Di Santa Lucia a Natali,"
+fine = "quantu un passu di cani"
+significato = "Da Santa Lucia a Natale le giornate si allungano quanto un passo di cane: poco, ma si allungano."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "jinnaru"
+inizio = "Si jinnaru nun jinnarìa,"
+fine = "frivaru malu pensa"
+significato = "Se gennaio non fa il gennaio, febbraio pensa male: il freddo che non viene prima, viene dopo."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "nivi"
+inizio = "Sutt'acqua fami,"
+fine = "sutta nivi pani"
+significato = "Sotto l'acqua fame, sotto la neve pane: la troppa pioggia rovina il grano, la neve lo protegge."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "sciroccu"
+inizio = "Sciroccu d'invernu,"
+fine = "acqua ô mumentu"
+significato = "Scirocco d'inverno, pioggia subito."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "santantoni"
+inizio = "Sant'Antoni a gran friddura, san Lorenzu a gran calura:"
+fine = "l'unu e l'autru pocu dura"
+significato = "A sant'Antonio, il 17 gennaio, il gran freddo; a san Lorenzo, il 10 agosto, il gran caldo: durano poco tutti e due."
+dal = "2026-12-28"
+
+[[muttu]]
+id = "settembri"
+inizio = "Settembri càudu e asciuttu"
+fine = "maturari fa ogni fruttu"
+significato = "Settembre caldo e asciutto fa maturare tutti i frutti."
+dal = "2026-12-28"

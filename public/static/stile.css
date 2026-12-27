@@ -1817,6 +1817,14 @@ details.vista-tabella summary {
   background: var(--voto-rosso);
 }
 
+/* le pagine dei giochi si riempiono dopo: il piede parte già sotto lo schermo, così non salta */
+.pagina-quiz main,
+.pagina-paisi main,
+.pagina-quannu main,
+.pagina-muttu main {
+  min-height: 88vh;
+}
+
 .quannu-foto {
   margin: 0 0 1rem;
 }
@@ -1874,6 +1882,38 @@ details.vista-tabella summary {
 .quannu-ingrandisci:hover .quannu-lente,
 .quannu-ingrandisci:focus-visible .quannu-lente {
   background: #ffffff;
+}
+
+/* la foto non è arrivata: al suo posto, nello stesso spazio, si dice e si può riprovare */
+.quannu-foto.guasta {
+  display: grid;
+}
+
+.quannu-foto.guasta > .quannu-ingrandisci,
+.quannu-foto.guasta > .quannu-guasto {
+  grid-area: 1 / 1;
+}
+
+.quannu-foto.guasta > .quannu-ingrandisci {
+  background: var(--smalto);
+  pointer-events: none;
+}
+
+.quannu-foto.guasta > .quannu-ingrandisci > * {
+  visibility: hidden;
+}
+
+.quannu-guasto {
+  z-index: 1;
+  place-self: center;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.quannu-guasto button {
+  display: block;
+  margin: 0.4rem auto 0;
 }
 
 /* sul telefono la foto va da un bordo all'altro dello schermo */
@@ -3618,6 +3658,10 @@ html.in-scena body {
   border-color: var(--cobalto);
   background: var(--cobalto);
   color: var(--su-cobalto);
+}
+
+.gestione-voce .bottoni {
+  margin-top: 0.7rem;
 }
 
 .gestione-tipo {

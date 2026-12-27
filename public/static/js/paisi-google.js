@@ -222,6 +222,9 @@ export async function creaMotore({ config, vista, mappa, alSegno, alProblema }) 
   return {
     nome: "google",
 
+    /** Vero se in questa pagina Street View si è già caricato (Google conta un caricamento per ogni panorama creato). */
+    caricato: () => panorama !== null,
+
     /** Mostra il posto in Street View; si risolve quando l'immagine c'è (o dopo 15 secondi comunque). */
     mostraLuogo({ pano, direzione }) {
       partenza = { pano, direzione };

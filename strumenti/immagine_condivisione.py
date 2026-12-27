@@ -1,8 +1,11 @@
 """Genera con Chrome headless le immagini del sito:
-- public/static/condivisione.png  anteprima dei link su WhatsApp e social
-- public/static/icone/*.png        icone per chi aggiunge il sito alla schermata Home
-Uso: python3 strumenti/immagine_condivisione.py   (con --senza-icone rifà solo l'anteprima dei link)
+- public/static/condivisione.png    anteprima dei link su WhatsApp e social
+- public/static/condividi/*.png      la stessa cosa per ogni gioco e per la mappa dei dialetti
+- public/static/icone/*.png          icone per chi aggiunge il sito alla schermata Home
+Uso: python3 strumenti/immagine_condivisione.py   (con --senza-icone rifà solo le anteprime dei link)
+Prima va eseguito genera_sito.py: i disegni dei giochi si prendono dalla pagina iniziale già pronta.
 """
+import re
 import subprocess
 import sys
 import tempfile
@@ -57,8 +60,62 @@ p {{ margin: 0; color: #2a2420; }}
                         f"--screenshot={STATICO / 'condivisione.png'}", html.as_uri()],
                        check=True, capture_output=True)
     print("Scritto", STATICO / "condivisione.png")
+    per_gioco(valori)
     if "--senza-icone" not in sys.argv:
         icone()
+
+
+def per_gioco(valori: dict) -> None:
+    """Un'immagine per ogni gioco, con lo stesso disegno della pagina iniziale."""
+    home = (RADICE / "public" / "index.html").read_text(encoding="utf-8")
+
+    def disegno(classe: str) -> str:
+        """La figura di un gioco nella pagina iniziale, senza il link che la avvolge."""
+        articolo = re.search(rf'<article class="home-gioco {classe}">(.*?)</article>', home, re.DOTALL).group(1)
+        figura = re.search(r'<div class="home-gioco-figura">(.*?)</div>\s*<p class="home-gioco-tema">', articolo, re.DOTALL).group(1)
+        return re.sub(r"</?a\b[^>]*>", lambda m: "<span>" if m.group(0)[1] != "/" else "</span>", figura) \
+            if classe != "gioco-parri" else figura
+
+    dialetti = re.search(r'<svg class="dl-svg dl-piccola".*?</svg>|<svg[^>]*dl-piccola.*?</svg>', home, re.DOTALL).group(0)
+    schede = [
+        ("comuparri", "gioco-parri", valori["quiz_nome"], valori["quiz_motto"], "Venti domande e la mappa indovina il tuo paese.", disegno("gioco-parri")),
+        ("unnisi", "gioco-unni", valori["paisi_nome"], valori["paisi_motto"], "Cinque posti al giorno in Street View: dove siamo in Sicilia?", disegno("gioco-unni")),
+        ("quannu", "gioco-quannu", valori["quannu_nome"], valori["quannu_motto"], "Cinque foto al giorno della Sicilia di una volta: di che anno sono?", disegno("gioco-quannu")),
+        ("muttu", "gioco-muttu", valori.get("muttu_nome", "Comu si dicìa 'na vota"), valori.get("muttu_motto", "Iu accuminciu u muttu, tu u finisci"),
+         "Cinque proverbi al giorno: come vanno a finire?", disegno("gioco-muttu")),
+        ("dialetti", "gioco-dialetti", "La mappa dei dialetti", "Dimmi comu parri e ti dicu di unni si",
+         "Palermitano, catanese, messinese e gli altri: dove si parlano e come si riconoscono.", dialetti),
+    ]
+    cartella = STATICO / "condividi"
+    cartella.mkdir(exist_ok=True)
+    for nome, classe, titolo, motto, testo, figura in schede:
+        figura = figura.replace('loading="lazy"', "")
+        grandezza = 74 if len(titolo) < 12 else 60
+        fotografa(f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><base href="{(RADICE / 'public').as_uri()}/">
+<link rel="stylesheet" href="static/stile.css"><style>
+html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; background: {AVORIO}; }}
+.tela {{ display: grid; grid-template-columns: 560px 640px; height: 630px; }}
+.scritte {{ display: flex; flex-direction: column; justify-content: center; padding: 0 28px 0 64px; }}
+.sito {{ margin: 0 0 30px; font: 400 34px/1 "Young Serif"; color: #2a2420; }}
+.scritte h1 {{ margin: 0 0 18px; font: 400 {grandezza}px/1.02 "Young Serif"; letter-spacing: -1px; color: #16609a; text-wrap: balance; }}
+.motto {{ margin: 0 0 24px; font: 400 31px/1.25 "Young Serif"; color: #5e5043; text-wrap: balance; }}
+.testo {{ margin: 0; font: 500 28px/1.4 "Hanken Grotesk"; color: #2a2420; text-wrap: balance; }}
+article.home-gioco {{ display: block; margin: 0; padding: 0; border: 0; border-radius: 0; }}
+article.home-gioco .home-gioco-figura {{ width: 640px; height: 630px; box-sizing: border-box; margin: 0; padding: 0; aspect-ratio: auto; place-items: center; overflow: hidden; }}
+.home-gioco-figura > span {{ display: grid; place-items: center; width: 100%; height: 100%; }}
+* {{ animation: none !important; transition: none !important; }}
+.home-quiz-domanda {{ width: 370px; zoom: 1.5; }}
+.home-quiz-domanda .opzione-parola {{ white-space: nowrap; }}
+.home-quiz-domanda .opzioni-due {{ grid-template-columns: 1fr 1fr; }}
+.home-gioco-figura .paisi-anteprima, .home-gioco-figura .muttu-anteprima, .gioco-dialetti .home-gioco-figura svg {{ width: 540px; height: auto; max-width: none; }}
+.home-pila {{ width: 560px; height: 420px; }}
+.home-pila img {{ padding: 9px; }}
+.gioco-dialetti .home-gioco-figura {{ background: #f6dfbd; }}
+</style></head><body class="pagina-home"><div class="tela"><div class="scritte">
+<p class="sito">{valori['nome']}</p><h1 lang="scn">{titolo}</h1><p class="motto" lang="scn">{motto}.</p><p class="testo">{testo}</p>
+</div><article class="home-gioco {classe}"><div class="home-gioco-figura">{figura}</div></article></div></body></html>""",
+                  1200, 630, cartella / f"{nome}.png")
+        print("Scritto", cartella / f"{nome}.png", (cartella / f"{nome}.png").stat().st_size // 1024, "KB")
 
 
 def fotografa(pagina: str, larghezza: int, altezza: int, destinazione: Path) -> None:
@@ -66,6 +123,7 @@ def fotografa(pagina: str, larghezza: int, altezza: int, destinazione: Path) -> 
         html = Path(cartella) / "pagina.html"
         html.write_text(pagina, encoding="utf-8")
         subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                        "--allow-file-access-from-files", "--virtual-time-budget=3000",
                         f"--window-size={larghezza},{altezza}", f"--screenshot={destinazione}", html.as_uri()],
                        check=True, capture_output=True)
 

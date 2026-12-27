@@ -1,6 +1,6 @@
 // A parola dû jornu: una parola siciliana al giorno, uguale per tutti.
 // Questo file serve sia alla pagina della parola sia al riquadro nella pagina iniziale.
-import { carica, condividi, escape, indirizzo, indirizzoPubblico, oggiRoma } from "./base.js";
+import { carica, condividi, escape, ESITO_CONDIVISIONE, ilGiorno, indirizzo, indirizzoPubblico, oggiRoma } from "./base.js";
 import { dataScritta, delGiorno, spostaData } from "./delgiorno.js";
 
 const SEME = 20261217;
@@ -13,7 +13,6 @@ export async function parolaDelGiorno(data = oggiRoma()) {
   return dati.parole.find((p) => p.id === ids[0]);
 }
 
-/** Riquadro breve per la pagina iniziale. */
 /** «sostantivo maschile, dal catalano» */
 function categoria(p) {
   return [p.categoria, p.provenienza].filter(Boolean).join(", ");
@@ -27,6 +26,7 @@ function esempio(p) {
       </figure>`;
 }
 
+/** Riquadro breve per la pagina iniziale. */
 export function riquadroParola(p) {
   return `
     <p class="parola-voce" lang="scn">${escape(p.parola)}</p>
@@ -75,12 +75,13 @@ async function avvia(radice) {
     }
     const vecchia = passati.find((x) => x.p.id === richiesta);
     const p = vecchia ? vecchia.p : scelta(oggi);
-    const quando = vecchia ? `La parola del ${dataScritta(vecchia.data)}` : `Oggi, ${dataScritta(oggi)}`;
+    const quando = vecchia ? `La parola ${ilGiorno(dataScritta(vecchia.data), "del")}` : `Oggi, ${dataScritta(oggi)}`;
     const scheda = radice.querySelector("[data-scheda]");
     scheda.innerHTML = schedaCompleta(p, quando) + (vecchia ? `<p><a href="#">Torna alla parola di oggi</a></p>` : "");
     scheda.querySelector("[data-condividi]").addEventListener("click", async () => {
-      const esito = await condividi(`A parola dû jornu: ${p.parola}. ${p.significato}`, indirizzoPubblico("parola/"));
-      scheda.querySelector("[data-condiviso]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
+      // con l'id nell'indirizzo, chi apre il link domani trova la stessa parola e non quella di domani
+      const esito = await condividi(`A parola dû jornu: ${p.parola}. ${p.significato}`, `${indirizzoPubblico("parola/")}#${p.id}`);
+      scheda.querySelector("[data-condiviso]").textContent = ESITO_CONDIVISIONE[esito];
     });
     document.title = `${p.parola}: a parola dû jornu · Maddiri`;
   };

@@ -1,6 +1,8 @@
 // Pagina iniziale: la parola e la storia del giorno, i numeri delle partite di oggi, qualche numero
 // del sito quando ce ne sono abbastanza, e l'invio delle risposte rimaste in sospeso.
-import { ANTEPRIMA, caricaConteggi, carica, escape, giorniTra, indirizzo, inviaInSospeso, numero, oggiRoma, percentuale } from "./base.js";
+import {
+  ANTEPRIMA, caricaConteggi, carica, escape, giorniTra, ilPercento, indirizzo, inviaInSospeso, numero, oggiRoma, quandoSiVede,
+} from "./base.js";
 import { delGiorno } from "./delgiorno.js";
 import { proverbiDelGiorno } from "./muttu.js";
 import { parolaDelGiorno, riquadroParola } from "./parola.js";
@@ -38,13 +40,12 @@ async function sapivi() {
 
 /** Le prime frasi della storia, quanto basta per incuriosire: il resto è nella pagina delle storie. */
 function inizioDellaStoria(testo, minimo = 90) {
-  const frasi = testo.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ý«"])/);
-  let inizio = "";
-  for (const frase of frasi) {
-    inizio = inizio ? `${inizio} ${frase}` : frase;
-    if (inizio.length >= minimo) break;
+  // niente «lookbehind» nell'espressione: gli iPhone con iOS 16.3 o più vecchio non caricherebbero il file
+  const fine = /[.!?…]\s+(?=[A-ZÀ-Ý«"])/g;
+  for (let m = fine.exec(testo); m; m = fine.exec(testo)) {
+    if (m.index + 1 >= minimo) return testo.slice(0, m.index + 1);
   }
-  return inizio;
+  return testo;
 }
 
 const SEME_VETRINA = 30111982;
@@ -111,7 +112,7 @@ async function numeri() {
   let disputa = "";
   if (ina + ino >= 10 && ina !== ino) {
     const [vince, quota] = ina > ino ? ["arancina", ina] : ["arancino", ino];
-    disputa = ` Per ora vince <span lang="scn">${vince}</span>, con il ${percentuale(quota / (ina + ino))}.`;
+    disputa = ` Per ora vince <span lang="scn">${vince}</span>, con ${ilPercento(quota / (ina + ino))}.`;
   }
   posto.innerHTML = `Finora <b>${numero(conteggi.totale)}</b> quiz completati, da <b>${numero(comuni)}</b> comuni.${disputa}
     <a href="${indirizzo("numeri/")}">Tutti i numeri</a>`;
@@ -119,4 +120,7 @@ async function numeri() {
 }
 
 inviaInSospeso();
-for (const compito of [numeriDelleSfide, parola, sapivi, numeri, vetrina]) compito().catch((errore) => console.error(errore));
+const senzaErrori = (compito) => () => compito().catch((errore) => console.error(errore));
+for (const compito of [numeriDelleSfide, parola, sapivi]) senzaErrori(compito)();
+quandoSiVede(document.querySelector(".home-mappe"), senzaErrori(numeri));
+quandoSiVede(document.querySelector(".home-cunta"), senzaErrori(vetrina));

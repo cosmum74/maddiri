@@ -6,31 +6,40 @@ import { dataScritta } from "./delgiorno.js";
 const radice = document.querySelector("[data-cunta]");
 
 async function invia(dati) {
-  const r = await fetch(indirizzo("api/contributi"), {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(dati),
-  });
+  let r;
+  try {
+    r = await fetch(indirizzo("api/contributi"), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(dati),
+    });
+  } catch {
+    // il messaggio del browser («Failed to fetch») è in inglese e non aiuta nessuno
+    throw new Error("Non riesco a collegarmi al sito: controlla la connessione e riprova. Il testo resta qui.");
+  }
   const corpo = await r.json().catch(() => ({}));
   if (!r.ok || !corpo.ok) throw new Error(corpo.messaggio || "Non sono riuscito a inviare la proposta: riprova tra poco.");
 }
 
-function collegaModulo(comuni) {
+function collegaModulo() {
   const modulo = radice.querySelector("[data-modulo]");
   const esito = modulo.querySelector("[data-esito]");
   const campo = modulo.querySelector("#cunta-comune");
   const etichetta = modulo.querySelector("[data-etichetta-testo]");
   let comune = null;
-  const ricerca = collegaRicerca({
-    campo,
-    lista: modulo.querySelector("#cunta-lista"),
-    comuni,
-    alla_scelta: (c) => {
-      comune = c.id;
-      campo.value = `${c.nome} (${c.prov})`;
-      ricerca.chiudi();
-    },
-  });
+  let ricerca = null; // arriva con l'elenco dei comuni: il resto del modulo funziona anche prima
+  carica("dati/comuni.json").then(({ comuni }) => {
+    ricerca = collegaRicerca({
+      campo,
+      lista: modulo.querySelector("#cunta-lista"),
+      comuni,
+      alla_scelta: (c) => {
+        comune = c.id;
+        campo.value = `${c.nome} (${c.prov})`;
+        ricerca.chiudi();
+      },
+    });
+  }).catch((errore) => console.error(errore));
   campo.addEventListener("input", () => {
     comune = null;
   });
@@ -41,7 +50,7 @@ function collegaModulo(comuni) {
     e.preventDefault();
     esito.className = "messaggio";
     // anche il nome scritto per intero, senza toccare l'elenco, va bene
-    if (!comune && campo.value.trim()) comune = ricerca.esatto()?.id || null;
+    if (!comune && campo.value.trim()) comune = ricerca?.esatto()?.id || null;
     const dati = {
       tipo: modulo.querySelector('input[name="tipo"]:checked').value,
       testo: modulo.testo.value.trim(),
@@ -86,7 +95,7 @@ function collegaModulo(comuni) {
   });
 }
 
-async function mostraPubblicati(comuni) {
+async function mostraPubblicati() {
   const posto = radice.querySelector("[data-elenco]");
   if (ANTEPRIMA) {
     posto.innerHTML = `<p class="nota">Nell'anteprima l'elenco è vuoto.</p>`;
@@ -95,6 +104,7 @@ async function mostraPubblicati(comuni) {
   let elenco = [];
   try {
     const r = await fetch(indirizzo("api/contributi"), { headers: { accept: "application/json" } });
+    if (!r.ok) throw new Error(String(r.status));
     elenco = (await r.json()).contributi || [];
   } catch {
     posto.innerHTML = `<p class="nota">In questo momento non riesco a caricare l'elenco.</p>`;
@@ -104,12 +114,11 @@ async function mostraPubblicati(comuni) {
     posto.innerHTML = `<p class="nota">Ancora niente: la prima proposta può essere la tua.</p>`;
     return;
   }
-  const nomi = new Map(comuni.map((c) => [c.id, c.nome]));
   const voce = (c) => `
     <li class="cunta-voce">
       <p class="cunta-testo" lang="scn">${escape(c.testo)}</p>
       <p>${escape(c.significato)}</p>
-      <p class="nota">${[c.comune && nomi.get(c.comune), dataScritta(c.giorno, true)].filter(Boolean).map(escape).join(", ")}</p>
+      <p class="nota">${[c.nome_comune, dataScritta(c.giorno, true)].filter(Boolean).map(escape).join(", ")}</p>
     </li>`;
   const gruppo = (tipo, titolo) => {
     const voci = elenco.filter((c) => c.tipo === tipo);
@@ -119,9 +128,8 @@ async function mostraPubblicati(comuni) {
 }
 
 async function avvia() {
-  const { comuni } = await carica("dati/comuni.json");
-  collegaModulo(comuni);
-  await mostraPubblicati(comuni);
+  collegaModulo();
+  await mostraPubblicati();
 }
 
 if (radice) {

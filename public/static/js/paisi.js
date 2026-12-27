@@ -2,7 +2,7 @@
 // caso in Sicilia, un minuto per guardarsi intorno, un segno sulla mappa. Il server sceglie i posti e calcola i punti (lib/paisi.js);
 // nell'anteprima, senza server e senza Google, si gioca con le foto di Quannu fu? (paisi-prova.js).
 import {
-  ANTEPRIMA, archivio, carica, condividi, contoAllaRovescia, escape, giorniTra, indirizzo, indirizzoPubblico, linkWhatsApp,
+  ANTEPRIMA, archivio, carica, condividi, contoAllaRovescia, escape, ESITO_CONDIVISIONE, giorniTra, ilPercento, indirizzo, indirizzoPubblico, linkWhatsApp,
   numero, oggiRoma, preposizioneA,
 } from "./base.js";
 import { collegaCartolina } from "./cartolina.js";
@@ -34,10 +34,11 @@ const el = {};
 // ------------------------------------------------------------------ server
 
 class ErroreApi extends Error {
-  constructor(messaggio, stato = 0, codice = undefined) {
+  constructor(messaggio, stato = 0, codice = undefined, dalServer = false) {
     super(messaggio);
     this.stato = stato;
     this.codice = codice;
+    this.dalServer = dalServer; // vero se ha risposto il server del gioco, falso se è una pagina di errore qualunque
   }
 }
 
@@ -49,20 +50,17 @@ async function chiama(percorso, corpo) {
   } catch {
     throw new ErroreApi("Non riesco a collegarmi al sito: controlla la connessione e riprova.", 0, "rete");
   }
-  let dati = {};
-  try {
-    dati = await risposta.json();
-  } catch {
-    /* risposta vuota */
-  }
-  if (!risposta.ok || dati.ok === false) throw new ErroreApi(dati.messaggio || `Errore ${risposta.status}`, risposta.status, dati.codice);
+  const dati = await risposta.json().catch(() => null);
+  // se le funzioni di Cloudflare sono ferme (limite del giorno) arriva una pagina HTML, non una risposta del gioco
+  if (typeof dati?.ok !== "boolean") throw new ErroreApi("Il server del gioco per ora non risponde: riprova tra poco.", risposta.status, "server");
+  if (!risposta.ok || !dati.ok) throw new ErroreApi(dati.messaggio || "Il server del gioco ha un problema: riprova tra poco.", risposta.status, dati.codice, true);
   return dati;
 }
 
 const apiServer = {
-  crea: (m, giocatore) => chiama("api/paisi/partita", { modo: m, ...(giocatore || {}) }),
+  crea: (m, giocatore, pronto) => chiama("api/paisi/partita", { modo: m, ...(giocatore || {}), ...(pronto ? { pronto } : {}) }),
   stato: (id) => chiama(`api/paisi/partita?id=${encodeURIComponent(id)}`),
-  turno: (id) => chiama("api/paisi/turno", { id }),
+  turno: (id, ripresa) => chiama("api/paisi/turno", { id, ...(ripresa ? { ripresa } : {}) }),
   tentativo: (id, turno, punto) => chiama("api/paisi/tentativo", { id, turno, lat: punto ? punto.lat : null, lng: punto ? punto.lng : null }),
   iscrivi: (id, nome, chiave) => chiama("api/paisi/classifica", { id, nome, ...(chiave ? { chiave } : {}) }),
   classifica: (g) => chiama(`api/paisi/classifica?giorno=${g}`),
@@ -259,6 +257,10 @@ async function avvia() {
   } else {
     api = apiServer;
   }
+  // «Indietro» dopo essere passati alle partite libere senza cambiare pagina
+  window.addEventListener("popstate", () => {
+    if (new URLSearchParams(location.search).has("libera") !== (modo === "libera")) location.reload();
+  });
   await mostraInizio();
 }
 
@@ -295,7 +297,8 @@ async function mostraInizio() {
       if (s.finita && modo === "giorno") return mostraFine(s, { appena: false });
       if (!s.finita) return mostraRipresa(s);
     } catch (errore) {
-      if (errore.stato === 404) archivio.togli(modo === "giorno" ? chiaveGiorno(giorno) : CHIAVE_LIBERA);
+      // la partita si dimentica solo se è il server del gioco a dire che non c'è più
+      if (errore.stato === 404 && errore.dalServer !== false) archivio.togli(modo === "giorno" ? chiaveGiorno(giorno) : CHIAVE_LIBERA);
       else if (modo === "giorno" && salvata.finita) return mostraFine(salvata, { appena: false, senzaRete: true });
     }
   }
@@ -309,9 +312,10 @@ async function mostraInizio() {
       <p class="messaggio errore" data-errore role="alert"></p>
       <p class="nota">${ANTEPRIMA ? "Anteprima: si gioca con le foto di Quannu fu?, senza Street View." : `Premendo «Gioca» si caricano Google Maps e Street View (<a href="${indirizzo("info/")}#privacy">privacy</a>).`}
       ${giocatore && modo === "giorno" ? ` Giochi come <b>${escape(giocatore.nome)}</b>: il risultato entra da solo in classifica.` : ""}</p>
-      <p class="paisi-cambio">${modo === "libera" ? `<a href="${escape(location.pathname)}">Torna alla partita del giorno</a>` : `<a href="?libera">Partita libera</a>: posti a caso, quante volte vuoi`}</p>
+      <p class="paisi-cambio">${modo === "libera" ? `<a href="${escape(location.pathname)}" data-cambia="giorno">Torna alla partita del giorno</a>` : `<a href="?libera" data-cambia="libera">Partita libera</a>: posti a caso, quante volte vuoi`}</p>
     </div>`;
   el.sopra.querySelector("[data-gioca]").addEventListener("click", nuovaPartita);
+  collegaCambio(el.sopra);
   el.sotto.innerHTML = "";
   if (modo === "giorno") mostraClassifica(el.sotto, { anteprima: true });
 }
@@ -337,44 +341,87 @@ function mostraRipresa(s) {
   el.sotto.innerHTML = "";
 }
 
+/** Quando qui non si può giocare, si propone subito qualcos'altro. */
+function altriGiochiHtml(codice) {
+  const altri = (config.altri || []).map(([percorso, nome]) => `<a class="bottone secondario" href="${indirizzo(percorso)}">${escape(nome)}</a>`);
+  if (codice === "pieno-libere") altri.unshift(`<a class="bottone" href="${escape(location.pathname)}">Partita del giorno</a>`);
+  return altri.length ? `<div class="bottoni paisi-altri" data-altri>${altri.join("")}</div>` : "";
+}
+
 function mostraErroreAvvio(errore) {
   console.error(errore);
   scena(null);
+  attesa(false);
+  if (el.sopra.querySelector(".paisi-avvio")) el.intro.hidden = false;
   const testo = errore instanceof ErroreApi ? errore.message : "Google Maps non si carica. Ricarica la pagina; se ancora non va, riprova più tardi.";
   const posto = el.sopra.querySelector("[data-errore]");
   if (posto) posto.textContent = testo;
   else el.sopra.insertAdjacentHTML("beforeend", `<p class="messaggio errore" role="alert">${escape(testo)}</p>`);
+  el.sopra.querySelector("[data-altri]")?.remove();
+  if (!(errore instanceof ErroreApi) || ["pieno", "pieno-libere", "google", "server"].includes(errore.codice)) {
+    (posto || el.sopra.querySelector(".messaggio.errore")).insertAdjacentHTML("afterend", altriGiochiHtml(errore.codice));
+  }
   el.sopra.querySelectorAll("button").forEach((b) => {
     b.disabled = false;
   });
 }
 
-let inAttesaDiGoogle = null; // partita creata, ma Google non si è caricato
+let inSospeso = null; // partita creata che non è ancora cominciata (Google o la rete si sono fermati)
+const createQui = new Set(); // le partite nate in questa pagina: il loro caricamento di Street View è già contato
+
+/** Crea una partita e la fa cominciare. Se l'ultima creata non era partita, riprova con quella. */
+async function comincia() {
+  // prima la partita, poi Google: se per oggi le partite sono finite, Google non si carica nemmeno
+  const giocatore = modo === "giorno" ? archivio.leggi(CHIAVE_GIOCATORE, null) : null;
+  // Street View già pronto nella pagina: per Google un'altra partita non è un altro caricamento
+  const s = inSospeso?.modo === modo ? inSospeso : await api.crea(modo, giocatore, Boolean(motore?.caricato?.()));
+  inSospeso = s;
+  if (!s.ripresa) createQui.add(s.id);
+  partita = s;
+  salva(s);
+  if (!s.finita) {
+    await preparaMotore();
+    await giocaTurno();
+  }
+  inSospeso = null;
+  if (s.finita) await mostraFine(s, { appena: false });
+}
 
 async function nuovaPartita(evento) {
   const bottone = evento.currentTarget;
   bottone.disabled = true;
   bottone.textContent = "Un momento…";
   try {
-    // prima la partita, poi Google: se per oggi le partite sono finite, Google non si carica nemmeno
-    const giocatore = modo === "giorno" ? archivio.leggi(CHIAVE_GIOCATORE, null) : null;
-    // se prima Google non si era caricato, si riprova con la stessa partita invece di crearne un'altra
-    const s = inAttesaDiGoogle?.modo === modo ? inAttesaDiGoogle : await api.crea(modo, giocatore);
-    inAttesaDiGoogle = null;
-    partita = s;
-    salva(s);
-    if (s.finita) return mostraFine(s, { appena: false });
-    try {
-      await preparaMotore();
-    } catch (errore) {
-      inAttesaDiGoogle = s;
-      throw errore;
-    }
-    await giocaTurno();
+    await comincia();
   } catch (errore) {
     bottone.textContent = modo === "libera" ? "Gioca una partita libera" : "Gioca";
     mostraErroreAvvio(errore);
   }
+}
+
+/**
+ * Dalla partita del giorno a quelle libere, e viceversa, senza cambiare pagina quando Street View è già
+ * caricato: si comincia subito, e a Google risulta un caricamento solo.
+ */
+function collegaCambio(contenitore) {
+  contenitore.querySelector("[data-cambia]")?.addEventListener("click", async (e) => {
+    if (!motore || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // un link come gli altri
+    e.preventDefault();
+    modo = e.currentTarget.dataset.cambia;
+    const gioca = e.currentTarget.hasAttribute("data-subito");
+    try {
+      history.pushState(null, "", modo === "libera" ? "?libera" : location.pathname);
+    } catch {
+      /* in qualche anteprima l'indirizzo non si può cambiare */
+    }
+    try {
+      await mostraInizio();
+      radice.scrollIntoView({ block: "start" });
+      if (gioca) el.sopra.querySelector("[data-gioca], [data-riprendi]")?.click();
+    } catch (errore) {
+      mostraErroreAvvio(errore);
+    }
+  });
 }
 
 function salva(s) {
@@ -429,7 +476,10 @@ async function giocaTurno() {
   el.intro.hidden = true;
   scena("gioco");
   attesa(true, partita?.tentativi?.length ? "Ti porto nel prossimo posto…" : "Ti porto nel primo posto…");
-  let s = await riprova(() => api.turno(partita.id));
+  // partita cominciata in un'altra pagina (o prima di ricaricare): qui Street View si carica un'altra volta
+  const ripresa = !createQui.has(partita.id) && !motore.caricato?.();
+  createQui.add(partita.id);
+  let s = await riprova(() => api.turno(partita.id, ripresa));
   if (s.corrente?.scaduto) s = await riprova(() => api.turno(partita.id)); // registra lo zero e prosegue
   const ricevuto = Date.now();
   aggiorna(s);
@@ -508,11 +558,11 @@ function mostraRisposta(t, { scaduto = false, via = false } = {}) {
       if (ultimo) await mostraFine(partita, { appena: true });
       else await giocaTurno();
     } catch (errore) {
-      guasto(errore, () => giocaTurno());
+      guasto(errore, ultimo ? () => mostraFine(partita, { appena: true }) : giocaTurno);
     }
   });
   bottone.focus({ preventScroll: true });
-  annuncia(`Eri ${a} ${nome}. ${t.punti} punti.`);
+  annuncia(`${localita ? `Eri dalle parti di ${localita}, nel comune di ${nome}` : `Eri ${a} ${nome}`}. ${t.punti} punti.`);
 }
 
 /** Problema durante la partita: messaggio sopra la scena, con «Riprova» se ha senso. */
@@ -529,9 +579,13 @@ function guasto(errore, rifai) {
         <button class="bottone secondario" type="button" data-esci-guasto>Esci</button>
       </div>
     </div>`;
-  el.guasto.querySelector("[data-rifai]")?.addEventListener("click", () => {
+  el.guasto.querySelector("[data-rifai]")?.addEventListener("click", async () => {
     el.guasto.hidden = true;
-    rifai();
+    try {
+      await rifai();
+    } catch (ancora) {
+      guasto(ancora, rifai); // non va nemmeno stavolta: il messaggio torna, invece di restare in attesa per sempre
+    }
   });
   el.guasto.querySelector("[data-esci-guasto]").addEventListener("click", esci);
 }
@@ -597,7 +651,7 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
   const meglio = s.confronto?.peggiori || 0;
   const confronto = n < 2 ? ""
     : n < 20 ? `<p>Oggi hanno giocato in ${n}: hai fatto meglio di ${meglio === 0 ? "nessuno, per ora" : meglio === 1 ? "uno" : numero(meglio)}.</p>`
-      : `<p>Hai fatto meglio del ${Math.round((100 * meglio) / n)}% di chi ha giocato oggi (${numero(n)} partite).</p>`;
+      : `<p>Hai fatto meglio ${ilPercento(meglio / n, "del")} di chi ha giocato oggi (${numero(n)} partite).</p>`;
   el.sopra.innerHTML = `
     <div class="paisi-fine">
       <h1 class="paisi-avvio-titolo"><b>${escape(titolo(s))}</b> <span class="nota">${libera ? "posti a caso, fuori classifica" : escape(dataLeggibile(s.giorno))}</span></h1>
@@ -613,7 +667,7 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
     </div>`;
   el.sopra.querySelector("[data-copia]")?.addEventListener("click", async () => {
     const esito = await condividi(testo, url);
-    el.sopra.querySelector("[data-copiato]").textContent = esito === "copiato" ? "Copiato: incollalo dove vuoi." : esito === "condiviso" ? "Condiviso." : "";
+    el.sopra.querySelector("[data-copiato]").textContent = ESITO_CONDIVISIONE[esito];
   });
   // niente isola sulla cartolina: i posti di oggi resterebbero svelati a chi non ha ancora giocato
   collegaCartolina(el.sopra.querySelector("[data-cartolina]"), el.sopra.querySelector("[data-cartolina-posto]"), () => ({
@@ -648,8 +702,8 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
     ${libera ? "" : `<section class="classifica" data-classifica></section>`}
     <div class="paisi-ancora">
       ${libera
-        ? `<p>Un'altra? Ogni partita libera ha posti nuovi.</p><div class="bottoni"><button class="bottone" type="button" data-altra>Gioca un'altra partita libera</button><a class="bottone secondario" href="${escape(location.pathname)}">Partita del giorno</a></div>`
-        : `<p>Non ti bastano ${IN_LETTERE[s.turni] || s.turni} posti al giorno? Allenati con le partite libere: posti a caso, fuori classifica.</p><a class="bottone" href="?libera">Gioca una partita libera</a>`}
+        ? `<p>Un'altra? Ogni partita libera ha posti nuovi.</p><div class="bottoni"><button class="bottone" type="button" data-altra>Gioca un'altra partita libera</button><a class="bottone secondario" href="${escape(location.pathname)}" data-cambia="giorno">Partita del giorno</a></div>`
+        : `<p>Non ti bastano ${IN_LETTERE[s.turni] || s.turni} posti al giorno? Allenati con le partite libere: posti a caso, fuori classifica.</p><a class="bottone" href="?libera" data-cambia="libera" data-subito>Gioca una partita libera</a>`}
     </div>
     <h2>${libera ? "Le partite libere" : "Le tue partite"}</h2>
     ${statisticheHtml(s)}
@@ -668,19 +722,17 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
       mostraErroreAvvio(errore);
     }
   });
+  collegaCambio(el.sotto);
   el.sotto.querySelector("[data-altra]")?.addEventListener("click", async (e) => {
     const bottone = e.currentTarget;
     bottone.disabled = true;
-    archivio.togli(CHIAVE_LIBERA);
     try {
-      const nuova = await api.crea("libera", null);
-      partita = nuova;
-      salva(nuova);
-      await preparaMotore();
-      await giocaTurno();
+      await comincia();
     } catch (errore) {
       bottone.disabled = false;
       mostraErroreAvvio(errore);
+      if (motore) scena("fine"); // la mappa con i segni della partita appena finita
+      el.sopra.scrollIntoView({ block: "start" }); // il messaggio è in cima, il pulsante in fondo
     }
   });
   fermaContatore?.();
@@ -754,7 +806,7 @@ async function classificaFinale(s, appena) {
     posto.querySelector("[data-link-nome]")?.addEventListener("click", async () => {
       const g = archivio.leggi(CHIAVE_GIOCATORE, null);
       const esito = await condividi(`Il mio nome su ${config.nome}`, linkAltroDispositivo(g));
-      posto.querySelector("[data-link-copiato]").textContent = esito === "copiato" ? "Link copiato." : esito === "condiviso" ? "Fatto." : "";
+      posto.querySelector("[data-link-copiato]").textContent = esito === "copiato" ? "Link copiato." : ESITO_CONDIVISIONE[esito];
     });
   };
 
@@ -763,7 +815,7 @@ async function classificaFinale(s, appena) {
     const r = s.posizione ? { nome: s.posizione.nome, posizione: s.posizione } : salvata.classifica;
     if (s.posizione) archivio.scrivi(chiaveGiorno(s.giorno), { ...salvata, classifica: r });
     try {
-      mostra(await api.classifica(s.giorno), r.nome, iscritto(r));
+      mostra(s.classifica || (await api.classifica(s.giorno)), r.nome, iscritto(r));
     } catch {
       posto.innerHTML = iscritto(r);
     }

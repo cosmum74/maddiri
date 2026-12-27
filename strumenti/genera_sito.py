@@ -15,6 +15,7 @@ import html
 import json
 import math
 import re
+import shutil
 import sys
 import tomllib
 from pathlib import Path
@@ -234,13 +235,18 @@ def scrivi_paisi(sito: dict) -> dict:
     chiave = sito.get("google_chiave", "").strip()
     if chiave and not re.fullmatch(r"[A-Za-z0-9_\-]{20,60}", chiave):
         errore("google_chiave non sembra una chiave di Google Maps (comincia di solito con AIza)")
-    partite = impostazione(sito, "paisi_partite_al_giorno")
-    if not partite.isdigit():
-        errore("paisi_partite_al_giorno deve essere un numero intero (0 = nessun limite)")
-    impostazioni = {"turni": turni, "secondi": secondi, "lancio": sito["lancio_paisi"], "partite_al_giorno": int(partite)}
+    limiti = {}
+    for voce in ("partite_al_giorno", "partite_al_mese"):
+        valore = impostazione(sito, f"paisi_{voce}")
+        if not valore.isdigit():
+            errore(f"paisi_{voce} deve essere un numero intero (0 = nessun limite)")
+        limiti[voce] = int(valore)
+    impostazioni = {"turni": turni, "secondi": secondi, "lancio": sito["lancio_paisi"], **limiti}
+    # gli altri giochi, da proporre quando qui le partite del giorno sono finite
+    altri = [[PERCORSO_QUIZ, sito["quiz_nome"]], ["quannu/", sito["quannu_nome"]], [PERCORSO_MUTTU, impostazione(sito, "muttu_nome")]]
     (PUBBLICO / "dati" / "paisi.json").write_text(json.dumps(
-        {**impostazioni, "nome": sito["paisi_nome"], "motto": sito.get("paisi_motto", ""), "chiave": chiave,
-         "proiezione": proiezione,
+        {"turni": turni, "secondi": secondi, "lancio": sito["lancio_paisi"], "nome": sito["paisi_nome"],
+         "motto": sito.get("paisi_motto", ""), "chiave": chiave, "altri": altri, "proiezione": proiezione,
          "riquadroPelagie": mappa["riquadroPelagie"]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     elenco = [[c["id"], c["nome"], c["prov"]] for c in comuni]
@@ -304,7 +310,7 @@ def carica_foto(sito: dict) -> list[dict]:
             "alt": f["alt"], "titolo": f["titolo"], "descrizione": f["descrizione"],
             "autore": f["autore"], "licenza": f["licenza"],
             "fonte": "https://commons.wikimedia.org/wiki/" + f["file"].replace(" ", "_"),
-            "w": larghezza, "h": altezza,
+            "w": larghezza, "h": altezza, **data_di_ingresso(f, "foto.toml"),
         })
     (PUBBLICO / "dati" / "foto.json").write_text(json.dumps(
         {"lancio": sito["lancio_quannu"], "nome": sito["quannu_nome"], "motto": sito.get("quannu_motto", ""),
@@ -318,10 +324,15 @@ def carica_foto(sito: dict) -> list[dict]:
 # se un giorno si vogliono cambiare, basta aggiungere la stessa voce in sito.toml.
 PREDEFINITI = {
     "motto_sito": "A Sicilia, paisi pi paisi",
-    # Partite di Unni si? al giorno (giorno di Google: si azzera alle 9 circa, ora italiana). Un po' sotto
-    # il limite giornaliero consigliato nel README per Google (160): oltre, chi arriva legge un messaggio
-    # chiaro invece di un errore di Google. 0 = nessun limite.
+    # Partite di Unni si? al giorno (giorno di Google: si azzera alle 9 circa, ora italiana). Dev'essere sotto
+    # il limite giornaliero messo su Google (nel README si consiglia il doppio): così chi arriva quando sono
+    # finite legge un messaggio chiaro invece di un errore di Google. 0 = nessun limite.
     "paisi_partite_al_giorno": 150,
+    # Partite al mese: un po' sotto i 5.000 caricamenti di Street View che Google regala ogni mese. Se si alza
+    # il limite del giorno, il sito distribuisce da solo quelle che restano, così non si paga mai niente.
+    "paisi_partite_al_mese": 4700,
+    # Un indirizzo email da mostrare nella pagina «Come funziona» (vuoto: non si mostra niente)
+    "contatto": "",
     "muttu_nome": "Comu si dicìa 'na vota",
     "muttu_motto": "Iu accuminciu u muttu, tu u finisci",
     "lancio_muttu": "2026-12-17",
@@ -335,7 +346,17 @@ def impostazione(sito: dict, voce: str) -> str:
     valore = sito.get(voce, PREDEFINITI[voce])
     if voce.startswith("lancio_") and not DATA_VALIDA.match(str(valore)):
         errore(f"{voce} deve essere una data come 2026-12-17")
+    if voce == "contatto" and valore and not re.fullmatch(r"[^@\s<>\"]+@[^@\s<>\"]+\.[a-z]{2,}", str(valore)):
+        errore("contatto deve essere un indirizzo email, per esempio ciao@maddiri.com")
     return str(valore)
+
+
+def data_di_ingresso(voce: dict, nome_file: str) -> dict[str, str]:
+    """La data da cui una voce aggiunta in seguito entra nella scelta del giorno (`dal`, vedi delgiorno.js)."""
+    dal = str(voce.get("dal", "")).strip()
+    if dal and not DATA_VALIDA.match(dal):
+        errore(f"in {nome_file} la voce {voce['id']} ha una data «dal» non valida: serve una data come 2026-12-28")
+    return {"dal": dal} if dal else {}
 
 
 def _elenco(nome_file: str, chiave: str, campi: tuple[str, ...], facoltativi: tuple[str, ...] = ()) -> list[tuple[dict, dict]]:
@@ -353,6 +374,7 @@ def _elenco(nome_file: str, chiave: str, campi: tuple[str, ...], facoltativi: tu
         for campo in facoltativi:
             if isinstance(v.get(campo), str) and v[campo].strip():
                 pulita[campo] = v[campo].strip()
+        pulita.update(data_di_ingresso(v, nome_file))
         pulite.append((pulita, v))
     return pulite
 
@@ -394,7 +416,7 @@ def carica_sapivi(sito: dict) -> list[dict]:
                 errore(f"fonte non valida nella storia {s['id']}: servono nome e un indirizzo https://")
         storie.append({**s, "fonti": [{"nome": f["nome"], "url": f["url"]} for f in fonti]})
     (PUBBLICO / "dati" / "sapivi.json").write_text(json.dumps(
-        {"lancio": impostazione(sito, "lancio_parola"), "storie": [{k: s[k] for k in ("id", "titolo", "testo")} for s in storie]},
+        {"lancio": impostazione(sito, "lancio_parola"), "storie": [{k: s[k] for k in ("id", "titolo", "testo", "dal") if k in s} for s in storie]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return storie
 
@@ -438,8 +460,33 @@ class Pagine:
         self.proverbi = proverbi
         self.storie = storie
         self.muttu_nome = impostazione(sito, "muttu_nome")
-        statico = PUBBLICO / "static"
-        self.versione = impronta(statico / "stile.css", *sorted((statico / "js").glob("*.js")))
+        self.statico = PUBBLICO / "static"
+        self.versione = impronta(self.statico / "stile.css", *sorted((self.statico / "js").glob("*.js")))
+        self.copia_versione()
+
+    def copia_versione(self) -> None:
+        """
+        Copia i file JavaScript in static/v/<versione>/, così a ogni aggiornamento cambiano tutti indirizzo.
+        Cloudflare li fa tenere in memoria ai browser per ore: con gli stessi indirizzi, chi torna sul sito dopo
+        un aggiornamento userebbe metà file nuovi e metà vecchi, e la pagina potrebbe non funzionare.
+        """
+        shutil.rmtree(self.statico / "v", ignore_errors=True)
+        cartella = self.statico / "v" / self.versione
+        cartella.mkdir(parents=True)
+        for f in (self.statico / "js").glob("*.js"):
+            shutil.copyfile(f, cartella / f.name)
+
+    def dipendenze(self, script: str) -> list[str]:
+        """I file importati dallo script, anche a catena: il browser li chiede tutti insieme invece che uno dopo l'altro."""
+        trovati, da_leggere = [], [script]
+        while da_leggere:
+            testo = (self.statico / "js" / f"{da_leggere.pop()}.js").read_text(encoding="utf-8")
+            # anche quelli chiesti più tardi con import(), tranne il finto gioco dell'anteprima
+            for nome in re.findall(r'(?:^(?:import|\}) .*?from |import\()"\./([a-z-]+)\.js"', testo, flags=re.MULTILINE):
+                if nome not in trovati and nome != script and nome != "paisi-prova":
+                    trovati.append(nome)
+                    da_leggere.append(nome)
+        return sorted(trovati)
 
     def link(self, da: str, a: str) -> str:
         """Link relativo dalla pagina `da` (es. 'mappe/arancina/') alla destinazione `a`."""
@@ -452,14 +499,17 @@ class Pagine:
         return prefisso + a if (prefisso + a) else "./"
 
     def pagina(self, percorso: str, titolo: str, descrizione: str, corpo: str, script: str | None,
-               classe: str, titolo_completo: bool = False, indicizza: bool = True) -> None:
+               classe: str, titolo_completo: bool = False, indicizza: bool = True, anteprima: str = "", in_testa: str = "") -> None:
+        """`anteprima` è il nome dell'immagine che si vede quando si condivide il link (public/static/condividi/)."""
         s = self.sito
         e = html.escape
         url = s["url"].rstrip("/") + "/" + percorso
         titolo_pagina = titolo if titolo_completo else f"{titolo} · {s['nome']}"
         l = lambda a: self.link(percorso, a)  # noqa: E731
-        script_tag = (f'<script type="module" src="{l("static/js/" + script + ".js")}?v={self.versione}"></script>'
-                      if script else "")
+        js = lambda nome: l(f"static/v/{self.versione}/{nome}.js")  # noqa: E731
+        script_tag = f'<script type="module" src="{js(script)}"></script>' if script else ""
+        preparati = "".join(f'<link rel="modulepreload" href="{js(nome)}">\n' for nome in self.dipendenze(script)) if script else ""
+        immagine = f"condividi/{anteprima}.png" if (self.statico / "condividi" / f"{anteprima}.png").exists() else "condivisione.png"
         # menu corto, come nella bozza: i giochi stanno tutti nella home, sotto «Jucamu?»
         giochi = (PERCORSO_QUIZ, PERCORSO_PAISI, "quannu/", PERCORSO_MUTTU)
         nav = [("#giochi", "I giochi", percorso.startswith(giochi)), ("parola/", "A parola", percorso.startswith("parola/")),
@@ -483,10 +533,15 @@ class Pagine:
 <meta property="og:site_name" content="{e(s['nome'])}">
 <meta property="og:title" content="{e(titolo_pagina)}">
 <meta property="og:description" content="{e(descrizione)}">
-<meta property="og:image" content="{e(s['url'].rstrip('/'))}/static/condivisione.png">
+<meta property="og:image" content="{e(s['url'].rstrip('/'))}/static/{immagine}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(titolo_pagina)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbefda" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1d26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{l('favicon.ico')}" sizes="32x32">
 <link rel="icon" href="{l('static/icona.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{l('static/icone/apple-touch-icon.png')}">
 <link rel="manifest" href="{l('manifest.json')}">
@@ -494,7 +549,7 @@ class Pagine:
 <link rel="preload" href="{l('static/font/young-serif.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{l('static/font/hanken-grotesk.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{l('static/stile.css')}?v={self.versione}">
-</head>
+{preparati}{in_testa}</head>
 <body class="{classe}">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
@@ -633,8 +688,13 @@ class Pagine:
   <figure class="home-vetrina" data-vetrina hidden></figure>
 </section>
 """
+        # il nome del sito da mostrare nei risultati di ricerca
+        scheda = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": s["nome"],
+                             "alternateName": "maddiri.com", "url": s["url"].rstrip("/") + "/", "inLanguage": "it",
+                             "description": s["descrizione"]}, ensure_ascii=False).replace("<", "\\u003c")
         self.pagina("", f"{s['nome']}: giochi e mappe sul siciliano",
-                    s["descrizione"], corpo, "home", "pagina-home", titolo_completo=True)
+                    s["descrizione"], corpo, "home", "pagina-home", titolo_completo=True,
+                    in_testa=f'<script type="application/ld+json">{scheda}</script>\n')
 
     def isola_maioliche(self) -> str:
         """La Sicilia fatta di maioliche: la sagoma dell'isola riempita con quattro riggiole che si ripetono."""
@@ -716,8 +776,10 @@ class Pagine:
         preferite = ["trezza1930", "spada1965", "vulcano1888"]
         per_id = {f["id"]: f for f in self.foto}
         scelte = [per_id[i] for i in preferite if i in per_id] or self.foto[:3]
+        # qui si vedono grandi come un francobollo: basta la copia piccola (strumenti/prepara_foto.py)
+        piccola = {f["id"]: f"foto/mini/{f['id']}.jpg" for f in scelte if (PUBBLICO / "foto" / "mini" / f"{f['id']}.jpg").exists()}
         return '<span class="home-pila">' + "".join(
-            f'<img src="{self.link("", "foto/" + f["id"] + ".jpg")}" alt="" width="{f["w"]}" height="{f["h"]}" '
+            f'<img src="{self.link("", piccola.get(f["id"], "foto/" + f["id"] + ".jpg"))}" alt="" width="{f["w"]}" height="{f["h"]}" '
             f'loading="lazy" decoding="async">' for f in scelte[:3]) + "</span>"
 
     def illustrazione_paisi(self) -> str:
@@ -748,7 +810,7 @@ class Pagine:
 """
         self.pagina(PERCORSO_QUIZ, f"{self.sito['quiz_nome']} Il quiz che indovina il tuo paese da come parli siciliano",
                     "Venti domande sul dialetto siciliano: arancina o arancino, quannu o quandu, picciuli o soddi. "
-                    "Alla fine la mappa indovina il tuo paese.", corpo, "quiz", "pagina-quiz")
+                    "Alla fine la mappa indovina il tuo paese.", corpo, "quiz", "pagina-quiz", anteprima="comuparri")
 
     def paisi(self) -> None:
         e = html.escape
@@ -766,7 +828,7 @@ class Pagine:
         self.pagina(PERCORSO_PAISI, f"{self.sito['paisi_nome']} Indovina dove sei in Sicilia con Street View",
                     f"Il gioco del giorno sulla Sicilia: {IN_LETTERE[p['turni']]} posti a caso in Street View, {p['secondi']} secondi "
                     "per guardarti intorno e un segno sulla mappa. Con la classifica, senza registrazione.",
-                    corpo, "paisi", "pagina-paisi")
+                    corpo, "paisi", "pagina-paisi", anteprima="unnisi")
 
     def quannu(self) -> None:
         e = html.escape
@@ -783,7 +845,7 @@ class Pagine:
 """
         self.pagina("quannu/", f"{nome} Indovina l'anno delle foto storiche della Sicilia",
                     "Cinque foto storiche della Sicilia al giorno: indovina in che anno sono state scattate.",
-                    corpo, "quannu", "pagina-quannu")
+                    corpo, "quannu", "pagina-quannu", anteprima="quannu")
 
     def parola(self) -> None:
         corpo = f"""
@@ -820,7 +882,7 @@ class Pagine:
         titolo = f"{nome} Il gioco dei proverbi siciliani" if nome.endswith(("?", "!")) else f"{nome}: il gioco dei proverbi siciliani"
         self.pagina(PERCORSO_MUTTU, titolo,
                     "Cinque proverbi siciliani al giorno: indovina come finiscono e scopri cosa vogliono dire.",
-                    corpo, "muttu", "pagina-muttu")
+                    corpo, "muttu", "pagina-muttu", anteprima="muttu")
 
     def sapivi(self) -> None:
         e = html.escape
@@ -858,7 +920,7 @@ class Pagine:
 <section class="cunta" data-cunta>
   <h1 lang="scn">Cunta puru tu</h1>
   <p class="cunta-intro">Conosci una parola, un modo di dire o un proverbio che rischia di andare perduto? Scrivilo qui. Ogni proposta viene letta prima di comparire sul sito, e le più belle possono diventare una parola del giorno o un proverbio del gioco.</p>
-  <form class="cunta-modulo" data-modulo novalidate>
+  <form class="cunta-modulo" method="post" data-modulo novalidate>
     <fieldset class="scelte">
       <legend>Cosa vuoi raccontare?</legend>
       <label><input type="radio" name="tipo" value="parola" checked><span>Una parola</span></label>
@@ -895,8 +957,9 @@ class Pagine:
     def gestione(self) -> None:
         corpo = """
 <section class="gestione" data-gestione>
-  <h1>Proposte da approvare</h1>
-  <form class="gestione-accesso" data-accesso novalidate>
+  <h1>Gestione</h1>
+  <p class="nota">Le proposte di «Cunta puru tu» da leggere e i nomi della classifica.</p>
+  <form class="gestione-accesso" method="post" data-accesso novalidate>
     <label class="campo"><span>Parola segreta</span>
       <input name="segreto" type="password" autocomplete="current-password" required>
     </label>
@@ -907,7 +970,7 @@ class Pagine:
   <noscript><p class="avviso">Serve JavaScript attivo nel browser.</p></noscript>
 </section>
 """
-        self.pagina("gestione/", "Proposte da approvare", "Pagina riservata.", corpo, "gestione", "pagina-gestione",
+        self.pagina("gestione/", "Gestione", "Pagina riservata.", corpo, "gestione", "pagina-gestione",
                     indicizza=False)
 
     def mappe(self) -> None:
@@ -1196,7 +1259,7 @@ class Pagine:
 """
         self.pagina(percorso, "La mappa dei dialetti siciliani",
                     "Palermitano, catanese, messinese, nisseno-ennese e le altre parlate della Sicilia su una mappa, "
-                    "comune per comune: dove si parlano e come si riconoscono.", corpo, "dialetti", "pagina-dialetti")
+                    "comune per comune: dove si parlano e come si riconoscono.", corpo, "dialetti", "pagina-dialetti", anteprima="dialetti")
         (PUBBLICO / "dati" / "dialetti.json").write_text(json.dumps(
             {"aree": area_di, "nomi": {a["id"]: a["nome"] for a in aree},
              "minoranze": minoranza_di,
@@ -1209,6 +1272,11 @@ class Pagine:
             f'<li>{e(f["titolo"])} ({f["anno"] if "da" not in f else str(f["da"]) + "–" + str(f["a"])}): '
             f'{e(f["autore"])}, {e(f["licenza"])}, <a href="{e(f["fonte"])}">Wikimedia Commons</a>.</li>'
             for f in sorted(self.foto, key=lambda x: x["anno"]))
+        email = impostazione(self.sito, "contatto")
+        contatto = ("" if not email else f"""
+
+  <h2 id="contatti">Contatti</h2>
+  <p>Per una correzione, per togliere qualcosa che ti riguarda o per qualunque domanda scrivi a <a href="mailto:{e(email)}">{e(email)}</a>.</p>""")
         corpo = f"""
 <article class="sezione testo-lungo">
   <h1>Come funziona</h1>
@@ -1237,7 +1305,8 @@ class Pagine:
   <p>La pagina <a href="{self.link('info/', 'numeri/')}">I numeri</a> mostra solo totali: quante partite, quanti comuni, quante risposte per ogni variante.</p>
   <p>Le partite di {e(self.sito['paisi_nome'])} passano dal nostro server, che sceglie i posti e calcola i punti: per ogni partita salviamo i segni che metti sulla mappa, i punti e i tempi, senza sapere chi sei, e li cancelliamo dopo 30 giorni. Se entri in classifica, il nome che scegli e i tuoi punteggi sono pubblici e restano finché la classifica esiste: non usare il tuo nome e cognome veri. Nel browser resta il codice segreto del nome.</p>
   <p>{e(self.sito['paisi_nome'])} usa Google Maps e Street View. Si caricano solo quando premi «Gioca»: da quel momento Google riceve il tuo indirizzo IP e i dati tecnici che servono a mostrare le immagini, come per qualunque mappa di Google su un altro sito. Giocando accetti i <a href="https://policies.google.com/terms">Termini di servizio di Google</a> e i <a href="https://www.google.com/help/terms_maps/">Termini di servizio aggiuntivi di Google Maps</a>; vale anche l'<a href="https://policies.google.com/privacy">Informativa sulla privacy di Google</a>.</p>
-  <p>Il sito è ospitato da Cloudflare, che per far funzionare il servizio tratta gli indirizzi IP dei visitatori come qualunque fornitore di hosting.</p>
+  <p>Per sapere quante persone passano di qui usiamo le statistiche di Cloudflare, che non usano cookie e non riconoscono chi visita: contano quante volte si apre ogni pagina, da quale paese e da quale sito si arriva, con che tipo di dispositivo e di browser, e quanto ci mette a caricarsi.</p>
+  <p>Il sito è ospitato da Cloudflare, che per far funzionare il servizio tratta gli indirizzi IP dei visitatori come qualunque fornitore di hosting.</p>{contatto}
 
   <h2 id="dati">Dati e fonti</h2>
   <ul>
@@ -1249,7 +1318,7 @@ class Pagine:
     <li>La <a href="{self.link('info/', 'mappe/dialetti/')}">mappa dei dialetti</a> segue la classificazione di Giorgio Piccitto come la riassume Giovanni Ruffino (<i>Introduzione allo studio della Sicilia linguistica</i>, Centro di studi filologici e linguistici siciliani, 2018); le fonti degli esempi sono in fondo alla pagina.</li>
     <li>I conteggi delle risposte, anonimi e aggregati per comune, sono pubblici: chiunque può usarli citando la fonte.</li>
     <li>Origini delle parole del giorno: Giovanni Ruffino e Roberto Sottile, <i>Parole migranti tra Oriente e Occidente</i>, Centro di studi filologici e linguistici siciliani, 2015, per le parole venute dall'arabo; per le altre, le sezioni sul lessico della voce «Sicilian language» di Wikipedia.</li>
-    <li>Proverbi: molti vengono dall'indagine di Rossana Sidoti sui proverbi siciliani ancora in uso («The popular Sicilian proverbs in use today», <i>Paremia</i> 29, 2019), gli altri sono tra i più conosciuti della tradizione raccolta da Giuseppe Pitrè.</li>
+    <li>Proverbi: molti vengono dall'indagine di Rossana Sidoti sui proverbi siciliani ancora in uso («The popular Sicilian proverbs in use today», <i>Paremia</i> 29, 2019); altri dalle raccolte di Giuseppe Pitrè, Antonino Traina e Vincenzo Scarcella, come le riporta la pagina <a href="https://it.wikiquote.org/wiki/Proverbi_siciliani">Proverbi siciliani</a> di Wikiquote; quelli sulle stagioni e sulle feste da <a href="https://stel2.ub.edu/paremio-rom/">ParemioRom</a> dell'Università di Barcellona e da un articolo di Fonso Genchi su <a href="https://www.balarm.it/news/la-vigilia-di-natali-mancianu-lu-duppiu-puru-l-armali-i-proverbi-delle-feste-da-conoscere-141864">Balarm</a>.</li>
     <li>Le storie di «U sapivi?» hanno ognuna le sue fonti, scritte sotto il testo nella <a href="{self.link('info/', 'sapivi/')}">pagina delle storie</a>.</li>
     <li>Caratteri tipografici: Young Serif e Hanken Grotesk, licenza SIL Open Font.</li>
   </ul>
