@@ -35,3 +35,4 @@ quannu_nome = "Quannu fu?"
 quannu_motto = "Talìa a foto e dimmi quannu fu"
 # Giorno in cui esce Quannu fu? n. 1 (prima di allora le partite sono «di prova»)
 lancio_quannu = "2026-12-01"
+paisi_partite_al_giorno = 950
