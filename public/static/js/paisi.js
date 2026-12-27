@@ -6,7 +6,7 @@ import {
   numero, oggiRoma, preposizioneA,
 } from "./base.js";
 import { collegaCartolina } from "./cartolina.js";
-import { dataScritta } from "./delgiorno.js";
+import { dataScritta, nomeDelMese, spostaData } from "./delgiorno.js";
 
 const radice = document.querySelector("[data-paisi]");
 const PROVINCE = { TP: "Trapani", PA: "Palermo", ME: "Messina", AG: "Agrigento", CL: "Caltanissetta", EN: "Enna", CT: "Catania", RG: "Ragusa", SR: "Siracusa" };
@@ -29,6 +29,7 @@ let timer = null;
 let inviando = false;
 let fermaContatore = null;
 let avvisoCodice = "";
+let schedaClassifica = null; // quale classifica ha scelto di guardare: oggi, mese o sempre
 const el = {};
 
 // ------------------------------------------------------------------ server
@@ -317,7 +318,7 @@ async function mostraInizio() {
   el.sopra.querySelector("[data-gioca]").addEventListener("click", nuovaPartita);
   collegaCambio(el.sopra);
   el.sotto.innerHTML = "";
-  if (modo === "giorno") mostraClassifica(el.sotto, { anteprima: true });
+  if (modo === "giorno") classificaIniziale(el.sotto);
 }
 
 function mostraRipresa(s) {
@@ -649,21 +650,24 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
   const testo = libera ? "" : testoCondivisione(s);
   const n = s.confronto?.partite || 0;
   const meglio = s.confronto?.peggiori || 0;
-  const confronto = n < 2 ? ""
+  const confronto = n < 1 ? ""
+    : n < 2 ? "<p>Finora oggi hai giocato solo tu.</p>"
     : n < 20 ? `<p>Oggi hanno giocato in ${n}: hai fatto meglio di ${meglio === 0 ? "nessuno, per ora" : meglio === 1 ? "uno" : numero(meglio)}.</p>`
-      : `<p>Hai fatto meglio ${ilPercento(meglio / n, "del")} di chi ha giocato oggi (${numero(n)} partite).</p>`;
+    : `<p>Hai fatto meglio ${ilPercento(meglio / n, "del")} di chi ha giocato oggi (${numero(n)} partite).</p>`;
   el.sopra.innerHTML = `
     <div class="paisi-fine">
       <h1 class="paisi-avvio-titolo"><b>${escape(titolo(s))}</b> <span class="nota">${libera ? "posti a caso, fuori classifica" : escape(dataLeggibile(s.giorno))}</span></h1>
       <p class="paisi-totale" tabindex="-1"><span class="paisi-totale-numero">${numero(s.punti)}</span> punti su ${numero(s.turni * 1000)}</p>
       ${confronto}
-      ${libera ? "" : `<div class="bottoni">
+      ${libera ? "" : `<div data-mio-posto></div>
+      <div class="bottoni">
         <a class="bottone" href="${escape(linkWhatsApp(testo, url))}" target="_blank" rel="noopener">Condividi su WhatsApp</a>
         <button type="button" class="bottone secondario" data-copia>Copia il risultato</button>
         <button type="button" class="bottone secondario" data-cartolina>Crea la cartolina</button>
       </div>
       <p class="messaggio ok" data-copiato role="status"></p>
-      <div data-cartolina-posto></div>`}
+      <div data-cartolina-posto></div>
+      <section class="classifica" data-classifica hidden></section>`}
     </div>`;
   el.sopra.querySelector("[data-copia]")?.addEventListener("click", async () => {
     const esito = await condividi(testo, url);
@@ -699,7 +703,6 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
   el.sotto.innerHTML = `
     ${motore || senzaRete ? "" : `<p><button class="bottone secondario" type="button" data-vedi-mappa>Guarda i tuoi segni sulla mappa</button></p>`}
     <ol class="paisi-riepilogo">${righe}</ol>
-    ${libera ? "" : `<section class="classifica" data-classifica></section>`}
     <div class="paisi-ancora">
       ${libera
         ? `<p>Un'altra? Ogni partita libera ha posti nuovi.</p><div class="bottoni"><button class="bottone" type="button" data-altra>Gioca un'altra partita libera</button><a class="bottone secondario" href="${escape(location.pathname)}" data-cambia="giorno">Partita del giorno</a></div>`
@@ -735,44 +738,123 @@ async function mostraFine(s, { appena = false, senzaRete = false } = {}) {
       el.sopra.scrollIntoView({ block: "start" }); // il messaggio è in cima, il pulsante in fondo
     }
   });
-  fermaContatore?.();
-  const posto = el.sotto.querySelector("[data-contatore]");
-  fermaContatore = posto ? contoAllaRovescia(posto, giorno) : null;
   if (appena) {
     // chi gioca con la tastiera o con un lettore di schermo riparte dal punteggio finale
     el.sopra.querySelector(".paisi-totale")?.focus({ preventScroll: true });
+    radice.scrollIntoView({ block: "start", behavior: "auto" });
   }
-  if (!libera) await classificaFinale(s, appena);
-  if (appena) radice.scrollIntoView({ block: "start", behavior: "auto" });
+  fermaContatore?.();
+  const posto = el.sotto.querySelector("[data-contatore]");
+  fermaContatore = posto ? contoAllaRovescia(posto, giorno) : null;
+  if (!libera) await classificaFinale(s, { appena, senzaRete });
 }
 
 // ------------------------------------------------------------------ classifica
 
-function righeClassifica(lista, nomeMio) {
-  if (!lista?.length) return `<p class="nota">Ancora nessuno: il primo posto è libero.</p>`;
-  return `<ol class="classifica-elenco">${lista.map((r, i) => `
-    <li${nomeMio && r.nome === nomeMio ? ' class="mio"' : ""}><span class="posto">${i + 1}</span><span class="nome">${escape(r.nome)}</span><span class="punti">${numero(r.punti)}</span></li>`).join("")}</ol>`;
+const stessoNome = (a, b) => Boolean(a && b) && chiaveDelNome(a) === chiaveDelNome(b);
+
+/** Le tre classifiche: nome della scheda, righe, il dettaglio accanto al nome e la nota in fondo. */
+function schede(c) {
+  const mese = nomeDelMese(c.giorno);
+  const prossimo = `${spostaData(`${c.giorno.slice(0, 7)}-28`, 4).slice(0, 7)}-01`;
+  const scorso = c.meseScorso;
+  const giorniGiocati = (n) => (n === 1 ? "1 giorno" : `${numero(n)} giorni`);
+  return {
+    oggi: {
+      nome: "Oggi",
+      righe: c.oggi,
+      dettaglio: () => "",
+      nota: c.partite
+        ? `${numero(c.partite)} ${c.partite === 1 ? "partita giocata" : "partite giocate"} oggi${c.media !== null && c.media !== undefined ? `, in media ${numero(c.media)} punti` : ""}.`
+        : "",
+    },
+    mese: {
+      nome: mese[0].toUpperCase() + mese.slice(1),
+      righe: c.mese,
+      dettaglio: (r) => giorniGiocati(r.giorni),
+      nota: `Si sommano i punti di ogni giorno. Il ${dataScritta(prossimo)} si ricomincia da zero.${
+        scorso ? ` ${preposizioneA(nomeDelMese(scorso.mese)) === "ad" ? "Ad" : "A"} ${nomeDelMese(scorso.mese)} ha vinto <b>${escape(scorso.nome)}</b> con ${numero(scorso.punti)} punti in ${giorniGiocati(scorso.giorni)}.` : ""}`,
+    },
+    sempre: {
+      nome: "Di sempre",
+      righe: c.sempre,
+      dettaglio: (r) => dataScritta(r.giorno, r.giorno.slice(0, 4) !== c.giorno.slice(0, 4)),
+      nota: "Conta la partita migliore di ognuno.",
+    },
+  };
 }
 
-function classificaHtml(c, { nomeMio = null, quanti = 20 } = {}) {
-  const esempio = c.esempio ? `<p class="nota">Anteprima: classifica di esempio, con nomi inventati.</p>` : "";
-  return `
-    <h2>Classifica di oggi</h2>
-    ${esempio}
-    ${righeClassifica(c.oggi.slice(0, quanti), nomeMio)}
-    ${c.partite ? `<p class="nota">${numero(c.partite)} ${c.partite === 1 ? "partita giocata" : "partite giocate"} oggi${c.media !== null && c.media !== undefined ? `, in media ${numero(c.media)} punti` : ""}.</p>` : ""}
-    <details class="classifica-settimana">
-      <summary>Gli ultimi sette giorni</summary>
-      ${righeClassifica(c.settimana, nomeMio)}
-      <p class="nota">Somma dei punti di ogni giorno (conta la prima partita di ciascun giorno).</p>
-    </details>`;
+function righeClassifica({ righe, dettaglio }, mio, quante) {
+  if (!righe?.length) return `<p class="nota">Ancora nessuno: il primo posto è libero.</p>`;
+  const riga = (r, classe) => {
+    const accanto = dettaglio(r);
+    return `<li${classe ? ` class="${classe}"` : ""}><span class="posto">${r.posto ? numero(r.posto) : ""}</span><span class="nome"><span>${escape(r.nome)}</span>${accanto ? ` <small>${accanto}</small>` : ""}</span><span class="punti">${numero(r.punti)}</span></li>`;
+  };
+  const mostrate = righe.slice(0, quante);
+  // chi è più in basso vede comunque la sua riga, staccata dalle altre
+  const fuori = mio?.posto && !mostrate.some((r) => stessoNome(r.nome, mio.nome));
+  return `<ol class="classifica-elenco">${mostrate.map((r) => riga(r, stessoNome(r.nome, mio?.nome) ? "mio" : "")).join("")}${fuori ? riga(mio, "mio staccata") : ""}</ol>`;
 }
 
-async function mostraClassifica(contenitore, { anteprima = false } = {}) {
+/**
+ * Disegna in `posto` la classifica con le tre schede. `mia` è la posizione data dal server (o solo il nome):
+ * il proprio posto compare nelle schede e la propria riga è colorata.
+ */
+function disegnaClassifica(posto, c, { mia = null, quante = 10, iniziale = "oggi" } = {}) {
+  const tutte = schede(c);
+  let aperte = quante;
+  const mio = (id) => {
+    if (!mia) return null;
+    const dato = id === "oggi" ? mia : mia[id];
+    if (dato?.posto) return { ...dato, nome: mia.nome };
+    return tutte[id].righe?.find((r) => stessoNome(r.nome, mia.nome)) || { nome: mia.nome };
+  };
+  posto.innerHTML = `
+    <h2>Classifica</h2>
+    ${c.esempio ? `<p class="nota">Anteprima: classifica di esempio, con nomi inventati.</p>` : ""}
+    <div class="classifica-schede" role="group" aria-label="Quale classifica">${Object.entries(tutte).map(([id, s]) => {
+      const n = mio(id)?.posto;
+      return `<button type="button" data-scheda="${id}">${n ? `<b>${numero(n)}°</b> ` : ""}${s.nome}</button>`;
+    }).join("")}</div>
+    <div data-righe></div>`;
+  posto.hidden = false;
+  const mostra = () => {
+    const id = schedaClassifica || iniziale;
+    const s = tutte[id];
+    posto.querySelectorAll("[data-scheda]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scheda === id)));
+    posto.querySelector("[data-righe]").innerHTML = `${righeClassifica(s, mio(id), aperte)}
+      ${(s.righe?.length || 0) > aperte ? `<p><button type="button" class="link-bottone" data-tutte>Mostra i primi ${numero(s.righe.length)}</button></p>` : ""}
+      ${s.nota ? `<p class="nota">${s.nota}</p>` : ""}`;
+    posto.querySelector("[data-tutte]")?.addEventListener("click", () => {
+      aperte = Infinity;
+      mostra();
+      const prima = posto.querySelectorAll(".classifica-elenco li")[quante]; // il pulsante non c'è più: si riparte dalla prima riga nuova
+      prima?.setAttribute("tabindex", "-1");
+      prima?.focus({ preventScroll: true });
+    });
+  };
+  posto.querySelectorAll("[data-scheda]").forEach((b) => b.addEventListener("click", () => {
+    schedaClassifica = b.dataset.scheda;
+    mostra();
+  }));
+  mostra();
+}
+
+/** La classifica sotto il pulsante «Gioca», prima di giocare. */
+async function classificaIniziale(contenitore) {
+  const sezione = document.createElement("section");
+  sezione.className = "classifica";
+  sezione.hidden = true;
+  contenitore.append(sezione);
   try {
     const c = await api.classifica(giorno);
-    if (!contenitore.isConnected) return;
-    contenitore.insertAdjacentHTML("beforeend", `<section class="classifica">${classificaHtml(c, { quanti: anteprima ? 5 : 20 })}</section>`);
+    if (!sezione.isConnected) return; // nel frattempo la pagina è cambiata
+    const giocatore = archivio.leggi(CHIAVE_GIOCATORE, null);
+    disegnaClassifica(sezione, c, {
+      mia: giocatore && { nome: giocatore.nome },
+      quante: 5,
+      iniziale: !c.oggi.length && c.mese?.length ? "mese" : "oggi", // la mattina presto oggi non c'è ancora nessuno
+    });
   } catch (errore) {
     console.warn("classifica non disponibile", errore);
   }
@@ -785,81 +867,65 @@ function linkAltroDispositivo(g) {
   return u.href;
 }
 
-async function classificaFinale(s, appena) {
-  const posto = el.sotto.querySelector("[data-classifica]");
-  if (!posto) return;
+/** «Sei al 2° posto oggi, al 5° a dicembre e al 9° di sempre, come Turi.» */
+function frasePosizione(p, g) {
+  const mese = nomeDelMese(g);
+  const dove = [[p, "oggi"], [p.mese, `${preposizioneA(mese)} ${mese}`], [p.sempre, "di sempre"]]
+    .filter(([x]) => x?.posto)
+    .map(([x, quando], i) => (i ? `al ${numero(x.posto)}° ${quando}` : `al <b>${numero(x.posto)}°\u00a0posto</b> ${quando}`));
+  if (!dove.length) return `Sei in classifica come <b>${escape(p.nome)}</b>.`;
+  const elenco = dove.length > 1 ? `${dove.slice(0, -1).join(", ")} e ${dove.at(-1)}` : dove[0];
+  return `Sei ${elenco}, come <b>${escape(p.nome)}</b>.`;
+}
+
+async function classificaFinale(s, { appena, senzaRete }) {
+  const sopra = el.sopra.querySelector("[data-mio-posto]");
+  const posto = el.sopra.querySelector("[data-classifica]");
+  if (!sopra || !posto) return;
+  schedaClassifica = null; // si parte da quella di oggi, anche se prima di giocare ne guardava un'altra
   const salvata = archivio.leggi(chiaveGiorno(s.giorno), {});
   const giocatore = archivio.leggi(CHIAVE_GIOCATORE, null);
+  const classifica = senzaRete ? null : s.classifica; // nella partita salvata nel browser «classifica» è solo il nome
 
-  const mostra = (c, nomeMio, sopra = "") => {
-    posto.innerHTML = `${sopra}${classificaHtml(c, { nomeMio })}`;
-  };
-  const iscritto = (r) => {
+  const iscritto = (p, gia, elenco) => {
     const g = archivio.leggi(CHIAVE_GIOCATORE, null);
-    const altro = g && !ANTEPRIMA ? `<p class="nota">Vuoi giocare come ${escape(g.nome)} anche su un altro telefono o computer? <button type="button" class="link-bottone" data-link-nome>Copia il link del tuo nome</button> e aprilo lì. Non darlo ad altri: chi ce l'ha può giocare col tuo nome.</p><p class="messaggio ok" data-link-copiato role="status"></p>` : "";
-    const frase = r.gia
-      ? `Con il nome <b>${escape(r.nome)}</b> oggi eri già in classifica: conta la prima partita.`
-      : r.posizione ? `Sei <b>${r.posizione.posto}°</b> in classifica, come <b>${escape(r.posizione.nome)}</b>.` : `Sei in classifica come <b>${escape(r.nome)}</b>.`;
-    return `<p class="classifica-mia">${frase}</p>${altro}`;
-  };
-  const colleghi = () => {
-    posto.querySelector("[data-link-nome]")?.addEventListener("click", async () => {
-      const g = archivio.leggi(CHIAVE_GIOCATORE, null);
+    archivio.scrivi(chiaveGiorno(s.giorno), { ...archivio.leggi(chiaveGiorno(s.giorno), {}), classifica: { nome: p.nome, gia } });
+    sopra.innerHTML = `<p class="classifica-mia" tabindex="-1">${gia && p.punti !== undefined ? `Con il nome <b>${escape(p.nome)}</b> oggi avevi già giocato: in classifica conta la prima partita, da ${numero(p.punti)} punti. ` : ""}${frasePosizione(p, s.giorno)}</p>`;
+    if (elenco) disegnaClassifica(posto, elenco, { mia: p });
+    if (!g || ANTEPRIMA) return;
+    posto.hidden = false;
+    posto.insertAdjacentHTML("beforeend", `<p class="nota">Vuoi giocare come ${escape(g.nome)} anche su un altro telefono o computer? <button type="button" class="link-bottone" data-link-nome>Copia il link del tuo nome</button> e aprilo lì. Non darlo ad altri: chi ce l'ha può giocare col tuo nome.</p><p class="messaggio ok" data-link-copiato role="status"></p>`);
+    posto.querySelector("[data-link-nome]").addEventListener("click", async () => {
       const esito = await condividi(`Il mio nome su ${config.nome}`, linkAltroDispositivo(g));
       posto.querySelector("[data-link-copiato]").textContent = esito === "copiato" ? "Link copiato." : ESITO_CONDIVISIONE[esito];
     });
   };
 
   // già in classifica (partita col nome, o iscritta prima di ricaricare la pagina)
-  if (s.posizione || salvata.classifica) {
-    const r = s.posizione ? { nome: s.posizione.nome, posizione: s.posizione } : salvata.classifica;
-    if (s.posizione) archivio.scrivi(chiaveGiorno(s.giorno), { ...salvata, classifica: r });
-    try {
-      mostra(s.classifica || (await api.classifica(s.giorno)), r.nome, iscritto(r));
-    } catch {
-      posto.innerHTML = iscritto(r);
-    }
-    colleghi();
-    return;
-  }
+  if (s.posizione) return iscritto(s.posizione, salvata.classifica?.gia, classifica);
+  // senza rete si sa solo il nome: il posto intanto può essere cambiato
+  if (salvata.classifica && !classifica) return iscritto({ nome: salvata.classifica.nome }, salvata.classifica.gia);
   // c'è un nome salvato ma la partita è cominciata senza (per esempio il nome è arrivato col link)
   if (giocatore && appena) {
     try {
       const r = await api.iscrivi(s.id, giocatore.nome, giocatore.chiave);
-      archivio.scrivi(chiaveGiorno(s.giorno), { ...archivio.leggi(chiaveGiorno(s.giorno), {}), classifica: { nome: r.nome, posizione: r.posizione, gia: r.gia } });
-      mostra(r.classifica, r.nome, iscritto(r));
-      colleghi();
-      return;
+      return iscritto(r.posizione || { nome: r.nome }, r.gia, r.classifica);
     } catch (errore) {
       console.warn(errore); // il nome non vale più su questo browser: si chiede di nuovo
     }
   }
-  if (s.inClassifica) {
-    try {
-      mostra(await api.classifica(s.giorno), null, `<p class="classifica-mia">Questa partita è già in classifica.</p>`);
-    } catch {
-      /* classifica non disponibile */
-    }
-    return;
-  }
-  const modulo = `
+  sopra.innerHTML = `
     <form class="iscrizione" data-iscrizione novalidate>
-      <label for="nome-classifica">Entra in classifica con un nome</label>
+      ${s.possibile ? `<p class="iscrizione-posto">Nella classifica di oggi saresti al <b>${numero(s.possibile)}°\u00a0posto</b>.</p>` : ""}
+      <label for="nome-classifica">Scegli un nome ed entra in classifica</label>
       <div class="iscrizione-riga">
         <input id="nome-classifica" name="nome" type="text" maxlength="18" autocomplete="nickname" spellcheck="false" placeholder="per esempio Turi_PA" value="${escape(giocatore?.nome || "")}">
         <button class="bottone" type="submit">Entra</button>
       </div>
-      <p class="nota">Niente registrazione: il nome resta legato a questo browser. Scegli un soprannome, non il tuo nome e cognome veri.</p>
       <p class="messaggio errore" data-messaggio-nome role="status"></p>
+      <p class="nota">Niente registrazione: il nome resta legato a questo browser. Scegli un soprannome, non il tuo nome e cognome veri.</p>
     </form>`;
-  let classifica = null;
-  try {
-    classifica = await api.classifica(s.giorno);
-  } catch {
-    /* si mostra solo il modulo */
-  }
-  posto.innerHTML = `${modulo}${classifica ? classificaHtml(classifica) : ""}`;
-  const form = posto.querySelector("[data-iscrizione]");
+  const form = sopra.querySelector("[data-iscrizione]");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nome = form.nome.value.trim();
@@ -874,17 +940,17 @@ async function classificaFinale(s, appena) {
     messaggio.textContent = "";
     try {
       const g = archivio.leggi(CHIAVE_GIOCATORE, null);
-      const chiave = g && chiaveDelNome(g.nome) === chiaveDelNome(nome) ? g.chiave : null;
+      const chiave = stessoNome(g?.nome, nome) ? g.chiave : null;
       const r = await api.iscrivi(s.id, nome, chiave);
       archivio.scrivi(CHIAVE_GIOCATORE, { nome: r.nome, chiave: r.chiave || chiave });
-      archivio.scrivi(chiaveGiorno(s.giorno), { ...archivio.leggi(chiaveGiorno(s.giorno), {}), classifica: { nome: r.nome, posizione: r.posizione, gia: r.gia } });
-      mostra(r.classifica, r.nome, iscritto(r));
-      colleghi();
+      iscritto(r.posizione || { nome: r.nome }, r.gia, r.classifica);
+      sopra.querySelector(".classifica-mia").focus({ preventScroll: true }); // il modulo non c'è più
     } catch (errore) {
       messaggio.textContent = errore.message || "Non riesco a salvare il nome: riprova.";
       bottone.disabled = false;
     }
   });
+  if (classifica) disegnaClassifica(posto, classifica);
 }
 
 avvia().catch((errore) => {

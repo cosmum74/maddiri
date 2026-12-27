@@ -59,3 +59,6 @@ export function dataScritta(data, anno = false) {
   const [a, m, g] = data.split("-").map(Number);
   return `${g === 1 ? "1°" : g} ${MESI[m - 1]}${anno ? ` ${a}` : ""}`;
 }
+
+/** Il nome del mese di una data ('AAAA-MM-GG' o 'AAAA-MM'): «dicembre». */
+export const nomeDelMese = (data) => MESI[Number(data.slice(5, 7)) - 1];

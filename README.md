@@ -5,7 +5,7 @@ In siciliano «mi devi dire».
 Giochi e mappe sul siciliano: **Comu parri?**, il quiz che indovina il tuo paese da come parli, **Unni si?**, il gioco del giorno con Street View, **Quannu fu?**, le foto della Sicilia di una volta, e **Comu si dicìa 'na vota**, il gioco dei proverbi.
 
 - **Comu parri?** (pagina `comuparri/`): 20 domande su parole e pronunce che cambiano da zona a zona. Alla fine la mappa della Sicilia si colora dove si parla come te. Chi vuole indica dove è cresciuto e le sue risposte entrano nelle mappe.
-- **Unni si?** (pagina `unnisi/`): ogni giorno cinque posti a caso della Sicilia, dentro Google Street View. In ogni posto si hanno 60 secondi per guardarsi intorno (e camminare), poi si mette un segno sulla mappa: più è vicino, più punti (fino a 1000 a posto). Classifica del giorno e della settimana con un nome scelto dal giocatore, senza registrazione. Dopo la partita del giorno ci sono le partite libere, con posti sempre nuovi.
+- **Unni si?** (pagina `unnisi/`): ogni giorno cinque posti a caso della Sicilia, dentro Google Street View. In ogni posto si hanno 60 secondi per guardarsi intorno (e camminare), poi si mette un segno sulla mappa: più è vicino, più punti (fino a 1000 a posto). Classifiche del giorno, del mese e di sempre con un nome scelto dal giocatore, senza registrazione. Dopo la partita del giorno ci sono le partite libere, con posti sempre nuovi.
 - **Quannu fu?**: cinque foto storiche al giorno; per ognuna si indovina l'anno. Anche qui, partite libere a volontà.
 - **Comu si dicìa 'na vota** (pagina `muttu/`): cinque proverbi al giorno; il gioco mostra l'inizio e tra tre finali si sceglie quello giusto. I finali sbagliati sono finali di altri proverbi veri.
 - **Le mappe**: una per domanda, comune per comune, costruita con le risposte dei giocatori, più la **mappa dei dialetti** (pagina `mappe/dialetti/`) con le aree delle parlate siciliane secondo gli studi.
@@ -161,7 +161,9 @@ Finché le partite sono poche (meno di 300, regolabile in `sito.toml`), la stima
 - I posti del giorno sono uguali per tutti e si preparano alla prima partita; quelli di domani si preparano in anticipo. Se cambia il modo di scegliere i posti (`VERSIONE_POSTI` in `lib/paisi.js`), i giorni già preparati ma non ancora giocati da nessuno si rifanno da soli.
 - Il server tiene anche il tempo (i secondi di `paisi_secondi` in `contenuti/sito.toml`, oggi 60, più 10 di margine per il caricamento) e calcola i punti: 1000 entro 100 metri, poi `1000 × e^(−km/35)`, cioè circa 870 a 5 km, 750 a 10 km, 420 a 30 km, 240 a 50 km.
 - Classifica: chi vuole sceglie un nome (da 3 a 18 caratteri, i nomi offensivi sono rifiutati). Il server dà al browser un codice segreto e conserva solo la sua impronta: nessun altro può usare quel nome. Con lo stesso nome si gioca una sola partita del giorno. Il link «Copia il link del tuo nome» porta nome e codice su un altro dispositivo.
-- Per togliere un nome dalla classifica: pagina `gestione/`, scheda **Classifica**. Il nome sparisce e nessuno può più usarlo; da lì si può anche rendere di nuovo disponibile. Le liste delle parole rifiutate in partenza sono in `lib/paisi.js` (`VIETATI`, `VIETATE_DA_SOLE`, `INNOCUI`).
+- Le classifiche sono tre. **Oggi**: i punti della partita del giorno (a pari punti, chi ci ha messo meno tempo). **Il mese**: la somma dei punti di ogni giorno; il primo del mese riparte da zero e sotto si legge chi ha vinto il mese prima. **Di sempre**: la partita migliore di ognuno, così anche chi arriva dopo può entrarci. Nel database `paisi_classifica` ha un risultato per giocatore e per giorno; `paisi_mesi` e `paisi_record` si aggiornano da lì a ogni partita finita.
+- Alla fine della partita chi non ha un nome legge a che posto sarebbe oggi; chi ce l'ha vede il suo posto in tutte e tre, anche tornando più tardi.
+- Per togliere un nome dalla classifica: pagina `gestione/`, scheda **Classifica**. Il nome sparisce da tutte e tre e nessuno può più usarlo; da lì si può anche rendere di nuovo disponibile. Le liste delle parole rifiutate in partenza sono in `lib/paisi.js` (`VIETATI`, `VIETATE_DA_SOLE`, `INNOCUI`).
 - Imbrogliare è possibile (come su ogni gioco di questo tipo, chi sa usare gli strumenti del browser può scoprire il posto): è una classifica tra amici.
 
 ## Dati raccolti
@@ -174,7 +176,7 @@ Per scaricare tutte le risposte: Cloudflare → D1 → `maddiri` → **Console**
 
 - Pagine, mappe e Quannu fu?: illimitati.
 - Funzioni (i due giochi con il server, i numeri, le proposte): 100.000 richieste al giorno. Una partita del quiz ne usa 2, una di Unni si? una quindicina.
-- Database: 100.000 righe scritte e 5 milioni lette al giorno. Una partita del quiz ne scrive circa 3, una di Unni si? una quarantina. Con 1.000 partite di Unni si? al giorno, di cui 300 in classifica, se ne leggono circa un milione e mezzo.
+- Database: 100.000 righe scritte e 5 milioni lette al giorno. Una partita del quiz ne scrive circa 3, una di Unni si? una quarantina (una sessantina la prima volta che si mette il nome). Con 1.000 partite di Unni si? al giorno, di cui 300 in classifica, se ne leggono circa un milione.
 - Google: 5.000 partite di Unni si? al mese gratis (vedi «Attivare Unni si?»): il sito si ferma prima. Se togli il limite del mese, Google fa pagare circa 14 dollari ogni 1.000 partite in più.
 
 Se il sito diventasse così popolare da superarli, il piano Workers Paid costa 5 dollari al mese. Fino ad allora, se un limite viene superato, le risposte restano salvate sul telefono di chi gioca e vengono inviate alla sua visita successiva.

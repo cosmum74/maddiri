@@ -1651,7 +1651,7 @@ details.vista-tabella summary {
 }
 
 .paisi-cambio {
-  margin: -0.25rem 0 0;
+  margin: 0.6rem 0 0;
   font-size: 0.95rem;
 }
 
@@ -2864,6 +2864,12 @@ html.in-scena body {
   border-radius: var(--raggio);
 }
 
+/* la propria riga, quando è più in basso di quelle che si vedono */
+.classifica-elenco li.staccata {
+  margin-top: 0.5rem;
+  border-radius: var(--raggio);
+}
+
 .classifica-elenco li.mio {
   background: var(--cobalto);
   color: var(--su-cobalto);
@@ -2879,10 +2885,30 @@ html.in-scena body {
 }
 
 .classifica-elenco .nome {
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6rem;
+  min-width: 0;
   font-weight: 600;
+}
+
+.classifica-elenco .nome > span {
+  overflow: hidden;
+  max-width: 100%;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* i giorni giocati o la data del record: accanto al nome, o sotto quando non ci stanno */
+.classifica-elenco small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--inchiostro-2);
+}
+
+.classifica-elenco .mio small {
+  color: inherit;
 }
 
 .classifica-elenco .punti {
@@ -2890,14 +2916,56 @@ html.in-scena body {
 }
 
 .classifica-mia {
+  margin: 0.75rem 0 1.25rem;
   font-size: 1.1rem;
 }
 
-.classifica-settimana summary {
-  margin: 0.75rem 0 0.25rem;
-  color: var(--cobalto);
+/* dentro una frase il pulsante non deve allargare le righe */
+.classifica .nota .link-bottone {
+  padding: 0;
+}
+
+.classifica-mia:focus,
+.classifica-elenco li:focus {
+  outline: none;
+}
+
+/* le tre classifiche: chi ha un nome ci vede sopra il proprio posto */
+.classifica-schede {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.classifica-schede button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.25rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  background: var(--carta);
+  color: var(--inchiostro);
+  font: inherit;
   font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
+}
+
+.classifica-schede b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.classifica-schede button[aria-pressed="true"] {
+  border-color: var(--cobalto);
+  background: var(--cobalto);
+  color: var(--su-cobalto);
 }
 
 .iscrizione {
@@ -2906,6 +2974,11 @@ html.in-scena body {
   border-radius: var(--raggio);
   background: var(--smalto);
   box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+.iscrizione-posto {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
 }
 
 .iscrizione label {

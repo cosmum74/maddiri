@@ -113,7 +113,7 @@ function elencoNomi({ presenti = [], tolti = [] }) {
   const riga = (n) => `
     <li class="gestione-voce" data-nome="${escape(n.chiave)}">
       <p class="cunta-testo">${escape(n.nome)}</p>
-      <p class="nota">${n.giorni === 1 ? "Un giorno" : `${numero(n.giorni)} giorni`} in classifica negli ultimi sette, l'ultimo ${escape(ilGiorno(dataScritta(n.ultimo)))}. Record: ${numero(n.record)} punti.</p>
+      <p class="nota">${n.giorni === 1 ? "Un giorno" : `${numero(n.giorni)} giorni`} in classifica, l'ultimo ${escape(ilGiorno(dataScritta(n.ultimo, true)))}. Record: ${numero(n.record)} punti.</p>
       <p class="bottoni"><button type="button" class="bottone secondario" data-azione="togli">Togli dalla classifica</button></p>
     </li>`;
   const rigaTolto = (n) => `
@@ -122,7 +122,7 @@ function elencoNomi({ presenti = [], tolti = [] }) {
       <p class="bottoni"><button type="button" class="bottone secondario" data-azione="libera">Rendi il nome disponibile</button></p>
     </li>`;
   return `
-    <p>I nomi in classifica a Unni si? negli ultimi sette giorni. Se ne togli uno sparisce da tutte le classifiche (per qualche visitatore ci vuole fino a un quarto d'ora), e chi lo usava deve sceglierne un altro.</p>
+    <p>I nomi in classifica a Unni si?, chi ha giocato da poco per primo. Se ne togli uno sparisce da tutte le classifiche (per qualche visitatore ci vuole un minuto o due), e chi lo usava deve sceglierne un altro.</p>
     ${presenti.length ? `<ul class="gestione-elenco">${presenti.map(riga).join("")}</ul>` : `<p class="nota">Nessun nome in classifica.</p>`}
     ${tolti.length ? `<h2>Nomi tolti</h2><ul class="gestione-elenco">${tolti.map(rigaTolto).join("")}</ul>` : ""}`;
 }

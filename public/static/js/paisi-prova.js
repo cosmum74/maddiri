@@ -62,11 +62,30 @@ function registra(p, config, segno) {
 
 const ESEMPIO = [["Ninetta", 4120], ["Turi", 3875], ["Saro_PA", 3410], ["Carmelina", 2960], ["Pippo 79", 2415], ["Totò", 1890]];
 
+/** Classifiche inventate: `mia` è il risultato di chi sta provando, se ha messo un nome. */
 function classificaDiEsempio(giorno, mia) {
-  const righe = ESEMPIO.map(([nome, punti]) => ({ nome, punti, km: 0, ms: 0 }));
-  if (mia) righe.push(mia);
-  righe.sort((a, b) => b.punti - a.punti);
-  return { ok: true, esempio: true, giorno, iscritti: righe.length, partite: righe.length + 3, media: 2700, oggi: righe, settimana: righe.map((r) => ({ nome: r.nome, punti: r.punti * 3, giorni: 3 })) };
+  const inOrdine = (righe) => righe.sort((a, b) => b.punti - a.punti).map((r, i) => ({ ...r, posto: i + 1 }));
+  const con = (punti, altro, mio) => inOrdine([...ESEMPIO.map(([nome, p], i) => ({ nome, punti: punti(p), ...altro(i) })), ...(mia ? [{ ...mia, ...mio }] : [])]);
+  return {
+    ok: true, esempio: true, giorno, partite: ESEMPIO.length + 3, media: 2700, meseScorso: null,
+    oggi: con((p) => p, () => ({}), {}),
+    mese: con((p) => p * 3, () => ({ giorni: 3 }), { giorni: 1 }),
+    sempre: con((p) => p + 200, () => ({ giorno }), { giorno }),
+  };
+}
+
+function posizioneDiEsempio(p) {
+  const c = classificaDiEsempio(p.giorno, { nome: p.nome, punti: p.punti });
+  const mia = (righe) => righe.find((r) => r.nome === p.nome && r.posto);
+  return { classifica: c, posizione: { ...mia(c.oggi), mese: mia(c.mese), sempre: mia(c.sempre) } };
+}
+
+/** Quello che il server aggiunge a una partita del giorno finita. */
+function rispettoAgliAltri(p) {
+  if (!p.finita || p.modo !== "giorno") return {};
+  const confronto = { partite: 9, peggiori: Math.min(8, Math.round(p.punti / 600)) };
+  if (p.nome) return { confronto, ...posizioneDiEsempio(p) };
+  return { confronto, classifica: classificaDiEsempio(p.giorno, null), possibile: ESEMPIO.filter(([, punti]) => punti > p.punti).length + 1 };
 }
 
 /** Stesse funzioni del server (vedi paisi.js), ma tutto nel browser. */
@@ -86,7 +105,7 @@ export const api = {
     const { config } = await dati();
     const p = leggi(id);
     if (!p) throw Object.assign(new Error("Partita sconosciuta."), { stato: 404 });
-    return stato(p, config, { inClassifica: Boolean(p.nome) });
+    return stato(p, config, rispettoAgliAltri(p));
   },
   async turno(id) {
     const { config } = await dati();
@@ -105,8 +124,7 @@ export const api = {
     const { config } = await dati();
     const p = leggi(id);
     if (p.turno === turno && !p.finita) registra(p, config, segno);
-    const extra = p.finita && p.modo === "giorno" ? { confronto: { partite: 9, peggiori: Math.min(9, Math.round(p.punti / 600)) } } : {};
-    return stato(p, config, extra);
+    return stato(p, config, rispettoAgliAltri(p));
   },
   async iscrivi(id, nome) {
     const p = leggi(id);
@@ -114,9 +132,7 @@ export const api = {
     if (pulito.length < 3 || pulito.length > 18) throw Object.assign(new Error("Il nome deve avere da 3 a 18 caratteri."), { stato: 400 });
     p.nome = pulito;
     scrivi(p);
-    const classifica = classificaDiEsempio(p.giorno, { nome: pulito, punti: p.punti, km: 0, ms: 0 });
-    const posto = classifica.oggi.findIndex((r) => r.nome === pulito) + 1;
-    return { ok: true, nome: pulito, chiave: "anteprima-senza-server-0000", gia: false, posizione: { nome: pulito, punti: p.punti, posto }, classifica };
+    return { ok: true, nome: pulito, chiave: "anteprima-senza-server-0000", gia: false, ...posizioneDiEsempio(p) };
   },
   async classifica(giorno) {
     return classificaDiEsempio(giorno, null);

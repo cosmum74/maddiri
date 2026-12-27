@@ -1,6 +1,6 @@
 // /api/gestione — solo per chi conosce la parola segreta (variabile SEGRETO_GESTIONE su Cloudflare).
 //   GET  ?stato=attesa|approvato|scartato   elenco delle proposte
-//   GET  ?stato=classifica                   i nomi in classifica negli ultimi sette giorni
+//   GET  ?stato=classifica                   i nomi in classifica, i più recenti prima
 //   POST { id, stato }                       sposta una proposta: approvata, scartata o di nuovo in attesa
 //   POST { nome, azione: togli|libera }      toglie un nome dalla classifica, o lo rende di nuovo disponibile
 import {
