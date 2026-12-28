@@ -3,7 +3,7 @@
 # Regole:
 # - gli "id" usano solo lettere minuscole e numeri, e NON vanno mai cambiati dopo il lancio
 #   (le risposte già raccolte sono legate agli id). Per correggere un testo basta cambiare "testo".
-# - "gruppo": "base" (le 20 domande del quiz) oppure "extra" (le 10 facoltative).
+# - "gruppo": "base" (le 20 domande del quiz) oppure "extra" (le 11 facoltative).
 # - "zone" (facoltativo) dice dove gli studi di dialettologia collocano una variante. Serve solo
 #   come stima di partenza, finché le risposte dei giocatori non sono abbastanza.
 #   Zone possibili: trapanese, palermitano, madonie, agrigentino-ovest, agrigentino-est,
@@ -405,6 +405,27 @@ spiegazione = "Stessa parola, significati opposti: a Catania è un complimento, 
   testo = "non la conosco"
 
 # ------------------------------------------------------------ domande extra
+
+# Proposta da un visitatore di Catania (dicembre 2026). Zone: V. Matranga e R. Sottile, in «Lingue e culture
+# in Sicilia», e G. Ruffino, «Introduzione allo studio della Sicilia linguistica» (carta di «anche»).
+[[domanda]]
+id = "anche"
+gruppo = "extra"
+titolo = "Macari, puru o videmma?"
+testo = "«Vengo anche io». Come dici «anche»?"
+spiegazione = "Tre parole si dividono l'isola: puru avanza da Palermo e Trapani, macari da oriente, e nel mezzo, tra Agrigento, Caltanissetta ed Enna, resiste videmma, arrivata con l'antico francese. Una volta si diceva in gran parte della Sicilia."
+  [[domanda.opzione]]
+  id = "macari"
+  testo = "macari"
+  zone = ["catanese", "sudorientale", "messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "puru"
+  testo = "puru"
+  zone = ["palermitano", "trapanese", "madonie", "messinese", "nordorientale"]
+  [[domanda.opzione]]
+  id = "videmma"
+  testo = "videmma (o vidè, virè)"
+  zone = ["agrigentino-ovest", "agrigentino-est", "nisseno-ennese"]
 
 [[domanda]]
 id = "pomodoro"

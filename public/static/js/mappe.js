@@ -46,7 +46,7 @@ async function avvia() {
       </div>`);
     return;
   } else if (!conDati) {
-    vista.insertAdjacentHTML("beforeend", `<p class="avviso">Per ora la mappa mostra l'ipotesi degli studi di dialettologia: le risposte raccolte sono ancora ${m.raccolte}. Appena saranno abbastanza, i colori verranno dalle vostre risposte.</p>`);
+    vista.insertAdjacentHTML("beforeend", `<p class="avviso">Per ora la mappa mostra l'ipotesi degli studi di dialettologia: ${m.raccolte === 1 ? "c'è ancora una risposta sola" : `le risposte raccolte sono ancora ${m.raccolte}`}. Appena saranno abbastanza, i colori verranno dalle vostre risposte.</p>`);
   }
 
   const descrivi = (c) => {

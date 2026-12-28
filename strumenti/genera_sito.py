@@ -1009,7 +1009,7 @@ class Pagine:
   <p class="briciole"><a href="{self.link(percorso, 'mappe/')}">Le mappe</a></p>
   <h1>{e(d['titolo'])}</h1>
   <p class="mappa-spiegazione">{e(d['spiegazione'])}</p>
-  <p class="mappa-domanda-testo">La domanda del quiz: <q>{e(d['testo'])}</q> Le risposte possibili: {varianti}.</p>
+  <p class="mappa-domanda-testo">La domanda del quiz: <q>{e(d['testo']).replace('«', '“').replace('»', '”')}</q> Le risposte possibili: {varianti}.</p>
   <div class="mappa-vista" data-vista>
     <p class="nota">Carico la mappa…</p>
   </div>
@@ -1314,7 +1314,7 @@ class Pagine:
     <li>Centri abitati, frazioni, numero di edifici e nomi delle località (per scegliere i posti di Unni si? dove ci sono case e dire, alla fine del turno, dalle parti di quale frazione eri): ISTAT, basi territoriali 2021, licenza CC BY 4.0.</li>
     <li>Immagini e mappe di {e(self.sito['paisi_nome'])}: Google Maps e Google Street View, mostrate con gli strumenti ufficiali di Google.</li>
     <li>Popolazione, altitudine, abitanti, patroni e nomi in siciliano dei comuni: Wikidata, licenza CC0.</li>
-    <li>Le zone usate per la stima iniziale seguono la classificazione dei dialetti siciliani di Giorgio Piccitto, ripresa negli studi successivi; le singole varianti vengono da lavori di dialettologia e da cataloghi dei beni etnografici della Regione.</li>
+    <li>Le zone usate per la stima iniziale seguono la classificazione dei dialetti siciliani di Giorgio Piccitto, ripresa negli studi successivi; le singole varianti vengono da lavori di dialettologia e da cataloghi dei beni etnografici della Regione. Per «anche» (macari, puru, videmma): Giovanni Ruffino, <i>Introduzione allo studio della Sicilia linguistica</i>, e il capitolo di Matranga e Sottile in <a href="https://www.identitasiciliana.eu/wp-content/uploads/2022/08/Matranga-Sottile.pdf"><i>Lingue e culture in Sicilia</i></a>.</li>
     <li>La <a href="{self.link('info/', 'mappe/dialetti/')}">mappa dei dialetti</a> segue la classificazione di Giorgio Piccitto come la riassume Giovanni Ruffino (<i>Introduzione allo studio della Sicilia linguistica</i>, Centro di studi filologici e linguistici siciliani, 2018); le fonti degli esempi sono in fondo alla pagina.</li>
     <li>I conteggi delle risposte, anonimi e aggregati per comune, sono pubblici: chiunque può usarli citando la fonte.</li>
     <li>Origini delle parole del giorno: Giovanni Ruffino e Roberto Sottile, <i>Parole migranti tra Oriente e Occidente</i>, Centro di studi filologici e linguistici siciliani, 2015, per le parole venute dall'arabo; per le altre, le sezioni sul lessico della voce «Sicilian language» di Wikipedia.</li>

@@ -4,16 +4,18 @@ import { casuale, giorniTra, mescola } from "./base.js";
 const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
 /**
- * L'ordine di uscita nei giri che seguono un'aggiunta. Al primo giro passano per primi i nuovi arrivati; negli
- * altri chi è uscito alla fine del giro prima aspetta, così tra due uscite passa sempre almeno mezzo giro.
+ * L'ordine di uscita nei giri che seguono un'aggiunta. Al primo giro passano per primi i nuovi arrivati e per
+ * ultimi quelli usciti da poco (`recenti`, dal più vecchio); negli altri chi è uscito alla fine del giro prima
+ * aspetta, così tra due uscite passa sempre almeno mezzo giro.
  */
-function ordiniDopoUnAggiunta(ids, nuovi, seme) {
+function ordiniDopoUnAggiunta(ids, nuovi, recenti, seme) {
   const giri = [];
   return (giro) => {
     while (giri.length <= giro) {
       const ordine = mescola(ids, casuale(seme + giri.length * 7919));
       if (!giri.length) {
-        giri.push([...ordine.filter((id) => nuovi.has(id)), ...ordine.filter((id) => !nuovi.has(id))]);
+        const altri = ordine.filter((id) => !nuovi.has(id) && !recenti.includes(id));
+        giri.push([...ordine.filter((id) => nuovi.has(id)), ...altri, ...recenti]);
       } else {
         const posto = new Map(giri[giri.length - 1].map((id, i) => [id, i]));
         const libero = (i) => ordine.findIndex((id) => posto.get(id) <= i + ids.length / 2);
@@ -22,6 +24,21 @@ function ordiniDopoUnAggiunta(ids, nuovi, seme) {
     }
     return giri[giro];
   };
+}
+
+const giaCalcolati = new Map();
+
+/** Gli elementi usciti nell'ultimo mezzo giro prima del giorno `inizio`, dal più vecchio al più recente. */
+function uscitiPrima(elenco, lancio, inizio, seme, quanti) {
+  const prima = elenco.filter((x) => !x.dal || x.dal < inizio);
+  const chiave = [seme, inizio, quanti, ...prima.map((x) => x.id)].join();
+  if (!giaCalcolati.has(chiave)) {
+    const usciti = new Set(); // dal più recente
+    const giorni = Math.min(giorniTra(lancio, inizio), Math.ceil(prima.length / 2 / quanti));
+    for (let g = 1; g <= giorni; g++) delGiorno(prima, lancio, spostaData(inizio, -g), seme, quanti).ids.forEach((id) => usciti.add(id));
+    giaCalcolati.set(chiave, [...usciti].reverse());
+  }
+  return giaCalcolati.get(chiave);
 }
 
 /**
@@ -39,7 +56,8 @@ export function delGiorno(elenco, lancio, data, seme, quanti = 1) {
   const n = ids.length;
   const ordineDelGiro = inizio === lancio
     ? (giro) => mescola(ids, casuale(seme + giro * 7919))
-    : ordiniDopoUnAggiunta(ids, new Set(presenti.filter((x) => x.dal === inizio).map((x) => x.id)), seme + giorniTra(lancio, inizio) * 104729);
+    : ordiniDopoUnAggiunta(ids, new Set(presenti.filter((x) => x.dal === inizio).map((x) => x.id)),
+      uscitiPrima(presenti, lancio, inizio, seme, quanti), seme + giorniTra(lancio, inizio) * 104729);
   const scelti = [];
   for (let pos = giorniTra(inizio, data) * quanti; scelti.length < Math.min(quanti, n); pos++) {
     const id = ordineDelGiro(Math.floor(pos / n))[((pos % n) + n) % n];

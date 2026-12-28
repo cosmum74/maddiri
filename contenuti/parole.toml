@@ -15,6 +15,9 @@
 # Le origini seguono: G. Ruffino e R. Sottile, «Parole migranti tra Oriente e Occidente»
 # (Centro di studi filologici e linguistici siciliani, 2015) per le parole di origine araba;
 # la voce «Sicilian language» di Wikipedia (sezioni sul lessico) per le altre.
+#   dal          facoltativo: per una parola aggiunta dopo, il giorno da cui può uscire (AAAA-MM-GG).
+#                Quelle nuove escono per prime, e i giorni già passati non cambiano.
+#
 # L'ordine dei giorni si rimescola da solo: le parole si possono aggiungere in fondo.
 
 [[parola]]
@@ -369,3 +372,15 @@ esempio = "Pi Santa Rusulìa a Palermu si mancianu i babbaluci."
 traduzione = "Per Santa Rosalia a Palermo si mangiano le lumache."
 origine = "Probabilmente dall'arabo del Maghreb babūš, «lumaca»."
 provenienza = "probabilmente dall'arabo"
+
+[[parola]]
+id = "macari"
+parola = "macàri"
+categoria = "congiunzione"
+significato = "Anche, pure. Vuol dire pure «magari», quando si spera in qualcosa: macari Diu!"
+esempio = "Veni macari tu?"
+traduzione = "Vieni anche tu?"
+origine = "Dal greco makárie, «beato te!», come l'italiano magari."
+provenienza = "dal greco"
+varianti = "«Anche» si dice macari soprattutto nella Sicilia orientale. A Palermo e a Trapani è più comune puru; tra Agrigento, Caltanissetta ed Enna resiste videmma, detto anche vidè o virè, che viene dall'antico francese medesme."
+dal = "2026-12-29"
